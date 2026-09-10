@@ -64,6 +64,8 @@ enum UserDefaultsKeys {
         static let homeLayout = "feed_homeLayout"
         /// `DefaultTab` raw value (= tab tag); absent = Home.
         static let defaultTab = "feed_defaultTab"
+        /// Home shelf titles the user hid from the feed.
+        static let hiddenShelves = "feed_hiddenShelves"
     }
 
     enum Search {

@@ -295,6 +295,9 @@
 "settings.section.playback" = "Playback";
 "settings.section.autoDub" = "Dubbing";
 "settings.section.home" = "Home";
+"settings.row.hiddenShelves" = "Hidden shelves";
+"settings.hiddenShelves.hint" = "Tap a shelf to show it on Home again.";
+"home.shelf.hide" = "Hide this shelf";
 "settings.section.cache" = "Cache";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";

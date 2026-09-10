@@ -57,6 +57,9 @@ extension HomeViewController {
         chipBar.onSelect = { [weak self] index in
             self?.selectCategory(at: index)
         }
+        chipBar.onLongPress = { [weak self] index in
+            self?.confirmHideShelf(at: index)
+        }
         topBarHider.onChange = { [weak self] hidden in
             self?.applyChipBarHidden(hidden)
         }
@@ -162,42 +165,52 @@ extension HomeViewController {
     /// Stashes the page's per-shelf tokens, backfills the page
     /// continuation from the queue once the section list is
     /// exhausted, and feeds the chip/run accumulators.
-    func enqueueShelves(from page: FeedPage) -> FeedPage {
+    func enqueueShelves(from incoming: FeedPage) -> FeedPage {
+        var page = filteringHiddenShelves(incoming)
         if let shelves = page.shelfContinuations {
             shelfQueue.append(contentsOf: shelves)
         }
-        var page = page
         if isDrainingShelves {
-            // A drained shelf's continuation returns bare tiles — the shelf
-            // that identified them as shorts is no longer in the response,
-            // so carry the flag over from the shelf being drained.
-            if drainTitle?.lowercased() == "shorts" {
-                page.videos = page.videos.map { video in
-                    var short = video
-                    short.isShort = true
-                    return short
-                }
-            }
-            if page.shelves == nil, !page.videos.isEmpty {
-                page.shelves = [
-                    FeedShelf(title: drainTitle, count: page.videos.count)
-                ]
-            }
-            // Shelves are topical rows — rotate this shelf's token to
-            // the back of the queue so consecutive fetches alternate
-            // topics instead of draining one row into a wall of it.
-            if let next = page.continuation {
-                shelfQueue.append(
-                    ShelfContinuation(title: drainTitle, token: next)
-                )
-                page.continuation = nil
-            }
+            page = labelingDrainedShelf(page)
         }
         let result = backfilled(page)
         recordRuns(from: result)
         updateChips(from: result)
         allContinuation = result.continuation
         return result
+    }
+
+    /// A drained shelf's continuation returns bare tiles: the shelf that
+    /// named them is no longer in the response, so the title (and with it
+    /// the shorts flag and the hidden check) comes from the shelf being
+    /// drained.
+    private func labelingDrainedShelf(_ page: FeedPage) -> FeedPage {
+        var page = page
+        if HiddenShelves.isHidden(drainTitle) {
+            page.videos = []
+        }
+        if drainTitle?.lowercased() == "shorts" {
+            page.videos = page.videos.map { video in
+                var short = video
+                short.isShort = true
+                return short
+            }
+        }
+        if page.shelves == nil, !page.videos.isEmpty {
+            page.shelves = [
+                FeedShelf(title: drainTitle, count: page.videos.count)
+            ]
+        }
+        // Shelves are topical rows — rotate this shelf's token to the
+        // back of the queue so consecutive fetches alternate topics
+        // instead of draining one row into a wall of it.
+        if let next = page.continuation {
+            shelfQueue.append(
+                ShelfContinuation(title: drainTitle, token: next)
+            )
+            page.continuation = nil
+        }
+        return page
     }
 
     func backfilled(_ page: FeedPage) -> FeedPage {

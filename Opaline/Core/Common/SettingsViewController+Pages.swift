@@ -96,6 +96,7 @@ extension SettingsViewController {
                 header: "settings.section.home".localized,
                 footer: "settings.footer.home".localized,
                 rows: [.homeLayout, .defaultTab]
+                    + (HiddenShelves.titles.isEmpty ? [] : [.hiddenShelves])
             ),
             Section(
                 header: nil,
