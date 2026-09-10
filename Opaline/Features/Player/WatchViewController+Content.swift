@@ -25,6 +25,8 @@ private func formatVoteCount(_ count: Int) -> String {
 
 extension WatchViewController {
     func loadInitialState() {
+        // Each video's numbers stand on their own.
+        PerfTrace.resetTallies()
         titleLabel.text = initialVideo.title
         metaLabel.text = buildMetaText(
             viewCount: initialVideo.viewCount,
@@ -110,6 +112,12 @@ extension WatchViewController {
     }
 
     func applyWatchPage(_ page: WatchPage) {
+        PerfTrace.measure("watch.applyPage") {
+            applyWatchPageSteps(page)
+        }
+    }
+
+    private func applyWatchPageSteps(_ page: WatchPage) {
         watchPage = page
         cache.setWatchPage(page, videoId: initialVideo.id)
         title = page.video.title
@@ -192,6 +200,12 @@ extension WatchViewController {
     /// skipped when neither input changed since the last call (the watch
     /// page landing twice, or a theme re-apply with the same text).
     func applyDescriptionText() {
+        PerfTrace.measure("watch.description") {
+            applyDescriptionTextSteps()
+        }
+    }
+
+    private func applyDescriptionTextSteps() {
         let theme = ThemeManager.shared
         if let cached = descriptionAttributedCache,
            cached.text == descriptionText,
@@ -305,7 +319,9 @@ extension WatchViewController {
         )
         populateQueueIfNeeded(from: page)
         refreshQueuePanel()
-        relatedCollectionView.reloadData()
+        PerfTrace.measure("watch.relatedReload") {
+            relatedCollectionView.reloadData()
+        }
         // Zeroed here and not only on the way out of the previous video: the
         // list is often handed its content while the sidebar has no size yet,
         // and when the frame grows from zero the flow layout answers with a
