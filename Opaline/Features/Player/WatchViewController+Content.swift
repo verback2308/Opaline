@@ -189,16 +189,19 @@ extension WatchViewController {
         isSubscribed = page.isSubscribed
         subscribeButton.isHidden = false
         descriptionText = page.description ?? ""
-        applyDescriptionText()
+        // Collapsed first, so the text view is left empty below.
         descriptionExpanded = false
+        applyDescriptionText()
         updateDescriptionUI()
     }
 
-    /// Rebuilds the description's attributed text — called both when the
-    /// video's description is applied and when the theme changes, since the
-    /// link color is baked into the attributed string. The linkify pass is
-    /// skipped when neither input changed since the last call (the watch
-    /// page landing twice, or a theme re-apply with the same text).
+    /// Rebuilds the description's attributed text — called when the
+    /// video's description is applied, when it is expanded or collapsed,
+    /// and when the theme changes, since the link color is baked into the
+    /// attributed string. Nothing is built while the description is
+    /// collapsed, and the linkify pass is skipped when neither input
+    /// changed since the last call (the watch page landing twice, or a
+    /// theme re-apply with the same text).
     func applyDescriptionText() {
         PerfTrace.measure("watch.description") {
             applyDescriptionTextSteps()
@@ -207,6 +210,19 @@ extension WatchViewController {
 
     private func applyDescriptionTextSteps() {
         let theme = ThemeManager.shared
+        // Collapsed, the description is hidden — but hidden only stops it
+        // from being drawn. It is a non-scrolling `UITextView` with no
+        // height constraint, so the layout engine still asks it for an
+        // intrinsic size, and a text view answers that by laying out every
+        // glyph it holds. That whole pass used to run inside the layout
+        // that follows the watch page landing, which is where the stall
+        // reported in #127 sits. Empty while collapsed costs nothing; the
+        // text is built when the description is actually opened.
+        guard descriptionExpanded else {
+            descriptionLabel.attributedText = nil
+            descriptionAttributedCache = nil
+            return
+        }
         if let cached = descriptionAttributedCache,
            cached.text == descriptionText,
            cached.isDark == theme.isDark {
