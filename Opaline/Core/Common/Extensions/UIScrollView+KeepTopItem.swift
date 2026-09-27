@@ -22,9 +22,15 @@ extension UIScrollView {
             return
         }
         coordinator.animate(alongsideTransition: nil) { _ in
+            // After a width change the table only has estimates for the rows
+            // above the target, so `scrollToRow` would land rows short.
+            // Measure them for real once; this runs on rotation only.
+            let estimate = table?.estimatedRowHeight ?? 0
+            table?.estimatedRowHeight = 0
             self.layoutIfNeeded()
             table?.scrollToRow(at: top, at: .top, animated: false)
             grid?.scrollToItem(at: top, at: .top, animated: false)
+            table?.estimatedRowHeight = estimate
         }
     }
 }
