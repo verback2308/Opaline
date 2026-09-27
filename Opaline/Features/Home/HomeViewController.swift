@@ -108,6 +108,7 @@ class HomeViewController: VideosViewController {
         setupToolbar()
         observeSignOut()
         observeTokenRefresh()
+        observeHiddenShelves()
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(handleDidBecomeActive),

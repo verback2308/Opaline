@@ -16,7 +16,7 @@ final class SettingsViewController: UIViewController {
         case autoZoomToFill
         case autoplayEnabled, autoplayMixEnabled
         case autoDubEnabled, autoDubLanguage, autoDubIgnoreAI
-        case homeLayout, defaultTab
+        case homeLayout, defaultTab, hiddenShelves
         case persistCache, feedCacheDays
         case imageCacheEnabled, imageCacheDays, thumbnailQuality
         case clearCache, rydEnabled
@@ -313,6 +313,11 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
             return makeDisclosureCell(
                 "settings.row.defaultTab".localized,
                 value: DefaultTab.selected.displayName
+            )
+        case .hiddenShelves:
+            return makeDisclosureCell(
+                "settings.row.hiddenShelves".localized,
+                value: "\(HiddenShelves.titles.count)"
             )
         case .persistCache:
             return makeToggleCell(
@@ -643,6 +648,8 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
             )
         case .defaultTab:
             showDefaultTabPicker()
+        case .hiddenShelves:
+            showHiddenShelvesPicker()
         default:
             return false
         }
@@ -735,6 +742,26 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
                 action.setValue(true, forKey: "checked")
             }
             sheet.addAction(action)
+        }
+        sheet.addAction(UIAlertAction(title: "common.cancel".localized, style: .cancel))
+        configureCenteredPopover(sheet)
+        present(sheet, animated: true)
+    }
+
+    /// Lists the hidden shelves; picking one brings it back to Home.
+    private func showHiddenShelvesPicker() {
+        let sheet = UIAlertController(
+            title: "settings.row.hiddenShelves".localized,
+            message: "settings.hiddenShelves.hint".localized,
+            preferredStyle: .actionSheet
+        )
+        for title in HiddenShelves.titles {
+            sheet.addAction(
+                UIAlertAction(title: title, style: .default) { _ in
+                    HiddenShelves.show(title)
+                    self.tableView.reloadData()
+                }
+            )
         }
         sheet.addAction(UIAlertAction(title: "common.cancel".localized, style: .cancel))
         configureCenteredPopover(sheet)
