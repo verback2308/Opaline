@@ -19,6 +19,9 @@ extension Notification.Name {
     static let tokenDidRefresh = Notification.Name(
         "tokenDidRefresh"
     )
+    static let subscriptionsDidChange = Notification.Name(
+        "subscriptionsDidChange"
+    )
     static let showShortsSettingDidChange = Notification.Name(
         "showShortsSettingDidChange"
     )

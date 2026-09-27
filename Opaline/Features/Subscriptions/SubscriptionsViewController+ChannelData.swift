@@ -43,6 +43,15 @@ extension SubscriptionsViewController {
         }
     }
 
+    @objc
+    func handleSubscriptionsChange() {
+        AppLog.subs("subscriptions changed → reloading channels")
+        if selectedChannel == nil {
+            loadFeed()
+        }
+        loadSubscribedChannels(force: true)
+    }
+
     func applyChannels(_ channels: [SubscribedChannel]) {
         subscribedChannels = channels
         guard !channels.isEmpty else {
@@ -74,8 +83,13 @@ private extension SubscriptionsViewController {
                 }
                 switch result {
                 case .success(let channels):
+                    // The server list is authoritative: keep the local
+                    // recency order but drop anything no longer on it.
+                    let serverIds = Set(channels.map(\.id))
                     let merged = self.mergedChannels(
-                        primary: self.subscribedChannels,
+                        primary: self.subscribedChannels.filter {
+                            serverIds.contains($0.id)
+                        },
                         secondary: channels
                     )
                     self.cache.setSubscribedChannels(merged)

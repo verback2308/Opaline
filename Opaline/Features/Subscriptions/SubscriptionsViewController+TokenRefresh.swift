@@ -10,6 +10,12 @@ extension SubscriptionsViewController {
             name: .tokenDidRefresh,
             object: nil
         )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleSubscriptionsChange),
+            name: .subscriptionsDidChange,
+            object: nil
+        )
     }
 
     @objc
