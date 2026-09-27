@@ -35,11 +35,16 @@ extension VideoActionMenu {
     ) -> [PlayerMenuItem] {
         // The one line that says which actions the response this card came
         // from actually offered, labels and icon types as sent.
-        let described = video.feedbackActions
+        // A Home card's rows come from its menu panel, fetched when the
+        // card appeared (#135).
+        let actions = video.feedbackActions.isEmpty
+            ? ContextMenuStore.shared.cached(params: video.menuParams)?.feedbackActions ?? []
+            : video.feedbackActions
+        let described = actions
             .map { "\($0.label)[\($0.icon ?? "-")]" }
             .joined(separator: ", ")
         AppLog.innertube("feedback actions for \(video.id): \(described)")
-        return video.feedbackActions.map { action in
+        return actions.map { action in
             PlayerMenuItem(
                 title: action.label,
                 isDestructive: true,

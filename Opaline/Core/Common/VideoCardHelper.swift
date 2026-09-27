@@ -19,19 +19,37 @@ enum VideoCardHelper {
         } else if let channelId = video.channelId {
             imageView.isHidden = false
             imageView.cancel()
-            ChannelInfoStore.shared.fetch(channelId: channelId) { result in
-                guard isStillValid(),
-                      case .success(let info) = result,
-                      let avatarURL = info.avatarURL,
-                      let url = URL(string: avatarURL)
-                else {
+            loadAvatar(channelId: channelId, into: imageView, isStillValid: isStillValid)
+        } else if let params = video.menuParams {
+            // A Home tile names its channel only in its menu panel (#135).
+            imageView.isHidden = false
+            imageView.cancel()
+            ContextMenuStore.shared.fetch(params: params) { menu in
+                guard isStillValid(), let channelId = menu.channelId else {
                     return
                 }
-                imageView.setImage(url: url)
+                loadAvatar(channelId: channelId, into: imageView, isStillValid: isStillValid)
             }
         } else {
             imageView.isHidden = true
             imageView.cancel()
+        }
+    }
+
+    private static func loadAvatar(
+        channelId: String,
+        into imageView: ThumbnailImageView,
+        isStillValid: @escaping () -> Bool
+    ) {
+        ChannelInfoStore.shared.fetch(channelId: channelId) { result in
+            guard isStillValid(),
+                  case .success(let info) = result,
+                  let avatarURL = info.avatarURL,
+                  let url = URL(string: avatarURL)
+            else {
+                return
+            }
+            imageView.setImage(url: url)
         }
     }
 
