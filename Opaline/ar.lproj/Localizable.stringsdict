@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Cache lifetime: all six Arabic CLDR forms -->
+	<key>settings.daysCount</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@days@</string>
+		<key>days</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>%d يوم</string>
+			<key>one</key>
+			<string>يوم واحد</string>
+			<key>two</key>
+			<string>يومان</string>
+			<key>few</key>
+			<string>%d أيام</string>
+			<key>many</key>
+			<string>%d يومًا</string>
+			<key>other</key>
+			<string>%d يوم</string>
+		</dict>
+	</dict>
+	<!-- Playlist metadata: N videos -->
+	<key>common.videosCount</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@videos@</string>
+		<key>videos</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>%d فيديو</string>
+			<key>one</key>
+			<string>فيديو واحد</string>
+			<key>two</key>
+			<string>فيديوهان</string>
+			<key>few</key>
+			<string>%d فيديوهات</string>
+			<key>many</key>
+			<string>%d فيديو</string>
+			<key>other</key>
+			<string>%d فيديو</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

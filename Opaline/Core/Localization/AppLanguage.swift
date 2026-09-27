@@ -3,8 +3,8 @@ import Foundation
 /// UI languages the app ships `.lproj` bundles for. Adding a language =
 /// adding its case + a translated `Localizable.strings`, worded from the
 /// official YouTube app's own `.lproj` for that language (see the
-/// Localization section in AGENTS.md). RTL languages are deferred until a
-/// leading/trailing constraint audit.
+/// Localization section in AGENTS.md). RTL layouts mirror via
+/// leading/trailing constraints (audited for #132).
 enum AppLanguage: String, CaseIterable {
     case english = "en"
     case russian = "ru"
@@ -19,6 +19,7 @@ enum AppLanguage: String, CaseIterable {
     case vietnamese = "vi"
     case chineseSimplified = "zh-Hans"
     case chineseTraditional = "zh-Hant"
+    case arabic = "ar"
 
     /// The user's in-app override, nil = follow the system language.
     static var override: AppLanguage? {
@@ -91,6 +92,8 @@ extension AppLanguage {
             "简体中文"
         case .chineseTraditional:
             "繁體中文"
+        case .arabic:
+            "العربية"
         }
     }
 }
