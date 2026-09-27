@@ -1,0 +1,596 @@
+/*
+  Opaline — Arabic.
+  Translate values only (right of "="), never keys.
+  Placeholders %1$@ / %1$d are kept verbatim.
+*/
+
+/* ===== Player: settings menu ===== */
+
+/* Title of the gear menu in the player */
+"player.menu.settings" = "إعدادات التشغيل";
+/* Menu item + picker title: video quality */
+"player.menu.quality" = "الجودة";
+/* Quality tier that drops the video track to save data */
+"player.quality.audioOnly" = "الصوت فقط";
+/* Player control-row toggle: repeat the current video */
+"player.loop" = "تكرار الفيديو";
+/* Menu item + picker title: audio track (dub) selection */
+"player.menu.audioTrack" = "مقطع صوتي";
+/* Menu item + list title: the videos queued after this one */
+"player.menu.queue" = "قائمة المحتوى التالي";
+"player.queue.shuffle" = "ترتيب عشوائي";
+"player.queue.repeat" = "تكرار";
+/* %1$@ = title of the video coming next in the queue */
+"player.queue.upNext" = "التالي: %1$@";
+/* Menu item: toggles the playback statistics overlay */
+"player.menu.stats" = "إحصاءات تقنية";
+/* Picker title: subtitles */
+"player.menu.subtitles" = "الترجمة";
+
+/* ===== Player: pickers ===== */
+
+/* Subtitle picker: disables subtitles */
+"player.subtitles.off" = "غير مفعّلة";
+/* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
+"player.subtitles.autoSuffix" = " (تلقائية)";
+/* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
+"player.audioTrack.aiSuffix" = " (AI)";
+
+/* ===== Player: status / errors ===== */
+
+/* Status label while switching; %1$@ = quality label or track name */
+"player.status.loading" = "جارٍ تحميل %1$@...";
+/* Status label while the stream URL is being resolved */
+"player.status.resolving" = "جارٍ تجهيز البث...";
+"player.status.identityRedraw" = "جارٍ تجديد الجلسة (%1$@)...";
+"player.status.tryingFallback" = "جارٍ تجربة مصدر آخر...";
+"player.status.switchingToSABR" = "جارٍ التبديل إلى SABR...";
+"player.status.switchingToRanges" = "جارٍ التبديل إلى البث المباشر للملفات...";
+"player.status.openingSABR" = "جارٍ فتح جلسة SABR...";
+"player.status.solving" = "جارٍ حل التوقيعات...";
+/* Status label while a bot check is being retried with a fresh session */
+"player.status.botCheckRetry" = "التحقق من الروبوتات — جارٍ تجديد الجلسة وإعادة المحاولة...";
+/* Shown when a video cannot be played at all */
+"player.error.playback" = "تعذّر التشغيل.";
+/* Shown when YouTube answered the bot check and the retry failed too */
+"player.error.botCheck" = "طلب YouTube التأكد من أنك لست روبوتًا. أعِد المحاولة بعد قليل.";
+/* Shown when switching video quality failed (playback continues) */
+"player.error.qualitySwitch" = "تعذّر تغيير الجودة.";
+/* Shown when switching the audio track failed (playback continues) */
+"player.error.audioTrackSwitch" = "تعذّر تغيير المقطع الصوتي.";
+
+/* ===== Common ===== */
+
+/* Subscribe button, not-subscribed state */
+"common.subscribe" = "اشتراك";
+/* Subscribe button, subscribed state */
+"common.subscribed" = "مشترك";
+/* Generic cancel action */
+"common.cancel" = "إلغاء";
+"common.close" = "إغلاق";
+/* Generic confirmation button */
+"common.ok" = "حسنًا";
+/* Generic save action */
+"common.save" = "حفظ";
+/* Generic done action */
+"common.done" = "تم";
+/* Generic edit action, e.g. entering multi-select editing mode */
+"common.edit" = "تعديل";
+/* Generic delete action */
+"common.delete" = "حذف";
+/* Toast shown after a value is copied */
+"common.copied" = "تم النسخ";
+/* Fallback title/label of a playlist tile */
+"common.playlist" = "قائمة تشغيل";
+/* Library tab title */
+"library.title" = "المكتبة";
+
+/* ===== Player: status ===== */
+
+/* Status label while the player prepares the first video */
+"player.status.preparing" = "جارٍ تحضير الفيديو...";
+/* Status label while an expired stream URL is re-resolved */
+"player.status.refreshing" = "جارٍ تحديث البث...";
+
+/* ===== Player: watch page ===== */
+
+/* Expands the video description */
+"player.description.more" = "المزيد";
+/* Collapses the video description */
+"player.description.less" = "أقل";
+/* Action bar: share the video */
+"player.action.share" = "مشاركة";
+/* Action bar: save to playlist */
+"player.action.save" = "حفظ";
+/* Shown when saving to Watch Later failed */
+"player.action.saveFailed" = "تعذّر حفظ الفيديو.";
+/* Title of the playlist picker */
+"player.action.saveTo" = "حفظ الفيديو في قائمة تشغيل";
+/* Toast after saving; %1$@ = playlist name */
+"player.action.savedTo" = "تم الحفظ في %1$@";
+/* Toast after removing from a playlist; %1$@ = playlist name */
+"player.action.removedFrom" = "تمت الإزالة من %1$@";
+/* Action bar: download */
+"player.action.download" = "تنزيل";
+
+/* ===== Downloads settings ===== */
+
+/* Settings category */
+"settings.section.downloads" = "المحتوى الذي تم تنزيله";
+"settings.footer.downloads" = "ما يتم حفظه مع الفيديو. يتم حفظ التعليقات والترجمة كما كانت لحظة التنزيل.";
+"settings.row.downloadQuality" = "الجودة";
+"settings.row.downloadComments" = "التعليقات";
+"settings.row.downloadCaptions" = "الترجمة";
+/* Quality setting: show the picker every time instead of deciding up front */
+"downloads.quality.ask" = "السؤال في كل مرة";
+"downloads.comments.none" = "عدم التنزيل";
+"downloads.comments.top" = "أهم التعليقات";
+"downloads.comments.newest" = "الأحدث أولاً";
+"downloads.captions.none" = "عدم التنزيل";
+/* Subtitle setting value when several languages are picked; %@ is a count */
+"downloads.captions.count" = "لغات: %@";
+"settings.footer.downloadCaptions" = "يتم حفظ الترجمة بهذه اللغات مع الفيديو عند توفّرها.";
+
+/* ===== Downloads ===== */
+
+/* Title of the quality prompt shown before a download starts */
+"downloads.quality.title" = "جودة التنزيل";
+/* Quality row for the downloaded file; %@ is its height, e.g. "1080p" */
+"downloads.quality.saved" = "%@ (محفوظ)";
+/* Same row when the height could not be read off the file */
+"downloads.quality.savedPlain" = "النسخة المحفوظة";
+/* Toast shown when a download starts */
+"downloads.started" = "جارٍ التنزيل…";
+/* Toast when a video is added behind another download */
+"downloads.queued" = "في قائمة انتظار التنزيل";
+/* Downloads screen: how many wait behind the running job; %@ is a count */
+"downloads.banner.queued" = "(+%@)";
+/* Toast shown when a download finishes */
+"downloads.finished" = "اكتمل التنزيل";
+/* Menu title while a download runs; %@ is a percentage */
+"downloads.progress" = "جارٍ التنزيل %@%%";
+/* Menu title while the downloaded tracks are being joined */
+"downloads.muxing" = "جارٍ التحضير";
+/* Menu action that stops a running download */
+"downloads.cancel" = "إلغاء التنزيل";
+/* Menu action that shares a downloaded video out of the app.
+   Deliberately English in every locale: the official app has no
+   equivalent string, and inventing translations is not allowed. */
+"downloads.export" = "Save to Files";
+/* Menu action that deletes an already downloaded video */
+"downloads.delete" = "حذف المحتوى الذي تم تنزيله";
+/* Menu action offered after a download failed */
+"downloads.retry" = "التنزيل مرّة أخرى";
+/* Toast shown after a download is deleted */
+"downloads.deleted" = "حُذِفت النسخة التي تمّ تنزيلها.";
+/* Error toast: another download is already running */
+"downloads.error.busy" = "هناك عملية تنزيل أخرى قيد التشغيل";
+/* Error toast: the download could not be completed */
+"downloads.error.failed" = "تعذّر تنزيل هذا الفيديو";
+/* Error toast: nothing downloadable came back for this video */
+"downloads.error.noOptions" = "لا يمكن تنزيل هذا الفيديو";
+
+/* ===== Video action menu (shared "..." menu on video cells) ===== */
+
+/* Queues the video to play right after the current one */
+"video.menu.playNext" = "الإضافة إلى قائمة المحتوى التالي";
+/* Adds the video to the Watch Later playlist */
+"video.menu.watchLater" = "المشاهدة لاحقًا";
+"video.menu.feedbackTuned" = "حسنًا، سنحسّن الفيديوهات المقترحة التي تظهر لديك.";
+"video.menu.feedbackRemoved" = "تمت إزالته";
+/* Name of the Watch Later playlist, used in the "Saved to %1$@" toast */
+"video.menu.watchLaterName" = "المشاهدة لاحقًا";
+/* Removes the video from a playlist; %1$@ = playlist name */
+"video.menu.removeFrom" = "إزالة من %1$@";
+"video.menu.removeFromQueue" = "إزالة من قائمة المحتوى التالي";
+"video.menu.goToChannel" = "القناة";
+/* Toast after "Play next in queue" */
+"video.menu.queued" = "تمت الإضافة إلى قائمة المحتوى التالي";
+
+/* ===== Player: comments ===== */
+
+/* Comments section header */
+"player.comments.title" = "التعليقات";
+/* Comments header with count; %1$d = number of comments */
+"player.comments.titleCount" = "التعليقات (%1$d)";
+/* Shown while comments load */
+"player.comments.loading" = "جارٍ تحميل التعليقات...";
+/* Shown when the comments request failed */
+"player.comments.unavailable" = "التعليقات غير متاحة";
+/* Shown before the watch page has loaded enough to fetch comments */
+"player.comments.unavailableYet" = "التعليقات غير متاحة بعد.";
+/* Button loading the next page of comments */
+"player.comments.loadMore" = "تحميل المزيد من التعليقات";
+/* Author line of a pinned comment; %1$@ = author name */
+"player.comments.pinned" = "%1$@ • مثبَّت";
+/* Comment like count; %1$@ = formatted number */
+"player.comments.likes" = "%1$@ من تسجيلات الإعجاب";
+/* Comment reply count; %1$@ = formatted number */
+"player.comments.replies" = "%1$@ من الردود";
+/* Opens a comment's replies when the server sent no count */
+"player.comments.viewReplies" = "عرض الردود";
+/* Collapses a comment's replies */
+"player.comments.hideReplies" = "إخفاء الردود";
+/* Loads the next page of a comment's replies */
+"player.comments.moreReplies" = "عرض المزيد من الردود";
+/* Closes the expanded comments section, restoring the related list */
+
+/* ===== Player: autoplay overlay ===== */
+
+/* Header above the next video suggestion */
+"player.autoplay.upNext" = "التالي";
+/* Starts the suggested video immediately, skipping the countdown */
+"player.autoplay.playNow" = "التشغيل الآن";
+
+/* ===== Player: related section ===== */
+
+/* Header of an unnamed autoplay queue/playlist */
+"player.related.mix" = "مزيج";
+/* Header of the related-videos section */
+"player.related.title" = "فيديوهات ذات صلة";
+/* Header of the rail below an offline video: it lists other downloads */
+"player.related.downloaded" = "فيديوهات أخرى تم تنزيلها";
+/* Status label on fatal playback failure; %1$@ = error description */
+"player.error.withMessage" = "خطأ في التشغيل: %1$@";
+
+/* ===== Player: speed ===== */
+
+/* The 1x playback speed */
+"player.speed.normal" = "عادية";
+
+/* ===== Player: seek HUD ===== */
+
+/* Accumulated seek offset shown while tapping ±10s repeatedly; %1$@ = signed seconds, e.g. "-90" */
+"player.seek.offset" = "%1$@ ث";
+
+/* ===== SponsorBlock ===== */
+
+/* Skip button; %1$@ = localized category name, e.g. "Skip Sponsor" */
+"sponsorblock.skip" = "تخطّي %1$@";
+
+/* Skip-behavior options (per-category setting) */
+"sponsorblock.behavior.autoSkip" = "تخطٍّ تلقائي";
+"sponsorblock.behavior.showButton" = "عرض الزر";
+"sponsorblock.behavior.disabled" = "إيقاف";
+
+/* Footer under the SponsorBlock section (project attribution) */
+"sponsorblock.attribution" = "مدعوم من SponsorBlock (sponsor.ajay.app) — مشروع مجتمعي مفتوح.";
+/* Header above the per-category skip settings */
+"sponsorblock.segmentCategories" = "فئات المقاطع";
+
+/* Category names (SponsorBlock project terms) and their descriptions */
+"sponsorblock.category.sponsor.name" = "راعٍ";
+"sponsorblock.category.sponsor.description" = "الترويج المدفوع والإحالات المدفوعة والإعلانات المباشرة. لا يشمل الترويج الذاتي أو الإشادة المجانية بقضايا أو صنّاع محتوى أو مواقع أو منتجات يحبونها.";
+"sponsorblock.category.selfpromo.name" = "ترويج غير مدفوع/ذاتي";
+"sponsorblock.category.selfpromo.description" = "مشابه لفئة \"راعٍ\" لكن للترويج غير المدفوع أو الذاتي. يشمل ذلك الأجزاء المتعلقة بالمنتجات الترويجية أو التبرعات أو معلومات عمّن تعاونوا معهم.";
+"sponsorblock.category.exclusive_access.name" = "وصول حصري";
+"sponsorblock.category.exclusive_access.description" = "لتصنيف الفيديوهات بأكملها فقط. يُستخدم عندما يعرض الفيديو منتجًا أو خدمة أو مكانًا حصلوا على وصول مجاني أو مدعوم إليه.";
+"sponsorblock.category.interaction.name" = "تذكير بالتفاعل (اشتراك)";
+"sponsorblock.category.interaction.description" = "عند وجود تذكير قصير بتسجيل الإعجاب أو الاشتراك أو المتابعة في منتصف المحتوى. إذا كان طويلاً أو عن شيء محدد، فيجب تصنيفه ضمن الترويج الذاتي.";
+"sponsorblock.category.highlight.name" = "أبرز لقطة";
+"sponsorblock.category.highlight.description" = "جزء الفيديو الذي يبحث عنه معظم الناس. مشابه لتعليقات \"يبدأ الفيديو عند x\".";
+"sponsorblock.category.intro.name" = "استراحة/رسوم متحركة افتتاحية";
+"sponsorblock.category.intro.description" = "فاصل بلا محتوى فعلي. قد يكون توقفًا مؤقتًا أو إطارًا ثابتًا أو رسومًا متحركة متكررة. لا يُستخدم للانتقالات التي تحتوي على معلومات.";
+"sponsorblock.category.outro.name" = "بطاقات النهاية/شارة الختام";
+"sponsorblock.category.outro.description" = "شارة الختام أو ظهور بطاقات النهاية في YouTube. لا يشمل الخاتمات التي تحتوي على معلومات.";
+"sponsorblock.category.preview.name" = "معاينة/ملخّص";
+"sponsorblock.category.preview.description" = "مجموعة مقاطع تعرض ما سيأتي في هذا الفيديو أو في فيديوهات أخرى من السلسلة، حيث تتكرر كل المعلومات لاحقًا في الفيديو.";
+"sponsorblock.category.filler.name" = "استطراد/نكات";
+"sponsorblock.category.filler.description" = "مشاهد جانبية أو نكات ليست ضرورية لفهم المحتوى الرئيسي للفيديو. لا يشمل الأجزاء التي تقدّم سياقًا أو تفاصيل خلفية.";
+"sponsorblock.category.music_offtopic.name" = "جزء غير موسيقي";
+"sponsorblock.category.music_offtopic.description" = "للفيديوهات الموسيقية فقط. الجزء غير الموسيقي من الفيديو الموسيقي.";
+"sponsorblock.category.chapter.name" = "فصل";
+"sponsorblock.category.chapter.description" = "أجزاء من الفيديو بأسماء مخصصة.";
+
+/* ===== Settings ===== */
+
+/* Settings sheet title */
+"settings.title" = "الإعدادات";
+
+/* Section headers */
+"settings.section.appearance" = "المظهر";
+"settings.section.theme" = "المظهر";
+"settings.section.playback" = "التشغيل";
+"settings.section.autoDub" = "الدبلجة";
+"settings.section.home" = "الصفحة الرئيسية";
+"settings.section.cache" = "ذاكرة التخزين المؤقت";
+"settings.section.ryd" = "Return YouTube Dislike";
+"settings.section.sponsorblock" = "SponsorBlock";
+"settings.section.debug" = "تصحيح الأخطاء";
+
+/* Section footers */
+"settings.footer.themeAutoSystem" = "يتّبع الوضع التلقائي مظهر النظام.";
+"settings.footer.themeAutoHours" = "يتم التبديل تلقائيًا إلى المظهر الداكن بين الساعات المحددة أعلاه.";
+"settings.footer.playback" = "يعمل خيار \"التكبير للملء\" على تكبير الفيديو تلقائيًا في وضع ملء الشاشة لإزالة الأشرطة السوداء. يمكنك تجاوزه لكل فيديو بالقرص داخل المشغّل.\n\nيشغّل التشغيل التلقائي الفيديو المقترح التالي بعد عدّ تنازلي مدته 5 ثوانٍ. يطبّق مفتاح \"مزيج\" الشيء نفسه فورًا على قوائم المزيج وقوائم التشغيل.";
+"settings.footer.autoDub" = "عندما تختلف اللغة الأصلية للفيديو عن لغة الدبلجة، يتم اختيار المقطع الصوتي المطابق تلقائيًا.";
+"settings.footer.home" = "طريقة عرض رفوف الاقتراحات: شبكة واحدة متصلة أو صفوف أفقية على غرار التلفزيون.";
+"settings.footer.ryd" = "يتم توفير أعداد عدم الإعجاب بواسطة Return YouTube Dislike (returnyoutubedislike.com) — مشروع مجتمعي مفتوح.";
+"settings.footer.debug" = "اختر طرق تشغيل الفيديو المستخدمة وترتيب تجربتها. يجيب خادم الحل على تحدي تقييد السرعة الذي تحمله بثوث عميل التلفزيون (ويُصدر الرمز المميز الخاص به).";
+
+/* Theme rows; segment labels for dark/light/auto modes */
+"settings.row.theme" = "المظهر";
+"settings.row.appIcon" = "رمز التطبيق";
+"settings.theme.dark" = "داكن";
+"settings.theme.light" = "فاتح";
+"settings.theme.auto" = "تلقائي";
+/* Hour pickers bounding the iOS 12 scheduled dark mode */
+"settings.row.darkFrom" = "المظهر الداكن من";
+"settings.row.darkUntil" = "المظهر الداكن حتى";
+
+/* Playback rows */
+"settings.row.defaultQuality" = "الجودة التلقائية";
+"settings.section.videoQuality" = "الإعدادات المفضّلة لجودة الفيديو";
+"settings.row.qualityWiFi" = "على Wi-Fi";
+"settings.row.qualityCellular" = "على شبكات الجوّال";
+/* The "Auto" entry of the default-quality picker (stored value stays English) */
+"settings.quality.auto" = "تلقائي";
+"settings.row.backgroundPlayback" = "تشغيل بالخلفية";
+"settings.row.pip" = "نافذة ضمن النافذة";
+"settings.row.hideStatusBar" = "إخفاء شريط الحالة في وضع ملء الشاشة";
+"settings.row.zoomToFill" = "التكبير للملء في وضع ملء الشاشة";
+"settings.row.showShorts" = "عرض فيديوهات Shorts";
+"settings.row.shortsPlayer" = "فتح فيديوهات Shorts في";
+"settings.shortsPlayer.vertical" = "المشغّل العمودي";
+"settings.shortsPlayer.regular" = "المشغّل العادي";
+"settings.row.shortsGrouping" = "التجميع في الاشتراكات";
+"settings.footer.shorts" = "يجمع التجميع فيديوهات Shorts في كل صفحة من خلاصة الاشتراكات في رف خاص بها. أوقِفه لعرض فيديوهات Shorts ضمن الفيديوهات العادية.";
+"settings.row.autoplay" = "تشغيل تلقائي";
+/* %1$@ = localized "Mix" term (player.related.mix) */
+"settings.row.autoplayMix" = "تشغيل تلقائي (%1$@)";
+
+/* Auto-dub rows: master toggle, dub-language picker, AI-dub exclusion */
+"settings.row.autoDub" = "بدء الفيديوهات مدبلجة";
+"settings.row.autoDubLanguage" = "لغة الدبلجة";
+"settings.row.autoDubIgnoreAI" = "تجاهل الدبلجة بالذكاء الاصطناعي";
+
+/* Home layout row + option names */
+"settings.row.homeLayout" = "تنسيق الصفحة الرئيسية";
+"settings.row.defaultTab" = "الشاشة التلقائية";
+"settings.homeLayout.grid" = "شبكة بسيطة";
+"settings.homeLayout.rails" = "صفوف الرفوف";
+
+/* Notifications section */
+"settings.section.notifications" = "الإشعارات";
+"settings.row.notifications" = "الإشعارات";
+
+/* Cache rows */
+"settings.row.feedCache" = "ذاكرة التخزين المؤقت للخلاصة";
+"settings.row.feedCacheDuration" = "مدة تخزين الخلاصة مؤقتًا";
+"settings.row.imageCache" = "ذاكرة التخزين المؤقت للصور";
+"settings.row.imageCacheDuration" = "مدة تخزين الصور مؤقتًا";
+"settings.row.clearCache" = "محو ذاكرة التخزين المؤقت بالكامل";
+/* Alert after clearing all caches */
+"settings.cache.clearedTitle" = "تم محو ذاكرة التخزين المؤقت";
+"settings.cache.clearedMessage" = "تم محو ذاكرة التخزين المؤقت بالكامل.";
+
+/* Integration rows */
+"settings.row.ryd" = "Return YouTube Dislike";
+"settings.row.sponsorblock" = "SponsorBlock";
+"settings.row.sponsorblockSettings" = "إعدادات SponsorBlock";
+
+/* Debug rows (values stay technical/English) */
+"settings.row.playbackChain" = "مصادر التشغيل";
+"settings.playbackChain.signInNeeded" = "سجّل الدخول لاستخدام هذا المصدر";
+"settings.playbackChain.footer" = "تتم التجربة من الأعلى إلى الأسفل إلى أن يعمل أحدها. اسحب لإعادة الترتيب، وأوقِف ما لا تريده.";
+"settings.row.resetIdentity" = "إعادة ضبط هوية الزائر";
+"settings.row.solverServer" = "خادم الحل";
+"settings.row.mainThreadWatchdog" = "Main Thread Watchdog";
+"settings.row.shareLog" = "مشاركة سجل تصحيح الأخطاء";
+"settings.row.support" = "دعم التطوير";
+"settings.row.feedback" = "إرسال الملاحظات";
+
+/* About section: values an issue report asks for, copied on tap */
+"settings.section.about" = "لمحة";
+"settings.footer.about" = "انقر على قيمة لنسخها — تطلبها تقارير المشاكل.";
+"settings.about.version" = "الإصدار";
+"settings.about.system" = "النظام";
+"settings.about.model" = "الطراز";
+/* Solver-server URL alert */
+"settings.solver.message" = "عنوان URL لخادم الحل.";
+"settings.solver.reset" = "إعادة الضبط على الإعداد التلقائي";
+/* Suffix shown after the solver URL when it is the built-in default */
+"settings.solver.defaultSuffix" = " (تلقائي)";
+/* Alert when no debug logs exist yet */
+"settings.log.noneTitle" = "لا توجد سجلات";
+"settings.log.noneMessage" = "لا تتوفر سجلات لتصحيح الأخطاء بعد.";
+
+/* ===== Profile ===== */
+
+"profile.title" = "الملف الشخصي";
+"profile.signOut" = "تسجيل الخروج";
+"profile.clearImageCache" = "محو ذاكرة التخزين المؤقت للصور";
+"profile.imageCacheCleared" = "تم محو ذاكرة التخزين المؤقت للصور.";
+
+/* ===== Search ===== */
+
+"search.title" = "بحث";
+/* Search bar placeholder */
+"search.placeholder" = "البحث في YouTube";
+/* Header above the recent-search list */
+"search.recent" = "عمليات البحث الأخيرة";
+/* Trailing row that wipes the recent-search list */
+"search.clearHistory" = "محو سجل البحث";
+/* Confirmation alert before wiping the recent-search list */
+"search.clearHistory.title" = "هل تريد محو سجل البحث؟";
+"search.clearHistory.message" = "سيتم محو عمليات البحث التي تم إجراؤها على هذا الجهاز.";
+"search.clearHistory.confirm" = "محو السجل";
+/* Empty state when a search returns nothing */
+"search.noResults" = "لا تتوفر نتائج";
+/* Filters toolbar button; the dotted variant marks active filters */
+"search.filters" = "الفلاتر";
+"search.filters.active" = "الفلاتر •";
+/* Filters sheet title + reset action */
+"search.filters.title" = "فلاتر البحث";
+"search.filters.reset" = "إعادة ضبط الفلاتر";
+/* Filter rows; %1$@ = the current value */
+"search.filters.sort" = "الترتيب: %1$@";
+"search.filters.date" = "التاريخ: %1$@";
+"search.filters.type" = "النوع: %1$@";
+"search.filters.duration" = "المدة: %1$@";
+/* Sub-sheet titles */
+"search.filters.sortTitle" = "ترتيب حسب";
+"search.filters.dateTitle" = "تاريخ التحميل";
+"search.filters.typeTitle" = "النوع";
+"search.filters.durationTitle" = "المدة";
+
+/* Filter option values */
+"search.sort.relevance" = "مدى الصلة بالموضوع";
+"search.sort.rating" = "التقييم";
+"search.sort.uploadDate" = "تاريخ التحميل";
+"search.sort.viewCount" = "عدد المشاهدات";
+"search.date.any" = "أي وقت";
+"search.date.lastHour" = "آخر ساعة";
+"search.date.today" = "اليوم";
+"search.date.thisWeek" = "هذا الأسبوع";
+"search.date.thisMonth" = "هذا الشهر";
+"search.date.thisYear" = "هذا العام";
+"search.type.any" = "أي نوع";
+"search.type.video" = "فيديو";
+"search.type.channel" = "قناة";
+"search.type.playlist" = "قائمة تشغيل";
+"search.duration.any" = "أي مدة";
+"search.duration.short" = "أقل من 4 دقائق";
+"search.duration.medium" = "4–20 دقيقة";
+"search.duration.long" = "أكثر من 20 دقيقة";
+
+/* ===== Home ===== */
+
+"home.title" = "الصفحة الرئيسية";
+/* Chip resetting to the unfiltered feed */
+"home.category.all" = "الكل";
+/* Static category chips (server shelf titles arrive already localized) */
+"home.category.live" = "مباشر";
+"home.category.news" = "الأخبار";
+"home.category.gaming" = "ألعاب فيديو";
+"home.category.sports" = "الرياضة";
+"home.category.learning" = "التعلّم";
+"home.category.fashion" = "الموضة";
+/* Error empty state (two lines) */
+"home.error.loadFailed" = "تعذّر تحميل الخلاصة\nاسحب للأسفل لإعادة المحاولة";
+/* Signed-out empty state */
+"home.signIn" = "سجّل الدخول للاطّلاع على الفيديوهات المقترحة لك";
+
+/* ===== Channel ===== */
+
+/* Channel tab bar */
+"channel.tab.videos" = "الفيديوهات";
+"channel.tab.live" = "مباشر";
+"channel.tab.shorts" = "Shorts";
+"shorts.shelf.title" = "Shorts";
+"channel.tab.playlists" = "قوائم التشغيل";
+/* About sheet */
+"channel.about.title" = "لمحة";
+"channel.about.close" = "إغلاق";
+"channel.about.subscribers" = "المشتركون";
+"channel.about.videos" = "الفيديوهات";
+"channel.about.description" = "الوصف";
+"channel.about.contact" = "جهة الاتصال";
+
+/* ===== Library ===== */
+
+"library.history" = "السجلّ";
+"library.downloads" = "المحتوى الذي تم تنزيله";
+"library.playlists" = "قوائم التشغيل";
+/* Legacy pre-2013 "Favorites" playlist */
+"library.playlists.favorites" = "المفضَّلة";
+/* Empty state on the Downloads tab */
+"library.downloads.empty" = "تظهر هنا الفيديوهات التي تنزّلها";
+"library.history.signIn" = "سجّل الدخول لعرض سجل المشاهدة";
+"library.history.empty" = "لم يتم العثور على سجل مشاهدة";
+"library.history.loadFailed" = "تعذّر تحميل السجلّ";
+"library.playlists.signIn" = "سجّل الدخول لعرض قوائم التشغيل";
+"library.playlists.loadFailed" = "تعذّر تحميل قوائم التشغيل";
+"library.playlist.empty" = "لا توجد فيديوهات في قائمة التشغيل هذه";
+"library.playlist.loadFailed" = "تعذّر تحميل قائمة التشغيل";
+
+/* ===== Subscriptions ===== */
+
+"subscriptions.title" = "الاشتراكات";
+"subscriptions.all" = "كل الاشتراكات";
+/* "All" button in the channel avatar bar */
+"subscriptions.allButton" = "الكل";
+"subscriptions.signIn" = "سجّل الدخول للاطّلاع على اشتراكاتك";
+
+/* ===== Account (toolbar sheet) ===== */
+
+/* Fallback account name when the profile has none */
+"account.fallbackName" = "الحساب";
+"account.signIn" = "تسجيل الدخول";
+/* Opens the signed-in user's own channel */
+"account.myChannel" = "قناتي";
+"account.signOut" = "تسجيل الخروج";
+"account.notSignedIn" = "لم يتم تسجيل الدخول";
+
+/* Copies the OAuth device code shown on the sign-in screen */
+"auth.copyCode" = "نسخ الرمز";
+/* Toast shown after the device code is copied */
+"auth.codeCopied" = "تم نسخ الرمز";
+
+
+/* Generic error alert title */
+"common.error" = "خطأ";
+/* Channel screen failed to load */
+"channel.unavailable" = "القناة غير متاحة";
+
+/* ===== Settings: language section ===== */
+
+"settings.section.language" = "اللغة";
+"settings.footer.language" = "تغيّر لغة التطبيق كلاً من الواجهة والمحتوى: تتبعها العناوين والبحث والخلاصات (يترجم YouTube البيانات الوصفية من جهة الخادم، كما في التطبيق الرسمي). تُطبَّق التغييرات بالكامل بعد إعادة تشغيل التطبيق.";
+/* Rows */
+"settings.row.appLanguage" = "لغة التطبيق";
+"settings.row.region" = "المنطقة";
+/* Picker option following the device language/region */
+"settings.language.system" = "النظام";
+/* Alert after changing a language setting */
+"settings.language.restartTitle" = "يلزم إعادة التشغيل";
+"settings.language.restartMessage" = "تُطبَّق التغييرات بالكامل بعد إعادة تشغيل التطبيق.";
+
+/* ===== Notifications ===== */
+
+/* Inbox item + system notification title when a newer app version is available; %@ = version */
+"notifications.update.title" = "يتوفّر تحديث: %@";
+
+/* Bell button inbox, presented as a sheet */
+"notifications.title" = "الإشعارات";
+/* Shown when the inbox has no notifications yet */
+"notifications.empty" = "لا توجد إشعارات بعد";
+/* Left nav bar button in the inbox; marks every notification as read */
+"notifications.markAllRead" = "تحديد الكل كمقروء";
+/* Banner shown when system notifications are off */
+"notifications.permissionBanner.message" = "إشعارات النظام غير مفعّلة، لذا قد لا تصلك التنبيهات خارج التطبيق.";
+"notifications.permissionBanner.enable" = "تفعيل الإشعارات";
+/* Detail screen action opening the notification's link */
+"notifications.detail.openLink" = "فتح";
+
+/* Notification settings screen (pushed from Settings > Home) */
+"settings.row.appUpdates" = "تحديثات التطبيق";
+"settings.footer.notifications" = "قد يتأخر التسليم — يجدول iOS عمليات التحقق في الخلفية ولا يشغّلها فورًا.";
+
+/* ===== Sign-in (OAuth device code) screen ===== */
+
+"auth.title" = "تسجيل الدخول إلى YouTube";
+/* Explains the two steps once a code is on screen */
+"auth.instruction" = "انقر على الزر أدناه، ثم الصق الرمز في الصفحة التي تفتح.";
+/* Opens Google's device-pairing page */
+"auth.openDevicePage" = "فتح google.com/device";
+/* Skips sign-in entirely */
+"auth.continueAnonymously" = "المتابعة بدون تسجيل الدخول";
+/* Status while a device code is being fetched */
+"auth.fetchingCode" = "جارٍ جلب الرمز…";
+/* Status while waiting for the code to be approved on google.com/device */
+"auth.waiting" = "في انتظار التفويض…";
+/* Status after repeated sign-in failures */
+"auth.failed" = "تعذّر تسجيل الدخول";
+/* Button that starts the sign-in over with a fresh code */
+"auth.tryAgain" = "إعادة المحاولة";
+/* Status when the device has no working connection */
+"auth.offline" = "لا يتوفر اتصال بالإنترنت";
+
+"settings.row.thumbnailQuality" = "جودة الصور المصغّرة";
+"settings.thumbnailQuality.auto" = "تلقائي";
+"settings.thumbnailQuality.low" = "منخفضة (320×180)";
+"settings.thumbnailQuality.medium" = "متوسطة (480×270)";
+"settings.thumbnailQuality.high" = "عالية (640×360)";
+"settings.thumbnailQuality.maximum" = "أعلى جودة (1280×720)";
+"settings.footer.thumbnailQuality" = "يختار الوضع التلقائي مستوى حسب حجم ذاكرة جهازك. الجودة الأعلى تعني تنزيلات أكبر وذاكرة أكثر لكل صورة مصغّرة، مما قد يبطئ التمرير على الأجهزة ذات ذاكرة الوصول العشوائي المحدودة.";
+"player.error.noSources" = "لم يتم تفعيل أي مصدر للتشغيل. فعِّل واحدًا في الإعدادات ← تصحيح الأخطاء ← مصادر التشغيل.";

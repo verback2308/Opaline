@@ -103,6 +103,7 @@
 		<string>vi</string>
 		<string>zh-Hans</string>
 		<string>zh-Hant</string>
+		<string>ar</string>
 	</array>
 	<key>AppManifestURL</key>
 	<string>$(APP_MANIFEST_URL)</string>
