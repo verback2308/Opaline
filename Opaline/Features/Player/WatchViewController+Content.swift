@@ -140,15 +140,45 @@ extension WatchViewController {
     /// kicked off once per video. `applyWatchPage` runs twice (cache, then
     /// network); everything above this is UI application and safe to
     /// re-run, but these are one-shot network calls.
+    ///
+    /// Staggered (#127): landing all at once, their page updates pile onto
+    /// the first render and the player attach, which is where the start-up
+    /// stalls are. SponsorBlock goes first, a segment at 0:00 must skip.
     private func startSideEffects(for videoId: String) {
         guard sideEffectsStartedForVideoId != videoId else {
             return
         }
         sideEffectsStartedForVideoId = videoId
-        fetchExternalServiceData(videoId: videoId)
-        prefetchPlaylistOptions()
         resetComments()
-        loadComments()
+        if SponsorBlockService.enabled {
+            fetchSponsorSegments(videoId: videoId)
+        }
+        // ponytail: fixed delays, key off the first played frame if a slow
+        // device still stalls inside them.
+        afterStartup(1.5, videoId: videoId) { [weak self] in
+            if ReturnYouTubeDislikeService.enabled {
+                self?.fetchRYDVotes(videoId: videoId)
+            }
+            self?.prefetchPlaylistOptions()
+        }
+        afterStartup(3, videoId: videoId) { [weak self] in
+            self?.loadComments()
+        }
+    }
+
+    /// Runs `work` after `delay` unless the screen has moved to another
+    /// video by then.
+    private func afterStartup(
+        _ delay: TimeInterval,
+        videoId: String,
+        _ work: @escaping () -> Void
+    ) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            guard self?.sideEffectsStartedForVideoId == videoId else {
+                return
+            }
+            work()
+        }
     }
 
     func applyChannelInfo(from page: WatchPage) {
@@ -255,15 +285,6 @@ extension WatchViewController {
         currentLikeStatus =
             page.likeStatus ?? .indifferent
         updateLikeDislikeUI()
-    }
-
-    func fetchExternalServiceData(videoId: String) {
-        if ReturnYouTubeDislikeService.enabled {
-            fetchRYDVotes(videoId: videoId)
-        }
-        if SponsorBlockService.enabled {
-            fetchSponsorSegments(videoId: videoId)
-        }
     }
 
     func fetchRYDVotes(videoId: String) {
