@@ -35,6 +35,8 @@
 "player.subtitles.off" = "Off";
 /* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
 "player.subtitles.autoSuffix" = " (auto)";
+/* Subtitle picker: opens the list of languages to machine-translate the track into */
+"player.subtitles.translate" = "Auto-translate";
 /* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
 "player.audioTrack.aiSuffix" = " (AI)";
 
