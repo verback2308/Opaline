@@ -37,7 +37,8 @@ final class SubtitleService {
         track: SubtitleTrack,
         completion: @escaping ([SubtitleCue]) -> Void
     ) {
-        if let stored = Self.storedCues(for: track), !stored.isEmpty {
+        if track.translationLanguage == nil,
+           let stored = Self.storedCues(for: track), !stored.isEmpty {
             AppLog.player("subtitles served from the downloaded copy")
             completion(stored)
             return
@@ -52,7 +53,10 @@ final class SubtitleService {
         }
         var queryItems = comps.queryItems ?? []
         // Replace existing fmt param (YouTube default is srv3/XML)
-        queryItems.removeAll { $0.name == "fmt" }
+        queryItems.removeAll { $0.name == "fmt" || $0.name == "tlang" }
+        if let target = track.translationLanguage {
+            queryItems.append(URLQueryItem(name: "tlang", value: target))
+        }
         queryItems.append(
             URLQueryItem(name: "fmt", value: "vtt")
         )
