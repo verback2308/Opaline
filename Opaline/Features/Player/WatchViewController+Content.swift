@@ -329,6 +329,9 @@ extension WatchViewController {
     }
 
     func applyRelatedVideos(from page: WatchPage) {
+        if applyDownloadsRail(for: page) {
+            return
+        }
         var related = page.relatedVideos
         // Up next leads the related list, except in a queue: there it is the
         // next queued item and already sits in the section above.
@@ -403,6 +406,50 @@ extension WatchViewController {
             queue.clear()
         }
         queue.seekTo(videoId: page.video.id)
+    }
+
+    /// A downloaded video plays the downloads list: the rail under it is
+    /// the rest of what is on the device, in that list's order, and playback
+    /// walks down it whether or not there is a network. Read from the store
+    /// on every page rather than handed over by the Downloads screen — the
+    /// queue is shared and a page arriving late empties it, which is how
+    /// which list you got came to depend on when the connection went away.
+    ///
+    /// A playlist, a mix or a hand-built queue is somebody's own order and
+    /// keeps the screen; only an idle player is handed the downloads.
+    private func applyDownloadsRail(for page: WatchPage) -> Bool {
+        guard DownloadStore.isDownloaded(page.video.id),
+              queue.videos.isEmpty || queue.isDownloads
+        else {
+            return false
+        }
+        // Rows that were only asked for have no file to play yet, and one
+        // download on its own is not a list to play through.
+        let list = DownloadStore.downloads()
+            .filter { DownloadStore.isDownloaded($0.id) }
+        guard list.count > 1,
+              list.contains(where: { $0.id == page.video.id })
+        else {
+            return false
+        }
+        if !queue.isDownloads {
+            queue.setQueue(
+                list,
+                playlistId: PlaybackQueue.downloadsPlaylistId,
+                title: "library.downloads".localized
+            )
+        }
+        queue.seekTo(videoId: page.video.id)
+        let others = queue.videos.filter { $0.id != page.video.id }
+        isLoadingRelated = false
+        allRelatedVideos = others
+        visibleRelatedVideos = Array(
+            others.prefix(WatchPaging.relatedBatch)
+        )
+        refreshQueuePanel()
+        relatedCollectionView.reloadData()
+        relatedCollectionView.setContentOffset(.zero, animated: false)
+        return true
     }
 
     private func enrichWithChannelId(
