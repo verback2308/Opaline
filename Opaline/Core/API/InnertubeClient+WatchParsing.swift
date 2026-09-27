@@ -39,14 +39,17 @@ extension InnertubeClient {
     ) -> String? {
         let descKey =
             "expandableVideoDescriptionBodyRenderer"
+        // WEB now ships the body as `attributedDescriptionBodyText`; TV still
+        // sends `descriptionBodyText`. Never fall back to `showMoreText`: that
+        // is the "...more" button label, not the description.
         if let renderer = firstRenderer(
             in: json, named: descKey
+        ), let body = attributedText(
+            from: renderer["attributedDescriptionBodyText"]
+        ) ?? simpleText(
+            from: renderer["descriptionBodyText"]
         ) {
-            return simpleText(
-                from: renderer["descriptionBodyText"]
-            ) ?? simpleText(
-                from: renderer["showMoreText"]
-            )
+            return body
         }
         if let renderer = firstRenderer(
             in: json,
