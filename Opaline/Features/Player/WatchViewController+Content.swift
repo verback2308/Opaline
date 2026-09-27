@@ -25,6 +25,8 @@ private func formatVoteCount(_ count: Int) -> String {
 
 extension WatchViewController {
     func loadInitialState() {
+        // Each video's numbers stand on their own.
+        PerfTrace.resetTallies()
         titleLabel.text = initialVideo.title
         metaLabel.text = buildMetaText(
             viewCount: initialVideo.viewCount,
@@ -110,6 +112,12 @@ extension WatchViewController {
     }
 
     func applyWatchPage(_ page: WatchPage) {
+        PerfTrace.measure("watch.applyPage") {
+            applyWatchPageSteps(page)
+        }
+    }
+
+    private func applyWatchPageSteps(_ page: WatchPage) {
         watchPage = page
         cache.setWatchPage(page, videoId: initialVideo.id)
         title = page.video.title
@@ -132,15 +140,45 @@ extension WatchViewController {
     /// kicked off once per video. `applyWatchPage` runs twice (cache, then
     /// network); everything above this is UI application and safe to
     /// re-run, but these are one-shot network calls.
+    ///
+    /// Staggered (#127): landing all at once, their page updates pile onto
+    /// the first render and the player attach, which is where the start-up
+    /// stalls are. SponsorBlock goes first, a segment at 0:00 must skip.
     private func startSideEffects(for videoId: String) {
         guard sideEffectsStartedForVideoId != videoId else {
             return
         }
         sideEffectsStartedForVideoId = videoId
-        fetchExternalServiceData(videoId: videoId)
-        prefetchPlaylistOptions()
         resetComments()
-        loadComments()
+        if SponsorBlockService.enabled {
+            fetchSponsorSegments(videoId: videoId)
+        }
+        // ponytail: fixed delays, key off the first played frame if a slow
+        // device still stalls inside them.
+        afterStartup(1.5, videoId: videoId) { [weak self] in
+            if ReturnYouTubeDislikeService.enabled {
+                self?.fetchRYDVotes(videoId: videoId)
+            }
+            self?.prefetchPlaylistOptions()
+        }
+        afterStartup(3, videoId: videoId) { [weak self] in
+            self?.loadComments()
+        }
+    }
+
+    /// Runs `work` after `delay` unless the screen has moved to another
+    /// video by then.
+    private func afterStartup(
+        _ delay: TimeInterval,
+        videoId: String,
+        _ work: @escaping () -> Void
+    ) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            guard self?.sideEffectsStartedForVideoId == videoId else {
+                return
+            }
+            work()
+        }
     }
 
     func applyChannelInfo(from page: WatchPage) {
@@ -181,18 +219,40 @@ extension WatchViewController {
         isSubscribed = page.isSubscribed
         subscribeButton.isHidden = false
         descriptionText = page.description ?? ""
-        applyDescriptionText()
+        // Collapsed first, so the text view is left empty below.
         descriptionExpanded = false
+        applyDescriptionText()
         updateDescriptionUI()
     }
 
-    /// Rebuilds the description's attributed text — called both when the
-    /// video's description is applied and when the theme changes, since the
-    /// link color is baked into the attributed string. The linkify pass is
-    /// skipped when neither input changed since the last call (the watch
-    /// page landing twice, or a theme re-apply with the same text).
+    /// Rebuilds the description's attributed text — called when the
+    /// video's description is applied, when it is expanded or collapsed,
+    /// and when the theme changes, since the link color is baked into the
+    /// attributed string. Nothing is built while the description is
+    /// collapsed, and the linkify pass is skipped when neither input
+    /// changed since the last call (the watch page landing twice, or a
+    /// theme re-apply with the same text).
     func applyDescriptionText() {
+        PerfTrace.measure("watch.description") {
+            applyDescriptionTextSteps()
+        }
+    }
+
+    private func applyDescriptionTextSteps() {
         let theme = ThemeManager.shared
+        // Collapsed, the description is hidden — but hidden only stops it
+        // from being drawn. It is a non-scrolling `UITextView` with no
+        // height constraint, so the layout engine still asks it for an
+        // intrinsic size, and a text view answers that by laying out every
+        // glyph it holds. That whole pass used to run inside the layout
+        // that follows the watch page landing, which is where the stall
+        // reported in #127 sits. Empty while collapsed costs nothing; the
+        // text is built when the description is actually opened.
+        guard descriptionExpanded else {
+            descriptionLabel.attributedText = nil
+            descriptionAttributedCache = nil
+            return
+        }
         if let cached = descriptionAttributedCache,
            cached.text == descriptionText,
            cached.isDark == theme.isDark {
@@ -225,15 +285,6 @@ extension WatchViewController {
         currentLikeStatus =
             page.likeStatus ?? .indifferent
         updateLikeDislikeUI()
-    }
-
-    func fetchExternalServiceData(videoId: String) {
-        if ReturnYouTubeDislikeService.enabled {
-            fetchRYDVotes(videoId: videoId)
-        }
-        if SponsorBlockService.enabled {
-            fetchSponsorSegments(videoId: videoId)
-        }
     }
 
     func fetchRYDVotes(videoId: String) {
@@ -305,7 +356,9 @@ extension WatchViewController {
         )
         populateQueueIfNeeded(from: page)
         refreshQueuePanel()
-        relatedCollectionView.reloadData()
+        PerfTrace.measure("watch.relatedReload") {
+            relatedCollectionView.reloadData()
+        }
         // Zeroed here and not only on the way out of the previous video: the
         // list is often handed its content while the sidebar has no size yet,
         // and when the frame grows from zero the flow layout answers with a
