@@ -231,6 +231,11 @@
 "settings.row.backgroundPlayback" = "Arka Planda Oynatma";
 "settings.row.pip" = "Picture-in-Picture";
 "settings.row.hideStatusBar" = "Tam Ekranda Durum Çubuğunu Gizle";
+"settings.row.subtitleSize" = "Subtitle Size";
+"settings.subtitleSize.small" = "Small";
+"settings.subtitleSize.medium" = "Medium";
+"settings.subtitleSize.large" = "Large";
+"settings.subtitleSize.extraLarge" = "Extra Large";
 "settings.row.zoomToFill" = "Tam Ekranda Doldurma İçin Yakınlaştır";
 "settings.row.showShorts" = "Shorts'ları göster";
 "settings.row.autoplay" = "Otomatik Oynatma";

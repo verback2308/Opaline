@@ -13,7 +13,7 @@ final class SettingsViewController: UIViewController {
         case backgroundPlayback, pipEnabled, hideStatusBar
         case downloadQuality, downloadComments, downloadCaptions
         case showShorts, shortsPlayer, shortsGrouping
-        case autoZoomToFill
+        case autoZoomToFill, subtitleSize
         case autoplayEnabled, autoplayMixEnabled
         case autoDubEnabled, autoDubLanguage, autoDubIgnoreAI
         case homeLayout, defaultTab, hiddenShelves
@@ -237,6 +237,11 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
                 "settings.row.downloadCaptions".localized,
                 value: DownloadPreferences.captionsDisplayName
             )
+        case .subtitleSize:
+            return makeDisclosureCell(
+                "settings.row.subtitleSize".localized,
+                value: SubtitleSize.current.displayName
+            )
         case .backgroundPlayback:
             let bgOn = BackgroundPlaybackService.isEnabled
             return makeToggleCell(
@@ -437,6 +442,8 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
             showDownloadCommentsPicker()
         case .downloadCaptions:
             showDownloadCaptionsPicker()
+        case .subtitleSize:
+            showSubtitleSizePicker()
         default:
             return false
         }

@@ -152,9 +152,7 @@ final class VideoPlayerView: UIView {
     let subtitleLabel: UILabel = {
         let label = UILabel()
         label.textColor = .white
-        label.font = UIFont.systemFont(
-            ofSize: 16, weight: .semibold
-        )
+        label.font = SubtitleSize.current.font
         label.numberOfLines = 0
         label.textAlignment = .center
         label.backgroundColor = UIColor.black

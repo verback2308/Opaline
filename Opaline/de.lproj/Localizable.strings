@@ -225,6 +225,11 @@
 "settings.row.backgroundPlayback" = "Hintergrundwiedergabe";
 "settings.row.pip" = "Bild im Bild";
 "settings.row.hideStatusBar" = "Statusleiste im Vollbild ausblenden";
+"settings.row.subtitleSize" = "Subtitle Size";
+"settings.subtitleSize.small" = "Small";
+"settings.subtitleSize.medium" = "Medium";
+"settings.subtitleSize.large" = "Large";
+"settings.subtitleSize.extraLarge" = "Extra Large";
 "settings.row.zoomToFill" = "Zoom zum Füllen im Vollbild";
 "settings.row.showShorts" = "Shorts anzeigen";
 "settings.row.autoplay" = "Automatische Wiedergabe";

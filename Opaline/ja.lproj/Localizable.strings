@@ -231,6 +231,11 @@
 "settings.row.backgroundPlayback" = "バックグラウンド再生";
 "settings.row.pip" = "Picture-in-Picture";
 "settings.row.hideStatusBar" = "フルスクリーンでステータスバーを隠す";
+"settings.row.subtitleSize" = "Subtitle Size";
+"settings.subtitleSize.small" = "Small";
+"settings.subtitleSize.medium" = "Medium";
+"settings.subtitleSize.large" = "Large";
+"settings.subtitleSize.extraLarge" = "Extra Large";
 "settings.row.zoomToFill" = "フルスクリーンでズームしてフィル";
 "settings.row.showShorts" = "ショート動画を表示";
 "settings.row.autoplay" = "自動再生";

@@ -332,6 +332,12 @@
 "settings.row.backgroundPlayback" = "Background Playback";
 "settings.row.pip" = "Picture-in-Picture";
 "settings.row.hideStatusBar" = "Hide Status Bar in Fullscreen";
+/* Settings > Playback: point size of the player subtitle overlay */
+"settings.row.subtitleSize" = "Subtitle Size";
+"settings.subtitleSize.small" = "Small";
+"settings.subtitleSize.medium" = "Medium";
+"settings.subtitleSize.large" = "Large";
+"settings.subtitleSize.extraLarge" = "Extra Large";
 "settings.row.zoomToFill" = "Zoom to Fill in Fullscreen";
 "settings.row.showShorts" = "Show Shorts";
 "settings.row.shortsPlayer" = "Open Shorts in";

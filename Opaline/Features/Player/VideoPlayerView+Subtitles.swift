@@ -24,6 +24,8 @@ extension VideoPlayerView {
         let cue = activeCue(at: time)
         if let cue {
             if subtitleLabel.text != cue.text {
+                // Per cue, not per tick: picks up a size changed in Settings.
+                subtitleLabel.font = SubtitleSize.current.font
                 subtitleLabel.text = cue.text
             }
             if subtitleLabel.isHidden {

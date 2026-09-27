@@ -190,6 +190,11 @@
 "settings.row.backgroundPlayback" = "Phát trong nền";
 "settings.row.pip" = "Hình trong hình";
 "settings.row.hideStatusBar" = "Ẩn thanh trạng thái khi toàn màn hình";
+"settings.row.subtitleSize" = "Subtitle Size";
+"settings.subtitleSize.small" = "Small";
+"settings.subtitleSize.medium" = "Medium";
+"settings.subtitleSize.large" = "Large";
+"settings.subtitleSize.extraLarge" = "Extra Large";
 "settings.row.zoomToFill" = "Thu phóng vừa màn hình khi toàn màn hình";
 "settings.row.showShorts" = "Hiện Shorts";
 "settings.row.shortsPlayer" = "Mở Shorts trong";

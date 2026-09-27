@@ -231,6 +231,11 @@
 "settings.row.backgroundPlayback" = "背景播放";
 "settings.row.pip" = "子母畫面";
 "settings.row.hideStatusBar" = "全螢幕時隱藏狀態列";
+"settings.row.subtitleSize" = "Subtitle Size";
+"settings.subtitleSize.small" = "Small";
+"settings.subtitleSize.medium" = "Medium";
+"settings.subtitleSize.large" = "Large";
+"settings.subtitleSize.extraLarge" = "Extra Large";
 "settings.row.zoomToFill" = "全螢幕時縮放以填充";
 "settings.row.showShorts" = "顯示 Shorts";
 "settings.row.autoplay" = "自動播放";
