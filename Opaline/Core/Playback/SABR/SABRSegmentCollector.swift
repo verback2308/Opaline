@@ -10,11 +10,11 @@ struct SABRPolicy {
 
 /// Reads one response and keeps the one segment it was asked for.
 ///
-/// The first media header for the requested format claims the response: its
-/// `MEDIA` parts are collected and everything else the server sends — the
-/// other track, the segments after this one — is dropped on the floor. That is
-/// how googlevideo's player adapter does it, and it is what makes a request
-/// mean one segment rather than "some of the stream, from around here".
+/// The first media header for the requested format and sequence claims the
+/// response: its `MEDIA` parts are collected and everything else the server
+/// sends — the other track, the segments around this one — is dropped on the
+/// floor. That is how googlevideo's player adapter does it, and it is what
+/// makes a request mean one segment rather than "some of the stream, from around here".
 final class SABRSegmentCollector {
     let request: SABRSegmentRequest
     private let reader = UMPReader()
@@ -135,12 +135,14 @@ final class SABRSegmentCollector {
         // request for a dub ends up playing the original.
         guard wantedHeaderId == nil, header.itag == request.format.itag,
               header.isInit == request.isInit,
-              Self.sameTrack(header.xtags, request.format.xtags) else {
+              Self.sameTrack(header.xtags, request.format.xtags),
+              isWantedSequence(header) else {
             return
         }
         wantedHeaderId = id
         AppLog.hls(
-            "sabr \(label) served itag \(header.itag) xtags \(header.xtags ?? "-")"
+            "sabr \(label) served itag \(header.itag) seq \(header.sequence)"
+                + " xtags \(header.xtags ?? "-")"
         )
         // An init segment is not a position in the stream, so it must not be
         // acknowledged as one: a buffered range starting at 0 alongside a
@@ -158,6 +160,18 @@ final class SABRSegmentCollector {
             endSequence: header.sequence,
             timescale: header.timescale
         )
+    }
+
+    /// The server may open its answer a segment early, from what it thinks the
+    /// client still lacks. Claiming that header handed segment N back for N+1 —
+    /// the picture froze while audio ran on. A header without a sequence is
+    /// taken as before.
+    private func isWantedSequence(_ header: MediaHeader) -> Bool {
+        guard request.isInit || header.sequence == 0 || header.sequence == request.sequence else {
+            AppLog.hls("sabr \(label) skipped seq \(header.sequence)")
+            return false
+        }
+        return true
     }
 
     /// A `MEDIA` payload leads with the varint id of the header it belongs to.
