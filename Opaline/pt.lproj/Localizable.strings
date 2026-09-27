@@ -227,6 +227,11 @@
 "settings.row.backgroundPlayback" = "Reprodução em segundo plano";
 "settings.row.pip" = "Picture-in-Picture";
 "settings.row.hideStatusBar" = "Ocultar barra de status em tela cheia";
+"settings.row.subtitleSize" = "Subtitle Size";
+"settings.subtitleSize.small" = "Small";
+"settings.subtitleSize.medium" = "Medium";
+"settings.subtitleSize.large" = "Large";
+"settings.subtitleSize.extraLarge" = "Extra Large";
 "settings.row.zoomToFill" = "Ampliar para preencher em tela cheia";
 "settings.row.showShorts" = "Mostrar Shorts";
 "settings.row.autoplay" = "Reprodução automática";

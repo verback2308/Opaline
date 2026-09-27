@@ -231,6 +231,11 @@
 "settings.row.backgroundPlayback" = "后台播放";
 "settings.row.pip" = "画中画";
 "settings.row.hideStatusBar" = "全屏时隐藏状态栏";
+"settings.row.subtitleSize" = "Subtitle Size";
+"settings.subtitleSize.small" = "Small";
+"settings.subtitleSize.medium" = "Medium";
+"settings.subtitleSize.large" = "Large";
+"settings.subtitleSize.extraLarge" = "Extra Large";
 "settings.row.zoomToFill" = "全屏时缩放以填充";
 "settings.row.showShorts" = "显示 Shorts";
 "settings.row.autoplay" = "自动播放";

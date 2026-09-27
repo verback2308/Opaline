@@ -188,6 +188,11 @@
 "settings.row.backgroundPlayback" = "Фонове відтворення";
 "settings.row.pip" = "Картинка в картинці";
 "settings.row.hideStatusBar" = "Приховувати рядок стану в повноекранному режимі";
+"settings.row.subtitleSize" = "Subtitle Size";
+"settings.subtitleSize.small" = "Small";
+"settings.subtitleSize.medium" = "Medium";
+"settings.subtitleSize.large" = "Large";
+"settings.subtitleSize.extraLarge" = "Extra Large";
 "settings.row.zoomToFill" = "Заповнювати екран у повноекранному режимі";
 "settings.row.showShorts" = "Показувати Shorts";
 "settings.row.shortsPlayer" = "Відкривати Shorts у";
