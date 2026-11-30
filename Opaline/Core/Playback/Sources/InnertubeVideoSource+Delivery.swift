@@ -42,9 +42,25 @@ extension InnertubeVideoSource {
             case .failure(let error):
                 AppLog.player(
                     "delivery \(stream.label) failed (\(error.localizedDescription))"
+                        + deliveryFailureDetail(error)
                 )
             }
             completion(result)
         }
     }
+}
+
+/// The localized text of an APIError names only its case number. Say
+/// what failed, but for a transport error only the domain and code: its
+/// description carries the signed googlevideo URL, client IP included,
+/// and the log can be exported.
+private func deliveryFailureDetail(_ error: Error) -> String {
+    guard let apiError = error as? APIError else {
+        return ""
+    }
+    if case .transport(let underlying) = apiError {
+        let ns = underlying as NSError
+        return " — transport \(ns.domain) \(ns.code)"
+    }
+    return " — \(apiError)"
 }
