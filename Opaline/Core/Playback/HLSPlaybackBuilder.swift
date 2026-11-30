@@ -98,17 +98,7 @@ private extension HLSPlaybackBuilder {
             end: Int64(format.indexRangeEnd),
             headers: headers
         )
-        // A few kilobytes: when googlevideo has not answered in a few seconds
-        // it is not going to, and the default one-minute wait held the whole
-        // source chain on this request. One retry covers a dropped connection.
-        fetchRangeData(request: req, timeout: indexTimeout) { data in
-            if data != nil {
-                completion(data)
-                return
-            }
-            AppLog.hls("sidx fetch got nothing, retrying once")
-            fetchRangeData(request: req, timeout: indexTimeout, completion: completion)
-        }
+        fetchIndexRange(request: req, completion: completion)
     }
 
     static func processSidxData(

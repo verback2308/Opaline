@@ -81,6 +81,24 @@ extension HLSPlaybackBuilder {
         task.resume()
     }
 
+    /// A DASH index range: a few kilobytes, so when googlevideo has not
+    /// answered in a few seconds it is not going to, and the default
+    /// one-minute wait held the whole source chain on it. One retry covers
+    /// a dropped connection.
+    static func fetchIndexRange(
+        request: RangeRequest,
+        completion: @escaping (Data?) -> Void
+    ) {
+        fetchRangeData(request: request, timeout: indexTimeout) { data in
+            if data != nil {
+                completion(data)
+                return
+            }
+            AppLog.hls("index fetch got nothing, retrying once")
+            fetchRangeData(request: request, timeout: indexTimeout, completion: completion)
+        }
+    }
+
     /// Fetch a byte range from a URL with custom headers.
     static func fetchRangeData(
         request: RangeRequest,
