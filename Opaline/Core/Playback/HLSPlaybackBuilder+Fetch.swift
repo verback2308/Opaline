@@ -61,6 +61,8 @@ extension HLSPlaybackBuilder {
     ) {
         var urlReq = URLRequest(url: request.url)
         urlReq.httpMethod = "HEAD"
+        // Same host and same stall as the index fetch that follows it.
+        urlReq.timeoutInterval = indexTimeout
         for (key, value) in request.headers {
             urlReq.setValue(value, forHTTPHeaderField: key)
         }
