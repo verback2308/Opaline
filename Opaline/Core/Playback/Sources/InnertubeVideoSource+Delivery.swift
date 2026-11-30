@@ -42,6 +42,9 @@ extension InnertubeVideoSource {
             case .failure(let error):
                 AppLog.player(
                     "delivery \(stream.label) failed (\(error.localizedDescription))"
+                        // The localized text of an APIError names only the
+                        // case number; the value says what actually failed.
+                        + (error is APIError ? " — \(error)" : "")
                 )
             }
             completion(result)

@@ -8,6 +8,9 @@ extension HLSPlaybackBuilder {
     /// this in one range is refused outright, which is what the probe leans on.
     private static let throttleWindowBytes: Int64 = 1_050_000
 
+    /// How long one index request may take before it is given up.
+    static let indexTimeout: TimeInterval = 8
+
     /// A HEAD asking for a range twice the throttle window. A flagged identity
     /// refuses it with 403; a clean one answers 206. HEAD carries no body, so
     /// the probe costs nothing and does not spend the window either way.
@@ -81,9 +84,13 @@ extension HLSPlaybackBuilder {
     /// Fetch a byte range from a URL with custom headers.
     static func fetchRangeData(
         request: RangeRequest,
+        timeout: TimeInterval? = nil,
         completion: @escaping (Data?) -> Void
     ) {
         var urlReq = URLRequest(url: request.url)
+        if let timeout {
+            urlReq.timeoutInterval = timeout
+        }
         for (headerKey, headerVal) in request.headers {
             urlReq.setValue(headerVal, forHTTPHeaderField: headerKey)
         }
