@@ -262,7 +262,7 @@ private extension InnertubeClient {
             if let raw = renderer[
                 "percentDurationWatched"
             ] as? Double {
-                let frac = raw > 1 ? raw / 100.0 : raw
+                let frac = VideoRendererParserChain.watchedFraction(percent: raw)
                 if frac > 0.03 {
                     return frac
                 }

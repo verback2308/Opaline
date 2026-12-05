@@ -207,6 +207,13 @@ enum VideoRendererParserChain {
         return []
     }
 
+    /// `percentDurationWatched` is a whole percentage, 0–100. Guessing the
+    /// unit from the value ("over 1 means percent") read 1 % as the whole
+    /// video, so a barely started video showed fully watched.
+    static func watchedFraction(percent: Double) -> Double {
+        min(max(percent / 100, 0), 1)
+    }
+
     private static func extractResumeFraction(
         _ overlays: [[String: Any]]
     ) -> Double? {
@@ -224,8 +231,7 @@ enum VideoRendererParserChain {
                 if let raw = renderer[
                     "percentDurationWatched"
                 ] as? Double {
-                    return raw > 1
-                        ? raw / 100.0 : raw
+                    return watchedFraction(percent: raw)
                 }
             }
         }
