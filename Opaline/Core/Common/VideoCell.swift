@@ -18,6 +18,8 @@ class VideoCell: UICollectionViewCell {
     private let progressTrack = UIView()
     private let progressFill = UIView()
     private var watchFraction: CGFloat = 0
+    /// The video whose bar is showing, to redraw it on a progress refresh.
+    private var progressVideo: Video?
     private let channelAvatarView = ThumbnailImageView(frame: .zero)
     private let titleLabel = UILabel()
     private let channelLabel = UILabel()
@@ -49,6 +51,12 @@ class VideoCell: UICollectionViewCell {
             self,
             selector: #selector(applyTheme),
             name: ThemeManager.didChangeNotification,
+            object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(refreshWatchProgress),
+            name: .watchProgressDidRefresh,
             object: nil
         )
     }
@@ -105,6 +113,7 @@ class VideoCell: UICollectionViewCell {
 
     override func prepareForReuse() {
         super.prepareForReuse()
+        progressVideo = nil
         hideSkeleton()
         representedChannelId = nil
         thumbnail.cancel()
@@ -434,6 +443,7 @@ extension VideoCell {
     /// a bar from some earlier viewing promises a resume that will not
     /// happen.
     private func applyWatchProgress(for video: Video) {
+        progressVideo = video
         if video.playlistId == nil,
            let prog = WatchProgressStore.shared.progress(
                forVideoId: video.id
@@ -446,5 +456,16 @@ extension VideoCell {
             progressTrack.isHidden = true
             progressFill.isHidden = true
         }
+    }
+
+    /// Redraws just the bar in place: reloading the cell instead would
+    /// reset the rail or shelf it sits in back to its first card.
+    @objc
+    private func refreshWatchProgress() {
+        guard let progressVideo else {
+            return
+        }
+        applyWatchProgress(for: progressVideo)
+        setNeedsLayout()
     }
 }

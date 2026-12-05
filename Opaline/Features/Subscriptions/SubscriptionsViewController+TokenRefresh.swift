@@ -10,22 +10,6 @@ extension SubscriptionsViewController {
             name: .tokenDidRefresh,
             object: nil
         )
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleWatchProgressRefresh),
-            name: .watchProgressDidRefresh,
-            object: nil
-        )
-    }
-
-    /// Rows read their progress bar when configured, so redraw the
-    /// visible ones; off-screen rows pick it up as they scroll in.
-    @objc
-    func handleWatchProgressRefresh() {
-        guard let visible = tableView.indexPathsForVisibleRows, !visible.isEmpty else {
-            return
-        }
-        tableView.reloadRows(at: visible, with: .none)
     }
 
     @objc
