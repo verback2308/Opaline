@@ -114,12 +114,33 @@ class HomeViewController: VideosViewController {
             name: UIApplication.didBecomeActiveNotification,
             object: nil
         )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleWatchProgressRefresh),
+            name: .watchProgressDidRefresh,
+            object: nil
+        )
         loadCachedOrFetchFeed()
     }
 
     @objc
     private func handleDidBecomeActive() {
         adoptFreshCacheIfNeeded()
+    }
+
+    /// Refreshed feeds can carry new watch progress. Only the visible
+    /// cells are redrawn: swapping in the new feed here as well would change
+    /// the item count under the reload.
+    @objc
+    private func handleWatchProgressRefresh() {
+        guard let collectionView else {
+            return
+        }
+        let visible = collectionView.indexPathsForVisibleItems
+        guard !visible.isEmpty else {
+            return
+        }
+        collectionView.reloadItems(at: visible)
     }
 
     @objc
