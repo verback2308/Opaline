@@ -99,6 +99,7 @@ extension VideoPlayerView {
             available: available
         )
         guard available else {
+            pipSuspendedObservation = nil
             pipController = nil
             return
         }
@@ -107,9 +108,25 @@ extension VideoPlayerView {
                 playerLayer: playerLayer
             )
             pipController?.delegate = self
+            observePiPSuspension()
         }
         if #available(iOS 14.2, *) {
             pipController?.canStartPictureInPictureAutomaticallyFromInline = true
+        }
+    }
+
+    /// The window hidden at the screen edge shows no video, but iOS has no
+    /// public event for it. `isPictureInPictureSuspended` is the closest
+    /// public signal; the watch screen goes audio-only while it is set.
+    private func observePiPSuspension() {
+        pipSuspendedObservation = pipController?.observe(
+            \.isPictureInPictureSuspended, options: [.new]
+        ) { [weak self] _, change in
+            let suspended = change.newValue ?? false
+            DispatchQueue.main.async {
+                self?.pipTrace("suspended=\(suspended)")
+                self?.onPiPSuspendedChange?(suspended)
+            }
         }
     }
 

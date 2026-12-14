@@ -268,7 +268,8 @@ private extension HLSPlaybackBuilder {
                 + audioPeak,
             codecs: codecs,
             resolution: "\(width)x\(height)",
-            uris: uris
+            uris: uris,
+            audioOnly: .init(bandwidth: audioPeak, codecs: audFmt.codecs)
         )
         loader.register(path: "master.m3u8", content: mainPl)
         let audioOnlyPl = HLSGenerator.audioOnlyMainPlaylist(
