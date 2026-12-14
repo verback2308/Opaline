@@ -24,6 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // The player has to know how the phone is held the moment it opens —
         // too late to start asking then.
         HeldOrientation.startTracking()
+        NetworkType.startMonitoring()
         window = UIWindow(frame: UIScreen.main.bounds)
         window?.rootViewController = makeSplashViewController()
         window?.makeKeyAndVisible()

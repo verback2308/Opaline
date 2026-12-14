@@ -52,9 +52,11 @@ extension WatchViewController {
         let tn = ThemeManager.didChangeNotification
         let bg = UIApplication.didEnterBackgroundNotification
         let fg = UIApplication.willEnterForegroundNotification
+        let net = Notification.Name.networkTypeDidChange
         nc.addObserver(self, selector: #selector(applyTheme), name: tn, object: nil)
         nc.addObserver(self, selector: #selector(appDidEnterBackground), name: bg, object: nil)
         nc.addObserver(self, selector: #selector(appWillEnterForeground), name: fg, object: nil)
+        nc.addObserver(self, selector: #selector(networkTypeDidChange), name: net, object: nil)
         nc.addObserver(
             self,
             selector: #selector(queueDidChange),

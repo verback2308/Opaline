@@ -47,6 +47,7 @@ extension WatchViewController {
             waitsToMinimizeStalling: minimizeStalling
         )
         let pv = getOrCreatePlayerView()
+        pv.onPiPSuspendedChange = { [weak self] in self?.pipSuspensionChanged($0) }
         configureSponsorBlock(on: pv)
         playerContainer.bringSubviewToFront(pv)
         pv.attach(player: player)

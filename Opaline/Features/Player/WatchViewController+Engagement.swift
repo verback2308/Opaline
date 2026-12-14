@@ -12,8 +12,8 @@ extension WatchViewController {
             "appDidEnterBackground: bgEnabled=\(bgEnabled)"
         )
         backgroundEnteredAt = Date()
-        // Layer/PiP background handling lives in VideoPlayerView.
         guard !bgEnabled else {
+            scheduleBackgroundAudioOnly()
             return
         }
         // Auto-PiP may still be starting — pausing now would kill it, so the
@@ -29,6 +29,7 @@ extension WatchViewController {
     @objc
     func appWillEnterForeground() {
         AppLog.player("appWillEnterForeground")
+        restoreVideoAfterBackground()
         let elapsed = backgroundEnteredAt.map {
             Date().timeIntervalSince($0)
         } ?? 0

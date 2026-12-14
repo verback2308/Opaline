@@ -15,6 +15,13 @@ enum HLSGenerator {
         let audio: String
     }
 
+    /// An audio-only variant listed beside the video one, sharing its audio
+    /// rendition. See `UnseenAudioOnly`.
+    struct AudioOnlyVariant {
+        let bandwidth: Int
+        let codecs: String
+    }
+
     struct SidxHeader {
         let timescale: UInt32
         let referenceCount: Int
@@ -125,12 +132,16 @@ enum HLSGenerator {
         return lines.joined(separator: "\n") + "\n"
     }
 
-    /// Generate a main playlist with video and audio.
+    /// Generate a main playlist with video and audio. With `audioOnly`, a
+    /// second variant carries the sound alone; capping the item's
+    /// `preferredPeakBitRate` below the video variant moves AVPlayer onto it
+    /// the way it moves between bitrates, with no gap in the audio.
     static func mainPlaylist(
         bandwidth: Int,
         codecs: String,
         resolution: String,
-        uris: PlaylistURIs
+        uris: PlaylistURIs,
+        audioOnly: AudioOnlyVariant? = nil
     ) -> String {
         var lines: [String] = []
         lines.append("#EXTM3U")
@@ -148,6 +159,13 @@ enum HLSGenerator {
             + ",AUDIO=\"audio\""
         lines.append(streamInf)
         lines.append(uris.video)
+        if let audioOnly {
+            lines.append(
+                "#EXT-X-STREAM-INF:BANDWIDTH=\(audioOnly.bandwidth)"
+                    + ",CODECS=\"\(audioOnly.codecs)\",AUDIO=\"audio\""
+            )
+            lines.append(uris.audio)
+        }
         return lines.joined(separator: "\n") + "\n"
     }
 

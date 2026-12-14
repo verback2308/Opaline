@@ -100,6 +100,9 @@ final class VideoPlayerView: UIView {
     }
 
     var pipController: AVPictureInPictureController?
+    var pipSuspendedObservation: NSKeyValueObservation?
+    /// PiP was suspended or resumed; see `observePiPSuspension`.
+    var onPiPSuspendedChange: ((Bool) -> Void)?
     let rewindButton = UIButton(type: .system)
     let playPauseButton = UIButton(type: .system)
     let forwardButton = UIButton(type: .system)
