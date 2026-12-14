@@ -1,9 +1,8 @@
 import UIKit
 
 /// Handles `ytlite://` and youtube.com links passed to the app via
-/// `application(_:open:options:)`. The pre-scene, single-window
-/// `AppDelegate` hook is correct here (see `CLAUDE.md`: no scene delegates,
-/// iOS 12 is the primary target).
+/// `application(_:open:options:)`. UIKit calls it directly on iOS 12; on
+/// iOS 13+ `SceneDelegate` forwards the scene's URL contexts to it.
 extension AppDelegate {
     func application(
         _ app: UIApplication,

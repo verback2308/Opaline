@@ -24,18 +24,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // The player has to know how the phone is held the moment it opens —
         // too late to start asking then.
         HeldOrientation.startTracking()
-        window = UIWindow(frame: UIScreen.main.bounds)
-        window?.rootViewController = makeSplashViewController()
-        window?.makeKeyAndVisible()
-        applyWindowTheme()
-        // Build the real UI while the splash is still covering the screen.
-        // Its fade is a Core Animation animation, so it keeps running on the
-        // render server even though this blocks the main thread for a while
-        // — the cold-start cost is paid behind the logo instead of in front
-        // of the user. Deferred by one turn so the splash gets its first
-        // frame out before we take the thread.
-        DispatchQueue.main.async { [weak self] in
-            self?.preloadMainIfNeeded()
+        // iOS 13+ runs the scene lifecycle: `SceneDelegate` installs the
+        // window once the scene connects. iOS 12 has no scenes.
+        if #unavailable(iOS 13.0) {
+            installWindow(UIWindow(frame: UIScreen.main.bounds))
         }
 
         NotificationCenter.default.addObserver(
@@ -59,6 +51,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
 
+    /// Puts the splash on screen in the app's one window. Called from
+    /// `didFinishLaunching` on iOS 12 and from `SceneDelegate` on iOS 13+.
+    func installWindow(_ window: UIWindow) {
+        self.window = window
+        window.rootViewController = makeSplashViewController()
+        window.makeKeyAndVisible()
+        applyWindowTheme()
+        // Build the real UI while the splash is still covering the screen.
+        // Its fade is a Core Animation animation, so it keeps running on the
+        // render server even though this blocks the main thread for a while
+        // — the cold-start cost is paid behind the logo instead of in front
+        // of the user. Deferred by one turn so the splash gets its first
+        // frame out before we take the thread.
+        DispatchQueue.main.async { [weak self] in
+            self?.preloadMainIfNeeded()
+        }
+    }
+
     /// System-drawn elements (table section headers/footers, switches,
     /// segmented controls, alerts) resolve dynamic colors from the window's
     /// trait, not the app palette — keep the two in sync.
@@ -70,6 +80,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
     }
 
+    /// Called by UIKit on iOS 12 and by `SceneDelegate.sceneDidBecomeActive`
+    /// on iOS 13+, where UIKit sends it to the scene instead.
     func applicationDidBecomeActive(_ application: UIApplication) {
         // Auto theme can go stale in the background (schedule boundary or a
         // system appearance change while suspended).
