@@ -13,8 +13,6 @@ extension VideoPlayerView {
             // here left the overlay up for good over a video that started a
             // moment later, e.g. one opened from history at its saved point.
             guard self.player?.rate ?? 0 > 0 else {
-                let status = self.player?.timeControlStatus.rawValue ?? -1
-                AppLog.player("auto-hide postponed: not playing yet (status \(status))")
                 self.hidesControlsOncePlaying = true
                 return
             }
