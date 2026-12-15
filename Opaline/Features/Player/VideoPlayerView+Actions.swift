@@ -80,6 +80,7 @@ extension CGFloat {
 extension VideoPlayerView {
     func setControls(visible: Bool, animated: Bool) {
         controlsVisible = visible
+        hidesControlsOncePlaying = hidesControlsOncePlaying && visible
         // `updateProgress` skips the seek bar while the overlay is hidden,
         // so catch it up before it comes back into view.
         if visible, let time = player?.currentTime() {
@@ -99,30 +100,6 @@ extension VideoPlayerView {
         if !visible {
             speedOverlay.isHidden = true
         }
-    }
-
-    func scheduleAutoHide() {
-        hideWorkItem?.cancel()
-        let item = DispatchWorkItem { [weak self] in
-            guard let self,
-                  self.player?.rate ?? 0 > 0
-            else {
-                return
-            }
-            self.setControls(
-                visible: false,
-                animated: true
-            )
-        }
-        hideWorkItem = item
-        DispatchQueue.main.asyncAfter(
-            deadline: .now() + 3,
-            execute: item
-        )
-    }
-
-    func pauseAutoHide() {
-        hideWorkItem?.cancel()
     }
 }
 

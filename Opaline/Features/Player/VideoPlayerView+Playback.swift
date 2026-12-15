@@ -166,7 +166,7 @@ extension VideoPlayerView {
                 clockResync.isStalled = true
             }
         case .playing:
-            hideBufferingIndicator()
+            didStartPlaying()
             if clockResync.isStalled {
                 clockResync.isStalled = false
                 scheduleClockResync()
