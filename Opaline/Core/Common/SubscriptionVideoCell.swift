@@ -20,6 +20,8 @@ class SubscriptionVideoCell: UITableViewCell {
     var onMenuTap: ((UIView) -> Void)?
     var cachedTitleHeight: CGFloat = 0
     var cachedTitleWidth: CGFloat = 0
+    /// The video whose bar is showing, to redraw it on a progress refresh.
+    private var progressVideoId: String?
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -28,6 +30,12 @@ class SubscriptionVideoCell: UITableViewCell {
             self,
             selector: #selector(applyTheme),
             name: ThemeManager.didChangeNotification,
+            object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(refreshWatchProgress),
+            name: .watchProgressDidRefresh,
             object: nil
         )
     }
@@ -169,6 +177,7 @@ class SubscriptionVideoCell: UITableViewCell {
 
     override func prepareForReuse() {
         super.prepareForReuse()
+        progressVideoId = nil
         hideSkeleton()
         representedChannelId = nil
         thumbnail.cancel()
@@ -187,6 +196,7 @@ class SubscriptionVideoCell: UITableViewCell {
     }
 
     func applyWatchProgress(videoId: String) {
+        progressVideoId = videoId
         if let prog = WatchProgressStore.shared.progress(
             forVideoId: videoId
         ), prog.shouldShow {
@@ -198,5 +208,16 @@ class SubscriptionVideoCell: UITableViewCell {
             progressTrack.isHidden = true
             progressFill.isHidden = true
         }
+    }
+
+    /// Redraws just the bar, in place, when refreshed feeds may have
+    /// brought in progress made on another device.
+    @objc
+    private func refreshWatchProgress() {
+        guard let progressVideoId else {
+            return
+        }
+        applyWatchProgress(videoId: progressVideoId)
+        setNeedsLayout()
     }
 }

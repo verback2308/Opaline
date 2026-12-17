@@ -152,6 +152,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     private func configureSharedDependencies() {
+        ReturnRefreshService.shared.start()
         UserProfileStore.shared.configure(
             accountService: dependencies.accountService
         )
