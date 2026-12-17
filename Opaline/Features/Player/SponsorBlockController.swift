@@ -14,6 +14,35 @@ final class SponsorBlockController {
         activeSegmentUUID = nil
     }
 
+    /// Where a resume to `time` should land: past any auto-skipped segment
+    /// it falls in (segments can be back to back, so keep walking).
+    func resumeTarget(for time: Double) -> Double {
+        guard SponsorBlockService.enabled else {
+            return time
+        }
+        var target = time
+        while let seg = segments.first(where: { seg in
+            seg.actionType == "skip"
+                && SponsorBlockService.skipBehavior(for: seg.category) == .autoSkip
+                && target >= seg.startTime && target < seg.endTime
+        }) {
+            target = seg.endTime
+        }
+        return target
+    }
+
+    /// Forgets the segment already handled, so the next time update deals
+    /// with wherever a seek that this controller did not make has landed.
+    /// The resume seek can undo an auto-skip that ran while the item was
+    /// still loading; without this the segment counts as handled and plays.
+    func rearm() {
+        guard activeSegmentUUID != nil else {
+            return
+        }
+        activeSegmentUUID = nil
+        playerView?.hideSkipButton()
+    }
+
     func checkTime(_ time: Double) {
         guard SponsorBlockService.enabled, !segments.isEmpty
         else { return }

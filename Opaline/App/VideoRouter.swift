@@ -53,9 +53,7 @@ final class VideoRouter {
             return
         }
         if let panel {
-            panel.watchVC.requestAutoFullscreenIfEnabled(for: video)
-            panel.watchVC.loadVideo(video)
-            panel.expand(animated: true)
+            show(video, in: panel)
             return
         }
         guard let factory = watchViewControllerFactory else {
@@ -76,6 +74,16 @@ final class VideoRouter {
         tabBar.installPlayerPanel(newPanel)
     }
 
+    /// The player is already up: load `video` there, unless it is what the
+    /// player plays already — then just bring it up rather than start over.
+    private func show(_ video: Video, in panel: PlayerPanelViewController) {
+        if !panel.watchVC.isAlreadyPlaying(video) {
+            panel.watchVC.requestAutoFullscreenIfEnabled(for: video)
+            panel.watchVC.loadVideo(video)
+        }
+        panel.expand(animated: true)
+    }
+
     /// Opens a video known only by id — e.g. a `ytlite://` deep link or a
     /// tapped youtube.com link. `seconds` is the link's own timecode
     /// (`?t=87`), which outranks stored watch progress, and `isShort` sends
@@ -88,6 +96,16 @@ final class VideoRouter {
         isShort: Bool = false,
         playlistId: String? = nil
     ) {
+        // A short opening in the vertical feed never reaches the player.
+        let toFeed = isShort && ShortsPlayerMode.selected == .vertical
+        if let panel, !toFeed,
+           panel.watchVC.isAlreadyPlaying(Video(id: videoId, playlistId: playlistId)) {
+            if let seconds {
+                panel.watchVC.seek(toLinkTime: seconds)
+            }
+            panel.expand(animated: true)
+            return
+        }
         if let seconds {
             WatchProgressStore.shared.setLinkStart(
                 seconds: seconds, forVideoId: videoId
