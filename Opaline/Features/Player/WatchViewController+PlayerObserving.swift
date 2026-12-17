@@ -3,6 +3,9 @@ import UIKit
 
 // MARK: - Player Observing
 
+/// Where `errorLog()` is read: see `playerItemNewErrorLogEntry`.
+private let errorLogQueue = DispatchQueue(label: "com.ytvlite.player-error-log", qos: .utility)
+
 extension WatchViewController {
     func startObservingPlayerItem(_ item: AVPlayerItem) {
         statusObservation = item.observe(
@@ -199,11 +202,21 @@ extension WatchViewController {
     func playerItemNewErrorLogEntry(
         _ note: Notification
     ) {
-        guard let item =
-            note.object as? AVPlayerItem,
-            let events = item.errorLog()?.events,
-            let last = events.last
-        else {
+        guard let item = note.object as? AVPlayerItem else {
+            return
+        }
+        // `errorLog()` waits on the media server. When that is stuck, the
+        // main thread would wait with it until the watchdog kills the app.
+        errorLogQueue.async { [weak self] in
+            let last = item.errorLog()?.events.last
+            DispatchQueue.main.async {
+                self?.handleErrorLogEntry(last)
+            }
+        }
+    }
+
+    private func handleErrorLogEntry(_ last: AVPlayerItemErrorLogEvent?) {
+        guard let last else {
             AppLog.player(
                 "player item new error log entry"
             )
