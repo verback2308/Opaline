@@ -3,6 +3,16 @@ import UIKit
 // MARK: - Subtitle Display
 
 extension VideoPlayerView {
+    /// The size picked for this video, or the default from Settings.
+    var subtitleSize: SubtitleSize {
+        subtitleSizeOverride ?? SubtitleSize.current
+    }
+
+    func setSubtitleSize(_ size: SubtitleSize) {
+        subtitleSizeOverride = size
+        subtitleLabel.font = size.font
+    }
+
     func setSubtitleCues(_ cues: [SubtitleCue]) {
         subtitleCues = cues
     }
@@ -25,7 +35,7 @@ extension VideoPlayerView {
         if let cue {
             if subtitleLabel.text != cue.text {
                 // Per cue, not per tick: picks up a size changed in Settings.
-                subtitleLabel.font = SubtitleSize.current.font
+                subtitleLabel.font = subtitleSize.font
                 subtitleLabel.text = cue.text
             }
             if subtitleLabel.isHidden {

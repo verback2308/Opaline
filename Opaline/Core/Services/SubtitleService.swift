@@ -101,7 +101,7 @@ final class SubtitleService {
                 }
                 self?.handleFetchResponse(
                     url: url,
-                    data: response.data
+                    data: response.status == 200 ? response.data : nil
                 )
             case .failure(let error):
                 AppLog.player(
@@ -132,7 +132,11 @@ final class SubtitleService {
             cues = []
         }
         queue.async { [weak self] in
-            self?.cache[url] = cues
+            // Nothing came: leave it out of the cache so picking the track
+            // again asks again — timedtext refuses translations in bursts.
+            if !cues.isEmpty {
+                self?.cache[url] = cues
+            }
             let callbacks = self?.pending.removeValue(forKey: url) ?? []
             DispatchQueue.main.async {
                 callbacks.forEach { $0(cues) }

@@ -528,8 +528,14 @@ extension WatchViewController {
     }
 
     func resetVideoState() {
-        // Loop is a property of the video you turned it on for.
+        // Loop and the picked subtitle size are properties of the video you
+        // set them for.
         videoPlayerView?.isLooping = false
+        videoPlayerView?.subtitleSizeOverride = nil
+        // Cues outlive the player item, so the last video's would play on
+        // over this one.
+        captionTracks = []
+        deactivateSubtitles()
         watchPage = nil
         isLoadingRelated = true
         allRelatedVideos = []

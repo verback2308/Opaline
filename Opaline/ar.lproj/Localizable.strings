@@ -33,6 +33,8 @@
 "player.subtitles.off" = "غير مفعّلة";
 /* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
 "player.subtitles.autoSuffix" = " (تلقائية)";
+"player.subtitles.translateFailed" = "تعذّر على YouTube ترجمة هذا النص. يُرجى إعادة المحاولة لاحقًا.";
+"player.subtitles.translate" = "ترجمة تلقائية";
 /* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
 "player.audioTrack.aiSuffix" = " (AI)";
 
@@ -293,6 +295,14 @@
 "settings.section.playback" = "التشغيل";
 "settings.section.autoDub" = "الدبلجة";
 "settings.section.home" = "الصفحة الرئيسية";
+"settings.subtitleSize.extraLarge" = "كبير جدًا";
+"settings.subtitleSize.large" = "كبير";
+"settings.subtitleSize.medium" = "متوسط";
+"settings.subtitleSize.small" = "صغير";
+"settings.row.subtitleSize" = "حجم الترجمة";
+"home.shelf.hide" = "إخفاء هذا القسم";
+"settings.hiddenShelves.hint" = "انقر على قسم لإظهاره مجددًا في الصفحة الرئيسية.";
+"settings.row.hiddenShelves" = "الأقسام المخفية";
 "settings.section.cache" = "ذاكرة التخزين المؤقت";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";

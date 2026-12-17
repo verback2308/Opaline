@@ -37,7 +37,9 @@ extension HomeViewController {
         // The static tail joins only once discovery settles — a bar
         // that is half skeleton, half finished chips looks odd.
         if !chipDiscoveryActive {
-            cats += HomeCategory.destinations
+            cats += HomeCategory.destinations.filter {
+                !HiddenShelves.isHidden($0.label)
+            }
         }
         let selected = categories.indices.contains(selectedCategoryIndex)
             ? categories[selectedCategoryIndex]

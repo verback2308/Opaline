@@ -149,6 +149,8 @@ final class VideoPlayerView: UIView {
 
     // MARK: - Subtitles
 
+    /// Subtitle size for the current video only; nil follows Settings.
+    var subtitleSizeOverride: SubtitleSize?
     let subtitleLabel: UILabel = {
         let label = UILabel()
         label.textColor = .white

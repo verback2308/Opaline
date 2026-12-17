@@ -28,6 +28,8 @@
 "player.subtitles.off" = "Kapalı";
 /* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
 "player.subtitles.autoSuffix" = " (otomatik)";
+"player.subtitles.translateFailed" = "YouTube altyazıları çeviremedi. Daha sonra tekrar deneyin.";
+"player.subtitles.translate" = "Otomatik çeviri";
 /* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
 "player.audioTrack.aiSuffix" = " (AI)";
 
@@ -198,6 +200,9 @@
 "settings.section.playback" = "Oynatma";
 "settings.section.autoDub" = "Dublaj";
 "settings.section.home" = "Ana Sayfa";
+"home.shelf.hide" = "Bu bölümü gizle";
+"settings.hiddenShelves.hint" = "Ana sayfada yeniden göstermek için bir bölüme dokunun.";
+"settings.row.hiddenShelves" = "Gizlenen bölümler";
 "settings.section.cache" = "Önbellek";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";
@@ -231,11 +236,11 @@
 "settings.row.backgroundPlayback" = "Arka Planda Oynatma";
 "settings.row.pip" = "Picture-in-Picture";
 "settings.row.hideStatusBar" = "Tam Ekranda Durum Çubuğunu Gizle";
-"settings.row.subtitleSize" = "Subtitle Size";
-"settings.subtitleSize.small" = "Small";
-"settings.subtitleSize.medium" = "Medium";
-"settings.subtitleSize.large" = "Large";
-"settings.subtitleSize.extraLarge" = "Extra Large";
+"settings.row.subtitleSize" = "Altyazı boyutu";
+"settings.subtitleSize.small" = "Küçük";
+"settings.subtitleSize.medium" = "Orta";
+"settings.subtitleSize.large" = "Büyük";
+"settings.subtitleSize.extraLarge" = "Çok büyük";
 "settings.row.zoomToFill" = "Tam Ekranda Doldurma İçin Yakınlaştır";
 "settings.row.showShorts" = "Shorts'ları göster";
 "settings.row.autoplay" = "Otomatik Oynatma";

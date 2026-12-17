@@ -61,7 +61,7 @@ extension HomeViewController {
     /// Asks before hiding — a long press is easy to trigger by accident.
     func confirmHideShelf(at index: Int) {
         guard categories.indices.contains(index),
-              categories[index].kind == .shelf
+              categories[index].isHideable
         else {
             return
         }
@@ -98,8 +98,12 @@ extension HomeViewController {
             chipTokens = []
             selectedCategoryIndex = 0
         }
+        let previous = categories[selectedCategoryIndex]
         rebuildChips()
-        if categories[selectedCategoryIndex].kind == .feed {
+        if previous.isDestination, categories[selectedCategoryIndex].kind == .feed {
+            // The page being viewed was the one hidden.
+            selectCategory(at: selectedCategoryIndex)
+        } else if categories[selectedCategoryIndex].kind == .feed {
             restoreAllFeed()
         }
     }

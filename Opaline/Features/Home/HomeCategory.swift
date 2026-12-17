@@ -50,4 +50,14 @@ struct HomeCategory: Equatable {
 
     let label: String
     let kind: Kind
+
+    var isDestination: Bool {
+        if case .destination = kind {
+            return true
+        }
+        return false
+    }
+
+    /// Everything but "All" and the loading stand-ins.
+    var isHideable: Bool { kind == .shelf || isDestination }
 }

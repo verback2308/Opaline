@@ -112,6 +112,12 @@ final class SettingsViewController: UIViewController {
         )
     }
 
+    /// Pushed lists change the values their rows show.
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        reloadTable()
+    }
+
     private func setupTableView() {
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         tableView.dataSource = self
@@ -656,7 +662,9 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
         case .defaultTab:
             showDefaultTabPicker()
         case .hiddenShelves:
-            showHiddenShelvesPicker()
+            navigationController?.pushViewController(
+                HiddenShelvesViewController(style: .grouped), animated: true
+            )
         default:
             return false
         }
@@ -749,26 +757,6 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
                 action.setValue(true, forKey: "checked")
             }
             sheet.addAction(action)
-        }
-        sheet.addAction(UIAlertAction(title: "common.cancel".localized, style: .cancel))
-        configureCenteredPopover(sheet)
-        present(sheet, animated: true)
-    }
-
-    /// Lists the hidden shelves; picking one brings it back to Home.
-    private func showHiddenShelvesPicker() {
-        let sheet = UIAlertController(
-            title: "settings.row.hiddenShelves".localized,
-            message: "settings.hiddenShelves.hint".localized,
-            preferredStyle: .actionSheet
-        )
-        for title in HiddenShelves.titles {
-            sheet.addAction(
-                UIAlertAction(title: title, style: .default) { _ in
-                    HiddenShelves.show(title)
-                    self.tableView.reloadData()
-                }
-            )
         }
         sheet.addAction(UIAlertAction(title: "common.cancel".localized, style: .cancel))
         configureCenteredPopover(sheet)

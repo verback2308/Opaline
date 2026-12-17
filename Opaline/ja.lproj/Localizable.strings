@@ -28,6 +28,8 @@
 "player.subtitles.off" = "オフ";
 /* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
 "player.subtitles.autoSuffix" = "（自動）";
+"player.subtitles.translateFailed" = "字幕を翻訳できませんでした。しばらくしてからもう一度お試しください。";
+"player.subtitles.translate" = "自動翻訳";
 /* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
 "player.audioTrack.aiSuffix" = "（AI）";
 
@@ -198,6 +200,9 @@
 "settings.section.playback" = "再生";
 "settings.section.autoDub" = "吹き替え";
 "settings.section.home" = "ホーム";
+"home.shelf.hide" = "このセクションを非表示";
+"settings.hiddenShelves.hint" = "タップすると、ホームに再び表示されます。";
+"settings.row.hiddenShelves" = "非表示のセクション";
 "settings.section.cache" = "キャッシュ";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";
@@ -231,11 +236,11 @@
 "settings.row.backgroundPlayback" = "バックグラウンド再生";
 "settings.row.pip" = "Picture-in-Picture";
 "settings.row.hideStatusBar" = "フルスクリーンでステータスバーを隠す";
-"settings.row.subtitleSize" = "Subtitle Size";
-"settings.subtitleSize.small" = "Small";
-"settings.subtitleSize.medium" = "Medium";
-"settings.subtitleSize.large" = "Large";
-"settings.subtitleSize.extraLarge" = "Extra Large";
+"settings.row.subtitleSize" = "字幕のサイズ";
+"settings.subtitleSize.small" = "小";
+"settings.subtitleSize.medium" = "中";
+"settings.subtitleSize.large" = "大";
+"settings.subtitleSize.extraLarge" = "特大";
 "settings.row.zoomToFill" = "フルスクリーンでズームしてフィル";
 "settings.row.showShorts" = "ショート動画を表示";
 "settings.row.autoplay" = "自動再生";

@@ -22,6 +22,7 @@ extension WatchViewController {
                 }
             )
         }
+        items += subtitleOptions()
         for track in captionTracks {
             let suffix = track.isAsr
                 ? "player.subtitles.autoSuffix".localized : ""
@@ -31,15 +32,27 @@ extension WatchViewController {
                 }
             )
         }
+        presentPlayerMenu(
+            title: "player.menu.subtitles".localized,
+            items: items
+        )
+    }
+
+    /// Translation and text size. Above the tracks: a video can carry dozens.
+    private func subtitleOptions() -> [PlayerMenuItem] {
+        var items: [PlayerMenuItem] = []
         if let source = translationSource, !source.translationLanguages.isEmpty {
             let title = "player.subtitles.translate".localized
             items.append(PlayerMenuItem(title: title) { [weak self] in
                 self?.showTranslationPicker(for: source)
             })
         }
-        presentPlayerMenu(
-            title: "player.menu.subtitles".localized, items: items
-        )
+        items.append(PlayerMenuItem(
+            title: "settings.row.subtitleSize".localized
+        ) { [weak self] in
+            self?.showSubtitleSizePicker()
+        })
+        return items
     }
 
     private func showTranslationPicker(for source: SubtitleTrack) {
@@ -55,17 +68,56 @@ extension WatchViewController {
         )
     }
 
+    /// Changes this video only; Settings holds the default.
+    private func showSubtitleSizePicker() {
+        let current = videoPlayerView?.subtitleSize
+        let items = SubtitleSize.allCases.map { size in
+            PlayerMenuItem(
+                title: size == current ? "✓ \(size.displayName)" : size.displayName
+            ) { [weak self] in
+                self?.videoPlayerView?.setSubtitleSize(size)
+            }
+        }
+        presentPlayerMenu(
+            title: "settings.row.subtitleSize".localized, items: items
+        )
+    }
+
     func activateSubtitle(track: SubtitleTrack) {
         activeSubtitleLanguage = track.languageCode
         videoPlayerView?.setCaptionTracks(
             captionTracks,
             activeLanguage: track.languageCode
         )
+        let token = pageLoadToken
         SubtitleService.shared.load(
             track: track
         ) { [weak self] cues in
-            self?.videoPlayerView?.setSubtitleCues(cues)
+            guard !token.isCancelled else {
+                return
+            }
+            guard cues.isEmpty, track.translationLanguage != nil else {
+                self?.videoPlayerView?.setSubtitleCues(cues)
+                return
+            }
+            self?.translationFailed()
         }
+    }
+
+    /// YouTube often refuses to translate. The subtitles already on screen
+    /// stay; without any, the CC button must not claim there are some.
+    private func translationFailed() {
+        guard let playerView = videoPlayerView else {
+            return
+        }
+        if playerView.subtitleCues.isEmpty {
+            deactivateSubtitles()
+        }
+        ToastView.show(
+            "player.subtitles.translateFailed".localized,
+            in: playerView,
+            isError: true
+        )
     }
 
     func deactivateSubtitles() {

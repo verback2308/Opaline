@@ -24,6 +24,8 @@
 "player.subtitles.off" = "Desativadas";
 /* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
 "player.subtitles.autoSuffix" = " (auto)";
+"player.subtitles.translateFailed" = "O YouTube não conseguiu traduzir as legendas. Tente novamente mais tarde.";
+"player.subtitles.translate" = "Tradução automática";
 /* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
 "player.audioTrack.aiSuffix" = " (IA)";
 
@@ -194,6 +196,9 @@
 "settings.section.playback" = "Reprodução";
 "settings.section.autoDub" = "Dublagem";
 "settings.section.home" = "Início";
+"home.shelf.hide" = "Ocultar esta seção";
+"settings.hiddenShelves.hint" = "Toque em uma seção para mostrá-la novamente no Início.";
+"settings.row.hiddenShelves" = "Seções ocultas";
 "settings.section.cache" = "Cache";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";
@@ -227,11 +232,11 @@
 "settings.row.backgroundPlayback" = "Reprodução em segundo plano";
 "settings.row.pip" = "Picture-in-Picture";
 "settings.row.hideStatusBar" = "Ocultar barra de status em tela cheia";
-"settings.row.subtitleSize" = "Subtitle Size";
-"settings.subtitleSize.small" = "Small";
-"settings.subtitleSize.medium" = "Medium";
-"settings.subtitleSize.large" = "Large";
-"settings.subtitleSize.extraLarge" = "Extra Large";
+"settings.row.subtitleSize" = "Tamanho das legendas";
+"settings.subtitleSize.small" = "Pequeno";
+"settings.subtitleSize.medium" = "Médio";
+"settings.subtitleSize.large" = "Grande";
+"settings.subtitleSize.extraLarge" = "Muito grande";
 "settings.row.zoomToFill" = "Ampliar para preencher em tela cheia";
 "settings.row.showShorts" = "Mostrar Shorts";
 "settings.row.autoplay" = "Reprodução automática";

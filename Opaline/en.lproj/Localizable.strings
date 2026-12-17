@@ -35,6 +35,7 @@
 "player.subtitles.off" = "Off";
 /* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
 "player.subtitles.autoSuffix" = " (auto)";
+"player.subtitles.translateFailed" = "YouTube couldn't translate these subtitles. Try again later.";
 /* Subtitle picker: opens the list of languages to machine-translate the track into */
 "player.subtitles.translate" = "Auto-translate";
 /* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
