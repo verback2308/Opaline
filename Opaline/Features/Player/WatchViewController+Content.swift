@@ -130,6 +130,7 @@ extension WatchViewController {
         applyEngagementData(from: page)
         applyTheme()
         applyRelatedVideos(from: page)
+        applyChapters()
         updateTransportAvailability()
         startSideEffects(for: page.video.id)
         view.setNeedsLayout()
@@ -534,6 +535,7 @@ extension WatchViewController {
         deactivateSubtitles()
         watchPage = nil
         hasSeenPlaybackError = false
+        applyChapters()
         isLoadingRelated = true
         allRelatedVideos = []
         visibleRelatedVideos = []

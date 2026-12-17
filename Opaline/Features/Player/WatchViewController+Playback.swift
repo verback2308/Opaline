@@ -48,6 +48,7 @@ extension WatchViewController {
         )
         let pv = PerfTrace.measure("watch.playerView") { getOrCreatePlayerView() }
         configureSponsorBlock(on: pv)
+        applyChapters()
         playerContainer.bringSubviewToFront(pv)
         PerfTrace.measure("watch.playerAttach") { pv.attach(player: player) }
         // Start as soon as the first frames are decodable instead of
