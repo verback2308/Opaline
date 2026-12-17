@@ -30,6 +30,9 @@ struct Video: Codable {
     /// interested" for the same video the subscription feed offers "Hide".
     /// Persisted with the feed so a cached list still has working rows.
     var feedbackActions: [FeedbackAction] = []
+    /// Home tiles send their menu, channel and avatar only on request
+    /// (`ContextMenuStore`); this is the request's `get_panel` params.
+    var menuParams: String?
 
     init(
         id: String,
@@ -99,6 +102,7 @@ struct Video: Codable {
         feedbackActions = try container.decodeIfPresent(
             [FeedbackAction].self, forKey: .feedbackActions
         ) ?? []
+        menuParams = try container.decodeIfPresent(String.self, forKey: .menuParams)
     }
 }
 

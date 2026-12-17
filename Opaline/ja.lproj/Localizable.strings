@@ -28,6 +28,8 @@
 "player.subtitles.off" = "オフ";
 /* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
 "player.subtitles.autoSuffix" = "（自動）";
+"player.subtitles.translateFailed" = "字幕を翻訳できませんでした。しばらくしてからもう一度お試しください。";
+"player.subtitles.translate" = "自動翻訳";
 /* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
 "player.audioTrack.aiSuffix" = "（AI）";
 
@@ -198,6 +200,15 @@
 "settings.section.playback" = "再生";
 "settings.section.autoDub" = "吹き替え";
 "settings.section.home" = "ホーム";
+"settings.section.interface" = "インターフェース";
+"settings.footer.interface" = "使わない項目をオフにすると、通信が減り、古いデバイスでも動作が軽くなります。";
+"settings.row.homeChips" = "ホームのカテゴリ";
+"settings.row.channelBar" = "登録チャンネルのチャンネル一覧";
+"settings.row.newVideoDots" = "新しい動画のドット";
+"settings.row.cardAvatars" = "動画のチャンネルアイコン";
+"home.shelf.hide" = "このセクションを非表示";
+"settings.hiddenShelves.hint" = "タップすると、ホームに再び表示されます。";
+"settings.row.hiddenShelves" = "非表示のセクション";
 "settings.section.cache" = "キャッシュ";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";
@@ -231,6 +242,11 @@
 "settings.row.backgroundPlayback" = "バックグラウンド再生";
 "settings.row.pip" = "Picture-in-Picture";
 "settings.row.hideStatusBar" = "フルスクリーンでステータスバーを隠す";
+"settings.row.subtitleSize" = "字幕のサイズ";
+"settings.subtitleSize.small" = "小";
+"settings.subtitleSize.medium" = "中";
+"settings.subtitleSize.large" = "大";
+"settings.subtitleSize.extraLarge" = "特大";
 "settings.row.zoomToFill" = "フルスクリーンでズームしてフィル";
 "settings.row.softwareAV1" = "ソフトウェアAV1で1440p（ベータ）";
 "settings.footer.softwareAV1" = "ハードウェアAV1非対応の端末で1440pを追加します。動画はCPUでデコードされ、プレーヤー用にH.264へ再エンコードされます。「自動」では1440pがある動画は1440pで再生されます。バッテリー消費が増え、端末が熱くなります。";

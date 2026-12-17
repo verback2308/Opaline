@@ -158,35 +158,9 @@ extension WatchViewController {
     }
 
     @objc
-    func closeTapped() {
+    func minimizeTapped() {
         exitFullscreenIfNeeded()
-        if videoHistory.isEmpty {
-            videoRouter.minimize()
-        } else {
-            goBack()
-        }
-    }
-
-    func updateLeftBarButton() {
-        navigationItem.leftBarButtonItem = videoHistory.isEmpty
-            ? makeMinimizeButton()
-            : makeBackButton()
-    }
-
-    func makeMinimizeButton() -> UIBarButtonItem {
-        NavChevron.barButton(
-            kind: .minimize,
-            target: self,
-            action: #selector(closeTapped)
-        )
-    }
-
-    func makeBackButton() -> UIBarButtonItem {
-        NavChevron.barButton(
-            kind: .back,
-            target: self,
-            action: #selector(closeTapped)
-        )
+        videoRouter.minimize()
     }
 
     func exitFullscreenIfNeeded() {

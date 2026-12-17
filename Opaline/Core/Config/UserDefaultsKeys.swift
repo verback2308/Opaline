@@ -64,6 +64,16 @@ enum UserDefaultsKeys {
         static let homeLayout = "feed_homeLayout"
         /// `DefaultTab` raw value (= tab tag); absent = Home.
         static let defaultTab = "feed_defaultTab"
+        /// Home shelf titles the user hid from the feed.
+        static let hiddenShelves = "feed_hiddenShelves"
+    }
+
+    /// `InterfaceElement` switches; absent = shown.
+    enum Interface {
+        static let homeChips = "interface_homeChips"
+        static let channelBar = "interface_channelBar"
+        static let newVideoDots = "interface_newVideoDots"
+        static let cardAvatars = "interface_cardAvatars"
     }
 
     enum Search {
@@ -95,6 +105,7 @@ enum UserDefaultsKeys {
         static let pipEnabled = "player_pipEnabled"
         static let hideStatusBarInFullscreen = "player_hideStatusBarFullscreen"
         static let autoZoomToFill = "player_autoZoomToFill"
+        static let subtitleFontSize = "player_subtitleFontSize"
     }
 
     enum Playback {

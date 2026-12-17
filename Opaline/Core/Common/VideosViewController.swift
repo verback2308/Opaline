@@ -89,6 +89,7 @@ class VideosViewController: UIViewController, ScrollableToTop {
         with coordinator: UIViewControllerTransitionCoordinator
     ) {
         super.viewWillTransition(to: size, with: coordinator)
+        collectionView?.keepTopItem(across: coordinator)
         coordinator.animate { [weak self] _ in
             self?.updateItemSize()
             self?.collectionView?

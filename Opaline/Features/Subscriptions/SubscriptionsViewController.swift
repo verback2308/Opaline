@@ -120,6 +120,14 @@ class SubscriptionsViewController: UIViewController, ScrollableToTop {
         topBarHider.showBars()
     }
 
+    override func viewWillTransition(
+        to size: CGSize,
+        with coordinator: UIViewControllerTransitionCoordinator
+    ) {
+        super.viewWillTransition(to: size, with: coordinator)
+        tableView.keepTopItem(across: coordinator)
+    }
+
     func scrollToTop() {
         topBarHider.showBars()
         tableView.setContentOffset(

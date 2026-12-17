@@ -96,6 +96,12 @@ extension SettingsViewController {
                 header: "settings.section.home".localized,
                 footer: "settings.footer.home".localized,
                 rows: [.homeLayout, .defaultTab]
+                    + (HiddenShelves.titles.isEmpty ? [] : [.hiddenShelves])
+            ),
+            Section(
+                header: "settings.section.interface".localized,
+                footer: "settings.footer.interface".localized,
+                rows: InterfaceElement.allCases.map(Row.interfaceElement)
             ),
             Section(
                 header: nil,
@@ -138,7 +144,8 @@ extension SettingsViewController {
                 rows: [
                     .backgroundPlayback, .pipEnabled,
                     .autoZoomToFill, .hideStatusBar,
-                    .autoplayEnabled, .autoplayMixEnabled
+                    .autoplayEnabled, .autoplayMixEnabled,
+                    .subtitleSize
                 ]
             ),
             Section(

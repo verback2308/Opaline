@@ -156,7 +156,8 @@ extension SABRDelivery {
     /// Where a segment starts on the timeline, from the sidx durations.
     static func startMs(of index: Int, in track: Track) -> Int {
         let elapsed = track.segments.prefix(index).reduce(0.0) { $0 + $1.duration }
-        return Int(elapsed * 1_000)
+        // Rounded: 5.005s summing to 5004.999ms would start in the previous segment.
+        return Int((elapsed * 1_000).rounded())
     }
 
     /// Byte offset of a segment: the media data starts after the index, and
