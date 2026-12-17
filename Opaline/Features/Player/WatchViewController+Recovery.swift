@@ -74,9 +74,8 @@ extension WatchViewController {
         guard pendingRecoverySeek else {
             return false
         }
-        isRecoveringPlayback = false
-        // The replaced item's later failure reports set this; it is fixed now.
-        hasSeenPlaybackError = false
+        // Errors that came in while the rebuild ran belonged to the old item.
+        (isRecoveringPlayback, hasSeenPlaybackError) = (false, false)
         let resume = recovery.resumesPlayback
         recovery = RecoveryState()
         let target = lastPlaybackPosition

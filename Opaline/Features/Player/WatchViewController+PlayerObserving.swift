@@ -115,11 +115,15 @@ extension WatchViewController {
         let dur = CMTimeGetSeconds(
             player.currentItem?.duration ?? .zero
         )
-        guard let pos = WatchProgressStore.shared.resumeSeconds(
+        guard let saved = WatchProgressStore.shared.resumeSeconds(
             forVideoId: initialVideo.id, duration: dur
         ) else {
             return
         }
+        // A segment submitted since the last watch can cover the saved
+        // position: land after it rather than in it.
+        let pos = sponsorBlock.resumeTarget(for: saved)
+        sponsorBlock.rearm()
         // The source may already have built the stream at this position
         // (SABR opens at the playhead) — seeking to where playback already
         // stands is a no-op, so this stays unconditional.
@@ -133,6 +137,7 @@ extension WatchViewController {
         )
         AppLog.player(
             "resumed at \(Int(pos))s of \(Int(dur))s"
+                + (pos == saved ? "" : " (saved \(Int(saved))s is in a skipped segment)")
         )
     }
 

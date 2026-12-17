@@ -61,7 +61,7 @@ When Google dropped support for the official YouTube app on older devices, there
 - **Return YouTube Dislike** — see dislike counts again
 - **Audio tracks** — switch dubbed audio on multi-language videos, or start videos dubbed in your language automatically; AI auto-dubs are marked "(AI)"
 - **Subtitles** — full subtitle/caption support with VTT parsing
-- **13 languages** — localized interface, with video titles/search/feeds following your language (see [Localization](#localization))
+- **14 languages** — localized interface, with video titles/search/feeds following your language (see [Localization](#localization))
 - **Search & browse** — live suggestions, recent-search history, filters (sort, upload date, type, duration), channel pages, playlists
 - **Smart home feed** — endless recommendations with category chips read from your feed's shelves
 - **Subscriptions** — follow channels with a local subscription feed
@@ -175,7 +175,7 @@ The interface follows your system language by default and can be overridden in *
 > Wording follows the official YouTube app's own translations wherever it has an equivalent string, but mistakes are still possible. If you spot a wrong or awkward translation — or want a language that isn't here — please [open an issue](../../issues) describing where it appears and what the correct wording should be.
 
 <details>
-<summary><b>Available in 13 languages</b></summary>
+<summary><b>Available in 14 languages</b></summary>
 <br>
 
 | | | | |
@@ -183,7 +183,7 @@ The interface follows your system language by default and can be overridden in *
 | `en` English | `ru` Русский | `uk` Українська | `de` Deutsch |
 | `es` Español | `fr` Français | `it` Italiano | `ja` 日本語 |
 | `pt` Português | `tr` Türkçe | `vi` Tiếng Việt | `zh-Hans` 简体中文 |
-| `zh-Hant` 繁體中文 | | | |
+| `zh-Hant` 繁體中文 | `ar` العربية | | |
 
 </details>
 
@@ -283,17 +283,37 @@ OAuth device-code flow: the app requests a device code → user enters it at goo
 | `SponsorBlockController` | SponsorBlock API integration |
 | `ThemeManager` | App-wide theming (dark/light) |
 
+</details>
+
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/my-feature`)
-3. Commit your changes (`git commit -am 'Add my feature'`)
-4. Push to the branch (`git push origin feature/my-feature`)
-5. Open a Pull Request
+Opaline is meant to stay small and fast on old devices. The iPad mini 2 on iOS 12 is the device it is tested on first, and that decides most of what goes in.
 
-Please follow the existing code style. SwiftLint is configured and runs as a build phase.
+**Open an issue before you write anything big.** Bug fixes and small improvements can go straight to a pull request. For a new feature, a new setting or a large change, ask first, so you don't spend a weekend on something that won't be merged.
 
-</details>
+**Welcome**
+
+- Bug fixes
+- Anything that makes the app faster or lighter
+- Features the official YouTube app has, if they stay cheap on old devices
+- Translations
+
+**Usually declined**
+
+- Third-party dependencies
+- Features that cost extra requests or CPU for everyone, even when only a few people use them
+- Settings for things that could simply work well by default
+- Changes that drop or break iOS 12
+
+A "no" is about the direction of the project, not about your code. You're welcome to keep the feature in a fork.
+
+**Pull requests**
+
+1. Branch from the latest `main` and keep to one change per pull request.
+2. Say what it does and why, and which device and iOS version you tested it on.
+3. Make sure `make lint` passes. SwiftLint also runs as a build phase, and its warnings fail the build.
+4. Put every visible string in `en.lproj/Localizable.strings`. Other languages fall back to English.
+5. Leave AI co-author lines (`Co-Authored-By: Claude` and the like) out of commit messages. Use whatever tools you want; GitHub just lists those lines as contributors.
 
 ## Support
 

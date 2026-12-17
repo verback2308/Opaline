@@ -20,9 +20,9 @@ extension VideoPlayerView {
         addPlayerObservers()
         updatePlayPauseIcon()
         setupPiP()
-        // The speed is applied by whoever starts playback
-        // (`playImmediately(atRate:)`); setting it here as a rate started a
-        // player meant to stay paused.
+        // Speed comes from `playImmediately(atRate:)`: a rate here started paused players.
+        // Controls left up by the video before had no hide pending.
+        if controlsVisible { scheduleAutoHide() }
     }
 
     /// Rebinds observers after the host replaced the item on the SAME
