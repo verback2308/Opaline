@@ -120,7 +120,6 @@ extension WatchViewController {
     private func applyWatchPageSteps(_ page: WatchPage) {
         watchPage = page
         cache.setWatchPage(page, videoId: initialVideo.id)
-        title = page.video.title
         titleLabel.text = page.video.title
         metaLabel.text = buildMetaText(
             viewCount: page.video.viewCount,
@@ -480,7 +479,6 @@ extension WatchViewController {
     func loadVideo(_ video: Video) {
         videoHistory.removeAll()
         loadVideoInternal(video)
-        updateLeftBarButton()
     }
 
     /// Navigate within player (related, autoplay) — pushes current to history.
@@ -488,7 +486,6 @@ extension WatchViewController {
         let current = watchPage?.video ?? initialVideo
         videoHistory.append(current)
         loadVideoInternal(video, keepFullscreen: isPlayerFullscreen)
-        updateLeftBarButton()
         updateTransportAvailability()
     }
 
@@ -497,7 +494,6 @@ extension WatchViewController {
         guard let previous = videoHistory.popLast()
         else { return }
         loadVideoInternal(previous)
-        updateLeftBarButton()
         updateTransportAvailability()
     }
 

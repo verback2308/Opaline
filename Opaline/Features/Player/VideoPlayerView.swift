@@ -22,6 +22,7 @@ final class VideoPlayerView: UIView {
     var isFullscreen: Bool = false {
         didSet {
             updateFullscreenIcon()
+            minimizeButton.isHidden = isFullscreen
             if !isFullscreen {
                 setZoom(1, animated: false)
                 zoomIsAuto = false
@@ -84,6 +85,7 @@ final class VideoPlayerView: UIView {
     let spinner = UIActivityIndicatorView(
         style: .whiteLarge
     )
+    let minimizeButton = MinimizeButton()
     let settingsButton = UIButton(type: .system)
     let pipButton = UIButton(type: .system)
     let ccButton = UIButton(type: .system)
