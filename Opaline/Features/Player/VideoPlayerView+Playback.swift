@@ -20,7 +20,7 @@ extension VideoPlayerView {
         addPlayerObservers()
         updatePlayPauseIcon()
         setupPiP()
-        if playbackSpeed != 1.0 { newPlayer.rate = playbackSpeed }
+        // Speed comes from `playImmediately(atRate:)`: a rate here started paused players.
         // Controls left up by the video before had no hide pending.
         if controlsVisible { scheduleAutoHide() }
     }
