@@ -41,6 +41,12 @@ extension WatchViewController {
               let playerView = videoPlayerView, !playerView.isAtEnd else {
             return false
         }
+        // Downloaded while it streamed: reopening it should move to the file,
+        // which is the copy that plays offline.
+        if DownloadStore.isDownloaded(video.id),
+           !(playbackFacade.activeVideoSource is DownloadedSource) {
+            return false
+        }
         return playerView.player?.currentItem?.status == .readyToPlay
     }
 
