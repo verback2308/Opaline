@@ -248,6 +248,7 @@
 "settings.subtitleSize.large" = "Büyük";
 "settings.subtitleSize.extraLarge" = "Çok büyük";
 "settings.row.zoomToFill" = "Tam Ekranda Doldurma İçin Yakınlaştır";
+"settings.row.openInFullscreen" = "Videoları Tam Ekranda Aç";
 "settings.row.showShorts" = "Shorts'ları göster";
 "settings.row.autoplay" = "Otomatik Oynatma";
 /* %1$@ = localized "Mix" term (player.related.mix) */

@@ -205,6 +205,7 @@
 "settings.subtitleSize.large" = "Великий";
 "settings.subtitleSize.extraLarge" = "Дуже великий";
 "settings.row.zoomToFill" = "Заповнювати екран у повноекранному режимі";
+"settings.row.openInFullscreen" = "Відкривати відео на весь екран";
 "settings.row.showShorts" = "Показувати Shorts";
 "settings.row.shortsPlayer" = "Відкривати Shorts у";
 "settings.shortsPlayer.vertical" = "Вертикальному плеєрі";

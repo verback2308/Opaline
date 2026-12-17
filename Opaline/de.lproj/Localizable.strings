@@ -242,6 +242,7 @@
 "settings.subtitleSize.large" = "Groß";
 "settings.subtitleSize.extraLarge" = "Sehr groß";
 "settings.row.zoomToFill" = "Zoom zum Füllen im Vollbild";
+"settings.row.openInFullscreen" = "Videos im Vollbild öffnen";
 "settings.row.showShorts" = "Shorts anzeigen";
 "settings.row.autoplay" = "Automatische Wiedergabe";
 /* %1$@ = localized "Mix" term (player.related.mix) */

@@ -348,6 +348,7 @@
 "settings.subtitleSize.large" = "Large";
 "settings.subtitleSize.extraLarge" = "Extra Large";
 "settings.row.zoomToFill" = "Zoom to Fill in Fullscreen";
+"settings.row.openInFullscreen" = "Open Videos in Fullscreen";
 "settings.row.showShorts" = "Show Shorts";
 "settings.row.shortsPlayer" = "Open Shorts in";
 "settings.shortsPlayer.vertical" = "Vertical player";

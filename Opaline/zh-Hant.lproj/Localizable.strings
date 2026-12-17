@@ -248,6 +248,7 @@
 "settings.subtitleSize.large" = "大";
 "settings.subtitleSize.extraLarge" = "特大";
 "settings.row.zoomToFill" = "全螢幕時縮放以填充";
+"settings.row.openInFullscreen" = "以全螢幕開啟影片";
 "settings.row.showShorts" = "顯示 Shorts";
 "settings.row.autoplay" = "自動播放";
 /* %1$@ = localized "Mix" term (player.related.mix) */

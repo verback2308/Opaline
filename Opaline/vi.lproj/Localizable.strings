@@ -207,6 +207,7 @@
 "settings.subtitleSize.large" = "Lớn";
 "settings.subtitleSize.extraLarge" = "Rất lớn";
 "settings.row.zoomToFill" = "Thu phóng vừa màn hình khi toàn màn hình";
+"settings.row.openInFullscreen" = "Mở video ở chế độ toàn màn hình";
 "settings.row.showShorts" = "Hiện Shorts";
 "settings.row.shortsPlayer" = "Mở Shorts trong";
 "settings.shortsPlayer.vertical" = "Trình phát dọc";
