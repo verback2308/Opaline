@@ -50,6 +50,12 @@ extension WatchViewController {
     /// not over a fullscreen player, and not under the panel that lists the
     /// same queue.
     func updateQueueBar() {
+        PerfTrace.measure("watch.queueBar") {
+            updateQueueBarSteps()
+        }
+    }
+
+    private func updateQueueBarSteps() {
         let hasQueue = !queue.videos.isEmpty
         // Repeat belongs to the queue, and the panel owns it there — two
         // repeat controls with different meanings is one too many.

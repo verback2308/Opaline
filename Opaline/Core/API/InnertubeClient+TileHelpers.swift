@@ -21,7 +21,7 @@ extension InnertubeClient {
             chosenURL: thumbInfo.url,
             fallbackURL: thumbInfo.raw
         )
-        return Video(
+        var video = Video(
             id: videoId,
             title: title,
             channelId: chId,
@@ -34,6 +34,24 @@ extension InnertubeClient {
             isLive: overlay.isLive,
             playlistId: playlistId
         )
+        video.menuParams = menuParams(of: tile, hasChannel: chId != nil || chAvatar != nil)
+        return video
+    }
+
+    /// Home tiles stopped carrying their channel and menu (#135); what is
+    /// left is the request for the panel that has them.
+    private static func menuParams(of tile: [String: Any], hasChannel: Bool) -> String? {
+        let params = tile.digString(
+            "onLongPressCommand",
+            "showEngagementPanelEndpoint",
+            "globalConfiguration",
+            "params"
+        )
+        if !hasChannel {
+            let id = tile["contentId"] as? String ?? "?"
+            AppLog.innertube("tile \(id): no channel in tile, menu panel: \(params != nil)")
+        }
+        return params
     }
 
     /// TILE_STYLE_YTLR_CAROUSEL (the Live destination's spotlight
