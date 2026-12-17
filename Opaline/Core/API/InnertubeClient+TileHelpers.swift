@@ -230,14 +230,7 @@ private extension InnertubeClient {
             (line[RendererKey.line] as? [String: Any])?[JSONKey.items]
                 as? [[String: Any]] ?? []
         }
-        let items: ArraySlice<[String: Any]>
-        if lineItems.count > 1 {
-            items = lineItems[1][...]
-        } else if let only = lineItems.first {
-            items = only.dropFirst()
-        } else {
-            return (nil, nil)
-        }
+        let items = lineItems.count > 1 ? lineItems[1][...] : (lineItems.first ?? []).dropFirst()
         var viewCount: String?
         var publishedAt: String?
         for item in items {
