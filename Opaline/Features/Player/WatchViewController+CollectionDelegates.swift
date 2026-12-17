@@ -77,7 +77,10 @@ extension WatchViewController: UICollectionViewDataSource {
                 for: indexPath
             ) as? PlaylistSectionHeaderView
             ?? PlaylistSectionHeaderView()
-        let title: String = if watchPage?.servedOffline ?? false {
+        // The downloads rail is the same list under either title, so it
+        // gets the downloaded one online as well as off.
+        let downloads = queue.isDownloads || watchPage?.servedOffline ?? false
+        let title: String = if downloads {
             "player.related.downloaded".localized
         } else {
             "player.related.title".localized

@@ -4,7 +4,7 @@ import UIKit
 /// Settings popup presented as a sheet from the toolbar. One class serves
 /// every page — `page` picks which sections to build (see +Pages).
 final class SettingsViewController: UIViewController {
-    enum Row {
+    enum Row: Hashable {
         case pageAppearance, pageLanguage, pagePlayback, pageShorts
         case pageSponsorBlock, pageCache, pageDebug, pageDownloads
         case theme, autoDarkStart, autoDarkEnd, appIcon
@@ -13,10 +13,11 @@ final class SettingsViewController: UIViewController {
         case backgroundPlayback, pipEnabled, hideStatusBar
         case downloadQuality, downloadComments, downloadCaptions
         case showShorts, shortsPlayer, shortsGrouping
-        case autoZoomToFill, openInFullscreen
+        case autoZoomToFill, openInFullscreen, subtitleSize
         case autoplayEnabled, autoplayMixEnabled
         case autoDubEnabled, autoDubLanguage, autoDubIgnoreAI
-        case homeLayout, defaultTab
+        case homeLayout, defaultTab, hiddenShelves
+        case interfaceElement(InterfaceElement)
         case persistCache, feedCacheDays
         case imageCacheEnabled, imageCacheDays, thumbnailQuality
         case clearCache, rydEnabled
@@ -110,6 +111,12 @@ final class SettingsViewController: UIViewController {
             name: ThemeManager.didChangeNotification,
             object: nil
         )
+    }
+
+    /// Pushed lists change the values their rows show.
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        reloadTable()
     }
 
     private func setupTableView() {
@@ -237,6 +244,11 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
                 "settings.row.downloadCaptions".localized,
                 value: DownloadPreferences.captionsDisplayName
             )
+        case .subtitleSize:
+            return makeDisclosureCell(
+                "settings.row.subtitleSize".localized,
+                value: SubtitleSize.current.displayName
+            )
         case .backgroundPlayback:
             let bgOn = BackgroundPlaybackService.isEnabled
             return makeToggleCell(
@@ -323,6 +335,15 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
                 "settings.row.defaultTab".localized,
                 value: DefaultTab.selected.displayName
             )
+        case .hiddenShelves:
+            return makeDisclosureCell(
+                "settings.row.hiddenShelves".localized,
+                value: "\(HiddenShelves.titles.count)"
+            )
+        case .interfaceElement(let element):
+            return makeToggleCell(element.title, isOn: element.isOn) {
+                element.isOn = $0
+            }
         case .persistCache:
             return makeToggleCell(
                 "settings.row.feedCache".localized,
@@ -441,6 +462,8 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
             showDownloadCommentsPicker()
         case .downloadCaptions:
             showDownloadCaptionsPicker()
+        case .subtitleSize:
+            showSubtitleSizePicker()
         default:
             return false
         }
@@ -652,6 +675,10 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
             )
         case .defaultTab:
             showDefaultTabPicker()
+        case .hiddenShelves:
+            navigationController?.pushViewController(
+                HiddenShelvesViewController(style: .grouped), animated: true
+            )
         default:
             return false
         }

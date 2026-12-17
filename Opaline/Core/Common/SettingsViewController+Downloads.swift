@@ -34,6 +34,20 @@ extension SettingsViewController {
         present(sheet)
     }
 
+    func showSubtitleSizePicker() {
+        let sheet = makeSheet("settings.row.subtitleSize")
+        for size in SubtitleSize.allCases {
+            addChoice(
+                size.displayName,
+                to: sheet,
+                isSelected: size == SubtitleSize.current
+            ) {
+                SubtitleSize.current = size
+            }
+        }
+        present(sheet)
+    }
+
     /// A pushed checklist, not a sheet: several languages can be on at once.
     func showDownloadCaptionsPicker() {
         navigationController?.pushViewController(

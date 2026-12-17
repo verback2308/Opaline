@@ -24,6 +24,8 @@
 "player.subtitles.off" = "Disattivati";
 /* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
 "player.subtitles.autoSuffix" = " (auto)";
+"player.subtitles.translateFailed" = "YouTube non è riuscito a tradurre i sottotitoli. Riprova più tardi.";
+"player.subtitles.translate" = "Traduzione automatica";
 /* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
 "player.audioTrack.aiSuffix" = " (IA)";
 
@@ -194,6 +196,15 @@
 "settings.section.playback" = "Riproduzione";
 "settings.section.autoDub" = "Doppiaggio";
 "settings.section.home" = "Home";
+"settings.section.interface" = "Interfaccia";
+"settings.footer.interface" = "Disattiva ciò che non usi: meno richieste di rete e un'app più veloce sui dispositivi meno recenti.";
+"settings.row.homeChips" = "Categorie nella home";
+"settings.row.channelBar" = "Canali in Iscrizioni";
+"settings.row.newVideoDots" = "Puntini dei nuovi video";
+"settings.row.cardAvatars" = "Avatar dei canali sui video";
+"home.shelf.hide" = "Nascondi questa sezione";
+"settings.hiddenShelves.hint" = "Tocca una sezione per mostrarla di nuovo nella home.";
+"settings.row.hiddenShelves" = "Sezioni nascoste";
 "settings.section.cache" = "Cache";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";
@@ -227,6 +238,11 @@
 "settings.row.backgroundPlayback" = "Riproduzione in background";
 "settings.row.pip" = "Picture-in-Picture";
 "settings.row.hideStatusBar" = "Nascondi barra di stato a schermo intero";
+"settings.row.subtitleSize" = "Dimensione dei sottotitoli";
+"settings.subtitleSize.small" = "Piccola";
+"settings.subtitleSize.medium" = "Media";
+"settings.subtitleSize.large" = "Grande";
+"settings.subtitleSize.extraLarge" = "Molto grande";
 "settings.row.zoomToFill" = "Riempimento automatico a schermo intero";
 "settings.row.openInFullscreen" = "Apri i video a schermo intero";
 "settings.row.showShorts" = "Mostra Shorts";

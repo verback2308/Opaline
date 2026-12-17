@@ -250,7 +250,7 @@ final class WatchViewController: UIViewController {
         super.viewDidLoad()
         // The first video never passes through `loadVideoInternal`.
         applyResumePolicy(for: initialVideo)
-        setupLayout()
+        PerfTrace.measure("watch.setupLayout") { setupLayout() }
         applyTheme()
         setupNavigationBar()
         loadInitialState()
@@ -266,7 +266,7 @@ final class WatchViewController: UIViewController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        updateLayoutForSize()
+        PerfTrace.measure("watch.layoutPass") { updateLayoutForSize() }
         adjustForFloatingNavBar()
     }
 

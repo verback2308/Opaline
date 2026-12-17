@@ -25,6 +25,8 @@
 
 "player.subtitles.off" = "Tắt";
 "player.subtitles.autoSuffix" = " (tự động)";
+"player.subtitles.translateFailed" = "YouTube không dịch được phụ đề. Hãy thử lại sau.";
+"player.subtitles.translate" = "Dịch tự động";
 "player.audioTrack.aiSuffix" = " (AI)";
 
 /* ===== Player: status / errors ===== */
@@ -159,6 +161,15 @@
 "settings.section.playback" = "Phát";
 "settings.section.autoDub" = "Lồng tiếng";
 "settings.section.home" = "Trang chủ";
+"settings.section.interface" = "Giao diện";
+"settings.footer.interface" = "Tắt những gì bạn không dùng: ít yêu cầu mạng hơn và ứng dụng chạy nhanh hơn trên thiết bị cũ.";
+"settings.row.homeChips" = "Danh mục trên Trang chủ";
+"settings.row.channelBar" = "Kênh trong Kênh đăng ký";
+"settings.row.newVideoDots" = "Chấm báo video mới";
+"settings.row.cardAvatars" = "Ảnh đại diện kênh trên video";
+"home.shelf.hide" = "Ẩn mục này";
+"settings.hiddenShelves.hint" = "Nhấn vào một mục để hiện lại trên Trang chủ.";
+"settings.row.hiddenShelves" = "Mục đã ẩn";
 "settings.section.cache" = "Bộ nhớ đệm";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";
@@ -190,6 +201,11 @@
 "settings.row.backgroundPlayback" = "Phát trong nền";
 "settings.row.pip" = "Hình trong hình";
 "settings.row.hideStatusBar" = "Ẩn thanh trạng thái khi toàn màn hình";
+"settings.row.subtitleSize" = "Cỡ phụ đề";
+"settings.subtitleSize.small" = "Nhỏ";
+"settings.subtitleSize.medium" = "Vừa";
+"settings.subtitleSize.large" = "Lớn";
+"settings.subtitleSize.extraLarge" = "Rất lớn";
 "settings.row.zoomToFill" = "Thu phóng vừa màn hình khi toàn màn hình";
 "settings.row.openInFullscreen" = "Mở video ở chế độ toàn màn hình";
 "settings.row.showShorts" = "Hiện Shorts";

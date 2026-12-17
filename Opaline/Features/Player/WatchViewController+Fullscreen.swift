@@ -13,10 +13,12 @@ extension WatchViewController {
         guard let window = view.window else {
             return
         }
-        detachPlayerToWindow(playerView, window: window)
-        updateQueueBar()
-        setNeedsStatusBarAppearanceUpdate()
-        setNeedsUpdateOfHomeIndicatorAutoHidden()
+        PerfTrace.measure("watch.fullscreenEnter") {
+            detachPlayerToWindow(playerView, window: window)
+            updateQueueBar()
+            setNeedsStatusBarAppearanceUpdate()
+            setNeedsUpdateOfHomeIndicatorAutoHidden()
+        }
         guard animated else {
             playerView.frame = window.bounds
             playerView.applyAutoZoomIfNeeded()
