@@ -5,16 +5,10 @@ extension InnertubeClient {
     static func parseWatchMetadata(
         _ json: [String: Any]
     ) -> WatchMetadata {
-        if let renderer = firstRenderer(
-            in: json,
-            named: "slimVideoMetadataRenderer"
-        ) {
+        if let renderer = firstRenderer(in: json, named: "slimVideoMetadataRenderer") {
             return parseSlimMeta(renderer)
         }
-        if let renderer = firstRenderer(
-            in: json,
-            named: "videoMetadataRenderer"
-        ) {
+        if let renderer = firstRenderer(in: json, named: "videoMetadataRenderer") {
             return WatchMetadata(
                 title: simpleText(
                     from: renderer["title"]
@@ -26,6 +20,9 @@ extension InnertubeClient {
                     from: renderer["dateText"]
                 )
             )
+        }
+        if let renderer = firstRenderer(in: json, named: "videoPrimaryInfoRenderer") {
+            return parsePrimaryInfo(renderer)
         }
         return WatchMetadata(
             title: nil,
@@ -166,6 +163,19 @@ extension InnertubeClient {
 
 // MARK: - Private Watch Helpers
 private extension InnertubeClient {
+    /// The WEB shape, which is what an anonymous session is answered with.
+    static func parsePrimaryInfo(
+        _ renderer: [String: Any]
+    ) -> WatchMetadata {
+        let views = renderer.digDict("viewCount", "videoViewCountRenderer")
+        return WatchMetadata(
+            title: simpleText(from: renderer["title"]),
+            viewCountText: simpleText(from: views?["shortViewCount"])
+                ?? simpleText(from: views?["viewCount"]),
+            publishedText: simpleText(from: renderer["relativeDateText"])
+        )
+    }
+
     static func parseSlimMeta(
         _ renderer: [String: Any]
     ) -> WatchMetadata {
