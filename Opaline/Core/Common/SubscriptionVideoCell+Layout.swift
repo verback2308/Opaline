@@ -137,9 +137,9 @@ extension SubscriptionVideoCell {
         )
 
         let afterTitle = titleLabel.frame.maxY + 8
-        channelAvatarView.isHidden = false
+        channelAvatarView.isHidden = !InterfaceElement.cardAvatars.isOn
         channelAvatarView.frame = CGRect(x: textX, y: afterTitle, width: avatarSz, height: avatarSz)
-        let labelX = textX + avatarSz + 10
+        let labelX = channelAvatarView.isHidden ? textX : textX + avatarSz + 10
         let labelW = width - labelX - hPad
         let chanY = afterTitle + (avatarSz - 15) / 2
         channelLabel.frame = CGRect(x: labelX, y: chanY, width: labelW, height: 15)
@@ -162,11 +162,11 @@ extension SubscriptionVideoCell {
         let avatarSz: CGFloat = 36
         let hPad: CGFloat = 12
         let avatarX: CGFloat = hPad
-        let textX = avatarX + avatarSz + 10
+        channelAvatarView.isHidden = !InterfaceElement.cardAvatars.isOn
+        let textX = channelAvatarView.isHidden ? avatarX : avatarX + avatarSz + 10
         let menuButtonW: CGFloat = 36
         let textW = width - textX - hPad - menuButtonW
 
-        channelAvatarView.isHidden = false
         let avatarY = thumbH + 10
         channelAvatarView.frame = CGRect(x: avatarX, y: avatarY, width: avatarSz, height: avatarSz)
 

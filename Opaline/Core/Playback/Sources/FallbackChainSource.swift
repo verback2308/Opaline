@@ -21,6 +21,9 @@ final class FallbackChainSource: VideoSource {
     /// The step answering playback and quality questions right now.
     private(set) var active: VideoSource?
     private(set) var activeIndex = 0
+    /// Visitor identities burned on this video so far. The facade hands its
+    /// count in and reads it back, so both retries share one budget.
+    private(set) var identityRedraws: Int
 
     var name: String { active?.name ?? steps.first?.id ?? "chain" }
     var listsAudioTracks: Bool { dubCapableSource() != nil }
@@ -31,9 +34,10 @@ final class FallbackChainSource: VideoSource {
     var availableAudioTracks: [AudioTrack] { active?.availableAudioTracks ?? [] }
     var currentAudioTrack: AudioTrack? { active?.currentAudioTrack }
 
-    init(steps: [PlaybackStep], apiClient: WatchService) {
+    init(steps: [PlaybackStep], apiClient: WatchService, identityRedraws: Int = 0) {
         self.steps = steps
         self.apiClient = apiClient
+        self.identityRedraws = identityRedraws
     }
 
     func loadPlayback(
@@ -149,11 +153,13 @@ final class FallbackChainSource: VideoSource {
         if index > 0 {
             PlaybackProgress.step("player.status.tryingFallback")
         }
+        let generation = InnertubeSession.identityGeneration
         source.loadPlayback(videoId: videoId, cancellation: cancellation) { [weak self] result in
             self?.stepFinished(
                 result,
                 step: step,
                 index: index,
+                generation: generation,
                 videoId: videoId,
                 cancellation: cancellation,
                 completion: completion
@@ -161,11 +167,38 @@ final class FallbackChainSource: VideoSource {
         }
     }
 
+    /// The step failed because googlevideo throttles the visitor identity it
+    /// ran under: the same step on a fresh one usually plays. Moving on instead
+    /// lands on SABR, which starts under a throttled identity just as happily
+    /// and dies a minute in.
+    ///
+    /// A bot check drops the identity too, but has a retry of its own in the
+    /// facade, and the next step may well pass it.
+    ///
+    /// Returns true when the step should run again.
+    private func redrawIdentity(
+        after error: Error, since generation: Int
+    ) -> Bool {
+        guard InnertubeSession.identityGeneration != generation,
+              identityRedraws < PlaybackFacade.maxIdentityRedraws else {
+            return false
+        }
+        if case .botCheck? = error as? APIError {
+            return false
+        }
+        identityRedraws += 1
+        let count = "\(identityRedraws)/\(PlaybackFacade.maxIdentityRedraws)"
+        AppLog.player("chain: identity redraw \(count)")
+        PlaybackProgress.step("player.status.identityRedraw", count)
+        return true
+    }
+
     // swiftlint:disable:next function_parameter_count
     private func stepFinished(
         _ result: Result<PreparedPlayback, Error>,
         step: PlaybackStep,
         index: Int,
+        generation: Int,
         videoId: String,
         cancellation: CancellationToken?,
         completion: @escaping (Result<PreparedPlayback, Error>) -> Void
@@ -175,9 +208,12 @@ final class FallbackChainSource: VideoSource {
             return
         }
         AppLog.player("chain: \(step.id) failed (\(error.localizedDescription))")
-        DispatchQueue.main.async { [weak self] in
+        let redraws = redrawIdentity(after: error, since: generation)
+        DispatchQueue.main.asyncAfter(
+            deadline: .now() + (redraws ? PlaybackFacade.identityRedrawDelay : 0)
+        ) { [weak self] in
             self?.attempt(
-                from: index + 1,
+                from: redraws ? index : index + 1,
                 videoId: videoId,
                 cancellation: cancellation,
                 completion: completion

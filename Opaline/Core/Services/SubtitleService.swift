@@ -37,7 +37,8 @@ final class SubtitleService {
         track: SubtitleTrack,
         completion: @escaping ([SubtitleCue]) -> Void
     ) {
-        if let stored = Self.storedCues(for: track), !stored.isEmpty {
+        if track.translationLanguage == nil,
+           let stored = Self.storedCues(for: track), !stored.isEmpty {
             AppLog.player("subtitles served from the downloaded copy")
             completion(stored)
             return
@@ -52,7 +53,10 @@ final class SubtitleService {
         }
         var queryItems = comps.queryItems ?? []
         // Replace existing fmt param (YouTube default is srv3/XML)
-        queryItems.removeAll { $0.name == "fmt" }
+        queryItems.removeAll { $0.name == "fmt" || $0.name == "tlang" }
+        if let target = track.translationLanguage {
+            queryItems.append(URLQueryItem(name: "tlang", value: target))
+        }
         queryItems.append(
             URLQueryItem(name: "fmt", value: "vtt")
         )
@@ -97,7 +101,7 @@ final class SubtitleService {
                 }
                 self?.handleFetchResponse(
                     url: url,
-                    data: response.data
+                    data: response.status == 200 ? response.data : nil
                 )
             case .failure(let error):
                 AppLog.player(
@@ -128,7 +132,11 @@ final class SubtitleService {
             cues = []
         }
         queue.async { [weak self] in
-            self?.cache[url] = cues
+            // Nothing came: leave it out of the cache so picking the track
+            // again asks again — timedtext refuses translations in bursts.
+            if !cues.isEmpty {
+                self?.cache[url] = cues
+            }
             let callbacks = self?.pending.removeValue(forKey: url) ?? []
             DispatchQueue.main.async {
                 callbacks.forEach { $0(cues) }

@@ -264,9 +264,9 @@ extension VideoCell {
         titleLabel.frame = CGRect(x: textX, y: vPad, width: titleW, height: titleH)
         menuButton.frame = CGRect(x: cellWidth - 40, y: vPad, width: 40, height: 40)
         let afterTitle = titleLabel.frame.maxY + 8
-        channelAvatarView.isHidden = false
+        channelAvatarView.isHidden = !InterfaceElement.cardAvatars.isOn
         channelAvatarView.frame = CGRect(x: textX, y: afterTitle, width: avatarSz, height: avatarSz)
-        let labelX = textX + avatarSz + 8
+        let labelX = channelAvatarView.isHidden ? textX : textX + avatarSz + 8
         let labelW = cellWidth - labelX - hPad
         let channelY = afterTitle + (avatarSz - 14) / 2
         channelLabel.frame = CGRect(x: labelX, y: channelY, width: labelW, height: 14)

@@ -214,8 +214,8 @@ extension WatchViewController {
     /// hidden — only visible rows are ever instantiated).
     func renderComments() {
         commentRows = buildCommentRows()
-        updateCommentsPreview()
-        commentsTableView.reloadData()
+        PerfTrace.measure("watch.commentsPreview") { updateCommentsPreview() }
+        PerfTrace.measure("watch.commentsReload") { commentsTableView.reloadData() }
         view.setNeedsLayout()
     }
 

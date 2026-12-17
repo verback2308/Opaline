@@ -29,7 +29,28 @@ extension InnertubeClient {
         else {
             return []
         }
-        return tracks.compactMap(buildSubtitleTrack)
+        let languages = translationLanguages(renderer)
+        return tracks.compactMap(buildSubtitleTrack).map {
+            var track = $0
+            track.translationLanguages = languages
+            return track
+        }
+    }
+
+    private static func translationLanguages(
+        _ renderer: [String: Any]
+    ) -> [SubtitleTrack.Language] {
+        let list = renderer["translationLanguages"] as? [[String: Any]] ?? []
+        return list.compactMap { item in
+            guard let code = item["languageCode"] as? String else {
+                return nil
+            }
+            let label = item["languageName"] as? [String: Any]
+            let runs = label?["runs"] as? [[String: Any]]
+            let name = label?["simpleText"] as? String
+                ?? runs?.first?["text"] as? String ?? code
+            return SubtitleTrack.Language(code: code, name: name)
+        }
     }
 
     private static func buildSubtitleTrack(
