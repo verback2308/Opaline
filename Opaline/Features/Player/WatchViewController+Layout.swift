@@ -330,6 +330,9 @@ extension WatchViewController {
         setupCommentsPreviewCard()
         // The whole section opens the panel — the header row, the card and
         // the gaps between them, not just the comment text.
+        // The preview is one big button: its text view would keep the taps that
+        // land on the comment for itself. Links work in the open panel.
+        commentPreviewContentView.isUserInteractionEnabled = false
         let expandTap = #selector(expandComments)
         for area in [commentsStackView, commentsHeaderStack, commentsLabel] {
             area.isUserInteractionEnabled = true
@@ -350,6 +353,9 @@ extension WatchViewController {
         commentsLabel.text = "player.comments.title".localized
         commentsHeaderStack.axis = .horizontal
         commentsHeaderStack.alignment = .center
+        // The gap above the card belongs to the header, so it takes taps too.
+        commentsHeaderStack.isLayoutMarginsRelativeArrangement = true
+        commentsHeaderStack.layoutMargins = UIEdgeInsets(top: 0, left: 0, bottom: 12, right: 0)
         commentsHeaderStack.addArrangedSubview(commentsLabel)
     }
 
