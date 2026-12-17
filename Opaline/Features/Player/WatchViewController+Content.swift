@@ -25,6 +25,10 @@ private func formatVoteCount(_ count: Int) -> String {
 
 extension WatchViewController {
     func loadInitialState() {
+        // The watch page refines both; until it arrives (or if it never
+        // does, as when it times out with the screen locked) neither may
+        // still name the previous video.
+        title = initialVideo.title
         // Each video's numbers stand on their own.
         PerfTrace.resetTallies()
         titleLabel.text = initialVideo.title
@@ -527,6 +531,12 @@ extension WatchViewController {
         // Loop and the picked subtitle size are properties of the video you
         // set them for.
         videoPlayerView?.isLooping = false
+        // The playhead is too: a recovery before the new video has played
+        // would otherwise seek it to where the previous one stopped.
+        lastPlaybackPosition = 0
+        heldAutoplay = nil
+        // So the new video's own saved position is sought once ready.
+        didSeekToSavedPosition = false
         videoPlayerView?.subtitleSizeOverride = nil
         // Cues outlive the player item, so the last video's would play on
         // over this one.
