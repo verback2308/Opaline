@@ -8,6 +8,8 @@ final class ChipBarView: UIView {
     static let preferredHeight: CGFloat = 44
 
     var onSelect: ((Int) -> Void)?
+    /// Long press on a labeled chip, by index.
+    var onLongPress: ((Int) -> Void)?
 
     private let scrollView: UIScrollView = {
         let sv = UIScrollView()
@@ -117,6 +119,11 @@ final class ChipBarView: UIView {
         btn.addTarget(
             self, action: #selector(chipTapped(_:)), for: .touchUpInside
         )
+        btn.addGestureRecognizer(
+            UILongPressGestureRecognizer(
+                target: self, action: #selector(chipLongPressed(_:))
+            )
+        )
         return btn
     }
 
@@ -142,6 +149,15 @@ final class ChipBarView: UIView {
     private func stylePlaceholder(_ btn: UIButton) {
         btn.backgroundColor = ThemeManager.shared
             .primaryText.withAlphaComponent(0.12)
+    }
+
+    @objc
+    private func chipLongPressed(_ gesture: UILongPressGestureRecognizer) {
+        guard gesture.state == .began, let idx = gesture.view?.tag else {
+            return
+        }
+        Feedback.select()
+        onLongPress?(idx)
     }
 
     @objc

@@ -196,7 +196,10 @@ extension InnertubeClient {
             logTag: "subscribe(\(channelId))"
         ) { _ -> Void? in
             ()
-        } completion: { completion($0) }
+        } completion: { result in
+            Self.announceSubscriptionChange(result)
+            completion(result)
+        }
     }
 
     func executeUnsubscribe(
@@ -219,7 +222,10 @@ extension InnertubeClient {
             logTag: "unsubscribe(\(channelId))"
         ) { _ -> Void? in
             ()
-        } completion: { completion($0) }
+        } completion: { result in
+            Self.announceSubscriptionChange(result)
+            completion(result)
+        }
     }
 
     func executeWatchtimeURLs(
@@ -255,6 +261,19 @@ extension InnertubeClient {
 }
 
 private extension InnertubeClient {
+    /// Drops the cached channel list and feed so Subscriptions
+    /// reloads the server's list instead of keeping a stale row.
+    static func announceSubscriptionChange(_ result: Result<Void, Error>) {
+        guard case .success = result else {
+            return
+        }
+        AppCache.shared.clearSubscribedChannels()
+        AppCache.shared.clearSubscriptionsFeed()
+        DispatchQueue.main.async {
+            NotificationCenter.default.post(name: .subscriptionsDidChange, object: nil)
+        }
+    }
+
     func buildDirectPlaybackBody(
         videoId: String,
         client: PlaybackClient,

@@ -66,6 +66,14 @@ final class HistoryViewController: UIViewController {
         topBarHider.showBars()
     }
 
+    override func viewWillTransition(
+        to size: CGSize,
+        with coordinator: UIViewControllerTransitionCoordinator
+    ) {
+        super.viewWillTransition(to: size, with: coordinator)
+        tableView.keepTopItem(across: coordinator)
+    }
+
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         guard scrollView === tableView else {
             return

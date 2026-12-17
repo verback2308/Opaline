@@ -210,6 +210,7 @@ extension VideoPlayerView {
         configureAudioOnlyButton()
         configureLoopButton()
         activateTopBarConstraints()
+        minimizeButton.install(in: controlsView)
     }
 
     private func configurePipButton() {

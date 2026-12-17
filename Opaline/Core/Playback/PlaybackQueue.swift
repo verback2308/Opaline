@@ -16,6 +16,11 @@ final class PlaybackQueue {
         "PlaybackQueueDidChange"
     )
     static let shared = PlaybackQueue()
+    /// Downloads are played as a list of their own. There is no playlist on
+    /// the server behind them, so the id is ours: it gives the queue an
+    /// identity the watch screen can recognise without a list arriving with
+    /// the page.
+    static let downloadsPlaylistId = "opaline.downloads"
     private(set) var videos: [Video] = [] {
         didSet { announce() }
     }
@@ -40,6 +45,10 @@ final class PlaybackQueue {
     private var plainOrder: [Video] = []
     var currentVideo: Video? {
         videos[safe: currentIndex]
+    }
+
+    var isDownloads: Bool {
+        playlistId == Self.downloadsPlaylistId
     }
 
     /// The upcoming video without advancing — navigation syncs the cursor

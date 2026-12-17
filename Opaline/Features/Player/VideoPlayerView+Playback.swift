@@ -141,7 +141,7 @@ extension VideoPlayerView {
         ) { [weak self] observed, _ in
             DispatchQueue.main.async {
                 self?.rateChanged(to: observed.rate, of: observed)
-                if observed.rate > 0 { self?.isAtEnd = false }
+                self?.handleRateChange(on: observed)
                 self?.updatePlayPauseIcon()
             }
         }
