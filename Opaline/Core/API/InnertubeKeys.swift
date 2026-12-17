@@ -112,6 +112,7 @@ enum InnertubeEndpoint {
     static let getComments   = "/comment/get_comments"
     static let reelSequence  = "/reel/reel_watch_sequence"
     static let feedback      = "/feedback"
+    static let getPanel      = "/get_panel"
 }
 
 // MARK: - Common JSON field names

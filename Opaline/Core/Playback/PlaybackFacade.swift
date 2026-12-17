@@ -124,7 +124,9 @@ extension PlaybackFacade {
         if steps.isEmpty {
             AppLog.player("chain: no sources enabled for this session")
         }
-        let chain = FallbackChainSource(steps: steps, apiClient: apiClient)
+        let chain = FallbackChainSource(
+            steps: steps, apiClient: apiClient, identityRedraws: identityRedraws
+        )
         activeChain = chain
         let source = AutoDubSource(wrapping: chain) { [weak chain] in
             chain?.dubCapableSource()
@@ -145,6 +147,7 @@ extension PlaybackFacade {
         guard !attempt.cancellationToken.isCancelled else {
             return
         }
+        identityRedraws = activeChain?.identityRedraws ?? identityRedraws
         if retryOnFreshIdentity(result, attempt: attempt) {
             return
         }

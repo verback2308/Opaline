@@ -55,6 +55,14 @@ final class DownloadsViewController: UIViewController {
         topBarHider.showBars()
     }
 
+    override func viewWillTransition(
+        to size: CGSize,
+        with coordinator: UIViewControllerTransitionCoordinator
+    ) {
+        super.viewWillTransition(to: size, with: coordinator)
+        tableView.keepTopItem(across: coordinator)
+    }
+
     @objc
     func reload() {
         let fresh = DownloadStore.downloads()

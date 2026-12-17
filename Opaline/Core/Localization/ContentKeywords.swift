@@ -96,9 +96,31 @@ enum ContentKeywords {
         years: ["năm"]
     )
 
+    /// Stems only: Arabic inflects by number (يوم/يومين/أيام), so each unit
+    /// lists the singular and broken-plural stems. Duals carry no digit
+    /// ("قبل يومين"), which [[approximateDate]] reads as 1 — close enough.
+    static let arabic = ContentKeywordTable(
+        viewCount: ["مشاهد", "يشاهد"],
+        published: [
+            "قبل", "منذ", "ثاني", "ثوان", "دقيق", "دقائق", "ساع", "يوم", "أيام",
+            "أسبوع", "أسابيع", "شهر", "شهور", "سنة", "سنتين", "سنوات", "عام", "أعوام"
+        ],
+        subscribers: ["مشترك"],
+        videos: ["فيديو"],
+        seconds: ["ثاني", "ثوان"],
+        minutes: ["دقيق", "دقائق"],
+        hours: ["ساع"],
+        days: ["يوم", "أيام"],
+        weeks: ["أسبوع", "أسابيع"],
+        months: ["شهر", "شهور"],
+        years: ["سنة", "سنتين", "سنوات", "عام", "أعوام"]
+    )
+
     /// Every shipped table — matching is language-agnostic (a Russian UI
     /// still parses cached English strings and vice versa).
-    static let all: [ContentKeywordTable] = [english, russian, ukrainian, vietnamese]
+    static let all: [ContentKeywordTable] = [
+        english, russian, ukrainian, vietnamese, arabic
+    ]
 
     static func isViewCount(_ text: String) -> Bool {
         all.contains { table in

@@ -25,7 +25,10 @@ enum FeedbackActionParser {
         // The label and the icon belong to the menu item; the token hangs
         // two levels below them, inside the endpoint, so both are carried
         // down the walk.
-        let itemLabel = InnertubeClient.simpleText(from: dict["text"]) ?? label
+        // `get_panel` menus label a `listItemViewModel` with `title.content`.
+        let itemLabel = InnertubeClient.simpleText(from: dict["text"])
+            ?? dict.digString("title", "content")
+            ?? label
         let itemIcon = dict.digString("icon", "iconType") ?? icon
         if let token = dict.digString("feedbackEndpoint", "feedbackToken"),
            let itemLabel {

@@ -98,7 +98,7 @@ extension WatchViewController {
             hs.topAnchor.constraint(equalTo: ab.bottomAnchor, constant: 20),
             hs.leadingAnchor.constraint(equalTo: tl.leadingAnchor),
             hs.trailingAnchor.constraint(equalTo: tl.trailingAnchor),
-            cs.topAnchor.constraint(equalTo: hs.bottomAnchor, constant: 12),
+            cs.topAnchor.constraint(equalTo: hs.bottomAnchor),
             cs.leadingAnchor.constraint(equalTo: tl.leadingAnchor),
             cs.trailingAnchor.constraint(equalTo: tl.trailingAnchor)
         ])

@@ -59,6 +59,11 @@ protocol FeedService: AnyObject {
         continuation: String,
         completion: @escaping (Result<FeedPage, Error>) -> Void
     )
+    /// A Home card's long-press menu, fetched on demand (see `ContextMenu`).
+    func fetchContextMenu(
+        params: String,
+        completion: @escaping (Result<ContextMenu, Error>) -> Void
+    )
 }
 
 protocol HistoryService: AnyObject {
