@@ -295,6 +295,12 @@
 "settings.section.playback" = "التشغيل";
 "settings.section.autoDub" = "الدبلجة";
 "settings.section.home" = "الصفحة الرئيسية";
+"settings.section.interface" = "الواجهة";
+"settings.footer.interface" = "أوقِف ما لا تستخدمه: طلبات شبكة أقل وتطبيق أسرع على الأجهزة القديمة.";
+"settings.row.homeChips" = "الفئات في الصفحة الرئيسية";
+"settings.row.channelBar" = "القنوات في الاشتراكات";
+"settings.row.newVideoDots" = "نقاط الفيديوهات الجديدة";
+"settings.row.cardAvatars" = "صور القنوات على الفيديوهات";
 "settings.subtitleSize.extraLarge" = "كبير جدًا";
 "settings.subtitleSize.large" = "كبير";
 "settings.subtitleSize.medium" = "متوسط";

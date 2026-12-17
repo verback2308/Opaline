@@ -4,7 +4,7 @@ import UIKit
 
 extension SubscriptionsViewController {
     func loadSubscribedChannels(force: Bool = false) {
-        guard !OAuthClient.shared.isAnonymous else {
+        guard !OAuthClient.shared.isAnonymous, InterfaceElement.channelBar.isOn else {
             return
         }
         if force {
@@ -54,7 +54,7 @@ extension SubscriptionsViewController {
 
     func applyChannels(_ channels: [SubscribedChannel]) {
         subscribedChannels = channels
-        guard !channels.isEmpty else {
+        guard !channels.isEmpty, InterfaceElement.channelBar.isOn else {
             return
         }
         channelBar.setChannels(channels)
@@ -69,6 +69,29 @@ extension SubscriptionsViewController {
             )
             tableView.tableHeaderView = channelBar
         }
+    }
+}
+
+// MARK: - Interface switches
+
+extension SubscriptionsViewController {
+    @objc
+    func handleInterfaceElementsChange() {
+        if InterfaceElement.channelBar.isOn {
+            if tableView.tableHeaderView == nil {
+                loadSubscribedChannels()
+            }
+        } else {
+            exitChannelFilter()
+            tableView.tableHeaderView = nil
+        }
+        if showsNewContentDots {
+            refreshNewContentDots()
+        } else {
+            newContentChannelIds = []
+            channelBar.setNewContentChannelIds([])
+        }
+        tableView.reloadData()
     }
 }
 

@@ -35,26 +35,25 @@ enum VideoActionMenu {
         queue: QueueContext? = nil,
         feedbackOutcome: FeedbackOutcome = .tunedRecommendations
     ) {
-        let remove = playlist.map { (playlist: $0, onRemoved: onRemoved) }
-        let items = menuItems(
-            video: video,
-            from: presenter,
-            anchor: anchor,
-            options: Options(
-                remove: remove,
-                queue: queue,
-                onRemoved: onRemoved,
-                outcome: feedbackOutcome
+        let options = Options(
+            remove: playlist.map { (playlist: $0, onRemoved: onRemoved) },
+            queue: queue,
+            onRemoved: onRemoved,
+            outcome: feedbackOutcome
+        )
+        let params = video.feedbackActions.isEmpty ? video.menuParams : nil
+        ContextMenuStore.shared.prepare(params: params) {
+            let host = menuHost(presenter)
+            PlayerMenuOverlay.show(
+                in: host,
+                title: nil,
+                items: menuItems(
+                    video: video, from: presenter, anchor: anchor, options: options
+                ),
+                style: .themed,
+                from: anchor.convert(anchor.bounds, to: host)
             )
-        )
-        let host = menuHost(presenter)
-        PlayerMenuOverlay.show(
-            in: host,
-            title: nil,
-            items: items,
-            style: .themed,
-            from: anchor.convert(anchor.bounds, to: host)
-        )
+        }
     }
 
     /// The window, not the presenter's view: on the watch screen the related

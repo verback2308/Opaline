@@ -71,8 +71,35 @@ extension HomeViewController {
             chipBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             chipBar.trailingAnchor.constraint(equalTo: view.trailingAnchor)
         ])
-        collectionView?.contentInset.top = ChipBarView.preferredHeight
-        collectionView?.scrollIndicatorInsets.top = ChipBarView.preferredHeight
+        applyChipBarVisibility()
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleInterfaceElementsChange),
+            name: .interfaceElementsDidChange,
+            object: nil
+        )
+    }
+
+    private func applyChipBarVisibility() {
+        let isOn = InterfaceElement.homeChips.isOn
+        chipBar.isHidden = !isOn
+        let inset = isOn ? ChipBarView.preferredHeight : 0
+        collectionView?.contentInset.top = inset
+        collectionView?.scrollIndicatorInsets.top = inset
+    }
+
+    @objc
+    private func handleInterfaceElementsChange() {
+        applyChipBarVisibility()
+        if !InterfaceElement.homeChips.isOn {
+            endChipDiscovery()
+            // Without the chips there is no way back from a filtered feed.
+            if selectedCategoryIndex != 0 {
+                chipBar.setSelected(0)
+                selectCategory(at: 0)
+            }
+        }
+        collectionView?.reloadData()
     }
 
     func selectCategory(at index: Int) {

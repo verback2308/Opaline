@@ -161,6 +161,12 @@
 "settings.section.playback" = "Phát";
 "settings.section.autoDub" = "Lồng tiếng";
 "settings.section.home" = "Trang chủ";
+"settings.section.interface" = "Giao diện";
+"settings.footer.interface" = "Tắt những gì bạn không dùng: ít yêu cầu mạng hơn và ứng dụng chạy nhanh hơn trên thiết bị cũ.";
+"settings.row.homeChips" = "Danh mục trên Trang chủ";
+"settings.row.channelBar" = "Kênh trong Kênh đăng ký";
+"settings.row.newVideoDots" = "Chấm báo video mới";
+"settings.row.cardAvatars" = "Ảnh đại diện kênh trên video";
 "home.shelf.hide" = "Ẩn mục này";
 "settings.hiddenShelves.hint" = "Nhấn vào một mục để hiện lại trên Trang chủ.";
 "settings.row.hiddenShelves" = "Mục đã ẩn";

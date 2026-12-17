@@ -200,6 +200,12 @@
 "settings.section.playback" = "再生";
 "settings.section.autoDub" = "吹き替え";
 "settings.section.home" = "ホーム";
+"settings.section.interface" = "インターフェース";
+"settings.footer.interface" = "使わない項目をオフにすると、通信が減り、古いデバイスでも動作が軽くなります。";
+"settings.row.homeChips" = "ホームのカテゴリ";
+"settings.row.channelBar" = "登録チャンネルのチャンネル一覧";
+"settings.row.newVideoDots" = "新しい動画のドット";
+"settings.row.cardAvatars" = "動画のチャンネルアイコン";
 "home.shelf.hide" = "このセクションを非表示";
 "settings.hiddenShelves.hint" = "タップすると、ホームに再び表示されます。";
 "settings.row.hiddenShelves" = "非表示のセクション";

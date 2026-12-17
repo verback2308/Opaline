@@ -196,6 +196,12 @@
 "settings.section.playback" = "Lecture";
 "settings.section.autoDub" = "Doublage";
 "settings.section.home" = "Accueil";
+"settings.section.interface" = "Interface";
+"settings.footer.interface" = "Désactivez ce que vous n'utilisez pas : moins de requêtes réseau et une appli plus rapide sur les anciens appareils.";
+"settings.row.homeChips" = "Catégories sur l'accueil";
+"settings.row.channelBar" = "Chaînes dans les abonnements";
+"settings.row.newVideoDots" = "Points de nouvelles vidéos";
+"settings.row.cardAvatars" = "Avatars des chaînes sur les vidéos";
 "home.shelf.hide" = "Masquer cette section";
 "settings.hiddenShelves.hint" = "Appuyez sur une section pour l'afficher à nouveau sur l'accueil.";
 "settings.row.hiddenShelves" = "Sections masquées";

@@ -68,6 +68,14 @@ enum UserDefaultsKeys {
         static let hiddenShelves = "feed_hiddenShelves"
     }
 
+    /// `InterfaceElement` switches; absent = shown.
+    enum Interface {
+        static let homeChips = "interface_homeChips"
+        static let channelBar = "interface_channelBar"
+        static let newVideoDots = "interface_newVideoDots"
+        static let cardAvatars = "interface_cardAvatars"
+    }
+
     enum Search {
         static let history = "search_history"
     }

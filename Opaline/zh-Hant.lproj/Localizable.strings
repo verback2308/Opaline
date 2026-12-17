@@ -200,6 +200,12 @@
 "settings.section.playback" = "播放";
 "settings.section.autoDub" = "配音";
 "settings.section.home" = "首頁";
+"settings.section.interface" = "介面";
+"settings.footer.interface" = "關閉不使用的內容：減少網路要求，讓應用程式在舊裝置上執行更快。";
+"settings.row.homeChips" = "首頁分類";
+"settings.row.channelBar" = "訂閱內容中的頻道";
+"settings.row.newVideoDots" = "新影片圓點";
+"settings.row.cardAvatars" = "影片上的頻道大頭貼";
 "home.shelf.hide" = "隱藏這個欄位";
 "settings.hiddenShelves.hint" = "輕觸欄位即可重新在首頁顯示。";
 "settings.row.hiddenShelves" = "已隱藏的欄位";

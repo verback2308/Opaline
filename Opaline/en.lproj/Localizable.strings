@@ -298,6 +298,12 @@
 "settings.section.playback" = "Playback";
 "settings.section.autoDub" = "Dubbing";
 "settings.section.home" = "Home";
+"settings.section.interface" = "Interface";
+"settings.footer.interface" = "Switch off what you don't use: fewer network requests and a faster app on older devices.";
+"settings.row.homeChips" = "Category chips on Home";
+"settings.row.channelBar" = "Channels on Subscriptions";
+"settings.row.newVideoDots" = "New video dots";
+"settings.row.cardAvatars" = "Channel avatars on videos";
 "settings.row.hiddenShelves" = "Hidden shelves";
 "settings.hiddenShelves.hint" = "Tap a shelf to show it on Home again.";
 "home.shelf.hide" = "Hide this shelf";

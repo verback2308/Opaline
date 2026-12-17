@@ -205,6 +205,12 @@
 "settings.section.playback" = "Воспроизведение";
 "settings.section.autoDub" = "Дубляж";
 "settings.section.home" = "Главная";
+"settings.section.interface" = "Интерфейс";
+"settings.footer.interface" = "Отключите то, чем не пользуетесь: меньше запросов к сети и быстрее работа на старых устройствах.";
+"settings.row.homeChips" = "Категории на главной";
+"settings.row.channelBar" = "Каналы в подписках";
+"settings.row.newVideoDots" = "Точки новых видео";
+"settings.row.cardAvatars" = "Аватары каналов у видео";
 "home.shelf.hide" = "Скрыть эту полку";
 "settings.hiddenShelves.hint" = "Нажмите на полку, чтобы вернуть её на главную.";
 "settings.row.hiddenShelves" = "Скрытые полки";

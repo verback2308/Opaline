@@ -14,6 +14,8 @@ final class ContextMenuStore {
     /// a page of cards must not take every connection to the host.
     private static let maxConcurrentFetches = 3
 
+    private static let menuTimeout: TimeInterval = 1.5
+
     private var feedService: FeedService?
     private let queue = DispatchQueue(label: "com.ytvlite.context-menu-store")
     /// Everything below is only touched on `queue`.
@@ -33,6 +35,26 @@ final class ContextMenuStore {
             return nil
         }
         return queue.sync { cache[params] }
+    }
+
+    /// For opening the menu of a card whose avatar, switched off, never asked
+    /// for the panel. Calls back once, on main: with the panel in the cache,
+    /// or without it when the server is slow — the menu opens either way.
+    func prepare(params: String?, completion: @escaping () -> Void) {
+        guard let params, cached(params: params) == nil else {
+            completion()
+            return
+        }
+        var isDone = false
+        let finish = {
+            guard !isDone else {
+                return
+            }
+            isDone = true
+            completion()
+        }
+        fetch(params: params) { _ in finish() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.menuTimeout, execute: finish)
     }
 
     /// Calls back on main, and only on success.

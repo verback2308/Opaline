@@ -200,6 +200,12 @@
 "settings.section.playback" = "Oynatma";
 "settings.section.autoDub" = "Dublaj";
 "settings.section.home" = "Ana Sayfa";
+"settings.section.interface" = "Arayüz";
+"settings.footer.interface" = "Kullanmadıklarınızı kapatın: daha az ağ isteği ve eski cihazlarda daha hızlı bir uygulama.";
+"settings.row.homeChips" = "Ana sayfadaki kategoriler";
+"settings.row.channelBar" = "Aboneliklerdeki kanallar";
+"settings.row.newVideoDots" = "Yeni video noktaları";
+"settings.row.cardAvatars" = "Videolardaki kanal avatarları";
 "home.shelf.hide" = "Bu bölümü gizle";
 "settings.hiddenShelves.hint" = "Ana sayfada yeniden göstermek için bir bölüme dokunun.";
 "settings.row.hiddenShelves" = "Gizlenen bölümler";

@@ -16,6 +16,12 @@ extension SubscriptionsViewController {
             name: .subscriptionsDidChange,
             object: nil
         )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleInterfaceElementsChange),
+            name: .interfaceElementsDidChange,
+            object: nil
+        )
     }
 
     @objc

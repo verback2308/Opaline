@@ -99,6 +99,11 @@ extension SettingsViewController {
                     + (HiddenShelves.titles.isEmpty ? [] : [.hiddenShelves])
             ),
             Section(
+                header: "settings.section.interface".localized,
+                footer: "settings.footer.interface".localized,
+                rows: InterfaceElement.allCases.map(Row.interfaceElement)
+            ),
+            Section(
                 header: nil,
                 footer: "settings.footer.thumbnailQuality".localized,
                 rows: [.thumbnailQuality]

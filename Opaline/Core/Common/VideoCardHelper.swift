@@ -12,6 +12,11 @@ enum VideoCardHelper {
         into imageView: ThumbnailImageView,
         isStillValid: @escaping () -> Bool
     ) {
+        guard InterfaceElement.cardAvatars.isOn else {
+            imageView.isHidden = true
+            imageView.cancel()
+            return
+        }
         if let avatarStr = video.channelAvatarURL,
            let url = URL(string: avatarStr) {
             imageView.isHidden = false

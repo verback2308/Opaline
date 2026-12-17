@@ -217,6 +217,9 @@ extension HomeViewController {
     // MARK: - Background chip discovery
 
     func beginChipDiscovery() {
+        guard InterfaceElement.homeChips.isOn else {
+            return
+        }
         chipDiscoveryActive = true
         chipPrefetchBudget = 3
         rebuildChips()

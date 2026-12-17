@@ -4,7 +4,7 @@ import UIKit
 /// Settings popup presented as a sheet from the toolbar. One class serves
 /// every page — `page` picks which sections to build (see +Pages).
 final class SettingsViewController: UIViewController {
-    enum Row {
+    enum Row: Hashable {
         case pageAppearance, pageLanguage, pagePlayback, pageShorts
         case pageSponsorBlock, pageCache, pageDebug, pageDownloads
         case theme, autoDarkStart, autoDarkEnd, appIcon
@@ -17,6 +17,7 @@ final class SettingsViewController: UIViewController {
         case autoplayEnabled, autoplayMixEnabled
         case autoDubEnabled, autoDubLanguage, autoDubIgnoreAI
         case homeLayout, defaultTab, hiddenShelves
+        case interfaceElement(InterfaceElement)
         case persistCache, feedCacheDays
         case imageCacheEnabled, imageCacheDays, thumbnailQuality
         case clearCache, rydEnabled
@@ -330,6 +331,10 @@ extension SettingsViewController: UITableViewDataSource, UITableViewDelegate {
                 "settings.row.hiddenShelves".localized,
                 value: "\(HiddenShelves.titles.count)"
             )
+        case .interfaceElement(let element):
+            return makeToggleCell(element.title, isOn: element.isOn) {
+                element.isOn = $0
+            }
         case .persistCache:
             return makeToggleCell(
                 "settings.row.feedCache".localized,
