@@ -29,6 +29,8 @@
 "player.subtitles.off" = "关闭";
 /* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
 "player.subtitles.autoSuffix" = "（自动）";
+"player.subtitles.translateFailed" = "YouTube 无法翻译字幕，请稍后重试。";
+"player.subtitles.translate" = "自动翻译";
 /* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
 "player.audioTrack.aiSuffix" = "（AI）";
 
@@ -199,6 +201,15 @@
 "settings.section.playback" = "播放";
 "settings.section.autoDub" = "配音";
 "settings.section.home" = "首页";
+"settings.section.interface" = "界面";
+"settings.footer.interface" = "关闭不使用的内容：减少网络请求，让应用在旧设备上运行更快。";
+"settings.row.homeChips" = "首页分类";
+"settings.row.channelBar" = "订阅内容中的频道";
+"settings.row.newVideoDots" = "新视频圆点";
+"settings.row.cardAvatars" = "视频上的频道头像";
+"home.shelf.hide" = "隐藏此栏目";
+"settings.hiddenShelves.hint" = "点按栏目即可重新在首页显示。";
+"settings.row.hiddenShelves" = "已隐藏的栏目";
 "settings.section.cache" = "缓存";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";
@@ -232,6 +243,11 @@
 "settings.row.backgroundPlayback" = "后台播放";
 "settings.row.pip" = "画中画";
 "settings.row.hideStatusBar" = "全屏时隐藏状态栏";
+"settings.row.subtitleSize" = "字幕大小";
+"settings.subtitleSize.small" = "小";
+"settings.subtitleSize.medium" = "中";
+"settings.subtitleSize.large" = "大";
+"settings.subtitleSize.extraLarge" = "特大";
 "settings.row.zoomToFill" = "全屏时缩放以填充";
 "settings.row.showShorts" = "显示 Shorts";
 "settings.row.autoplay" = "自动播放";

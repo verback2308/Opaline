@@ -25,6 +25,8 @@
 
 "player.subtitles.off" = "Выкл.";
 "player.subtitles.autoSuffix" = " (авто)";
+"player.subtitles.translateFailed" = "YouTube не смог перевести субтитры. Попробуйте позже.";
+"player.subtitles.translate" = "Автоматический перевод";
 "player.audioTrack.aiSuffix" = " (ИИ)";
 
 /* ===== Player: status / errors ===== */
@@ -204,6 +206,15 @@
 "settings.section.playback" = "Воспроизведение";
 "settings.section.autoDub" = "Дубляж";
 "settings.section.home" = "Главная";
+"settings.section.interface" = "Интерфейс";
+"settings.footer.interface" = "Отключите то, чем не пользуетесь: меньше запросов к сети и быстрее работа на старых устройствах.";
+"settings.row.homeChips" = "Категории на главной";
+"settings.row.channelBar" = "Каналы в подписках";
+"settings.row.newVideoDots" = "Точки новых видео";
+"settings.row.cardAvatars" = "Аватары каналов у видео";
+"home.shelf.hide" = "Скрыть эту полку";
+"settings.hiddenShelves.hint" = "Нажмите на полку, чтобы вернуть её на главную.";
+"settings.row.hiddenShelves" = "Скрытые полки";
 "settings.section.cache" = "Кэш";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";
@@ -233,6 +244,11 @@
 "settings.row.backgroundPlayback" = "Фоновое воспроизведение";
 "settings.row.pip" = "Картинка в картинке";
 "settings.row.hideStatusBar" = "Скрывать статус-бар в полноэкранном режиме";
+"settings.row.subtitleSize" = "Размер субтитров";
+"settings.subtitleSize.small" = "Мелкий";
+"settings.subtitleSize.medium" = "Средний";
+"settings.subtitleSize.large" = "Крупный";
+"settings.subtitleSize.extraLarge" = "Очень крупный";
 "settings.row.zoomToFill" = "Заполнять экран в полноэкранном режиме";
 "settings.row.showShorts" = "Показывать Shorts";
 "settings.row.shortsPlayer" = "Открывать Shorts в";

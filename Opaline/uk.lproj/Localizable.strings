@@ -20,6 +20,8 @@
 
 "player.subtitles.off" = "Вимк.";
 "player.subtitles.autoSuffix" = " (авто)";
+"player.subtitles.translateFailed" = "YouTube не зміг перекласти субтитри. Спробуйте пізніше.";
+"player.subtitles.translate" = "Автоматичні субтитри";
 "player.audioTrack.aiSuffix" = " (ШІ)";
 
 /* ===== Player: status / errors ===== */
@@ -160,6 +162,15 @@
 "settings.section.playback" = "Відтворення";
 "settings.section.autoDub" = "Дубляж";
 "settings.section.home" = "Головна";
+"settings.section.interface" = "Інтерфейс";
+"settings.footer.interface" = "Вимкніть те, чим не користуєтеся: менше запитів до мережі та швидша робота на старих пристроях.";
+"settings.row.homeChips" = "Категорії на головній";
+"settings.row.channelBar" = "Канали в підписках";
+"settings.row.newVideoDots" = "Крапки нових відео";
+"settings.row.cardAvatars" = "Аватари каналів біля відео";
+"home.shelf.hide" = "Приховати цю полицю";
+"settings.hiddenShelves.hint" = "Торкніться полиці, щоб повернути її на головну.";
+"settings.row.hiddenShelves" = "Приховані полиці";
 "settings.section.cache" = "Кеш";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";
@@ -189,6 +200,11 @@
 "settings.row.backgroundPlayback" = "Фонове відтворення";
 "settings.row.pip" = "Картинка в картинці";
 "settings.row.hideStatusBar" = "Приховувати рядок стану в повноекранному режимі";
+"settings.row.subtitleSize" = "Розмір субтитрів";
+"settings.subtitleSize.small" = "Малий";
+"settings.subtitleSize.medium" = "Середній";
+"settings.subtitleSize.large" = "Великий";
+"settings.subtitleSize.extraLarge" = "Дуже великий";
 "settings.row.zoomToFill" = "Заповнювати екран у повноекранному режимі";
 "settings.row.showShorts" = "Показувати Shorts";
 "settings.row.shortsPlayer" = "Відкривати Shorts у";

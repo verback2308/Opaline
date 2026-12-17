@@ -98,7 +98,7 @@ private extension HLSPlaybackBuilder {
             end: Int64(format.indexRangeEnd),
             headers: headers
         )
-        fetchRangeData(request: req, completion: completion)
+        fetchIndexRange(request: req, completion: completion)
     }
 
     static func processSidxData(

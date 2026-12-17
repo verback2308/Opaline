@@ -4,7 +4,7 @@ import UIKit
 
 extension SubscriptionsViewController {
     func loadSubscribedChannels(force: Bool = false) {
-        guard !OAuthClient.shared.isAnonymous else {
+        guard !OAuthClient.shared.isAnonymous, InterfaceElement.channelBar.isOn else {
             return
         }
         if force {
@@ -43,9 +43,18 @@ extension SubscriptionsViewController {
         }
     }
 
+    @objc
+    func handleSubscriptionsChange() {
+        AppLog.subs("subscriptions changed → reloading channels")
+        if selectedChannel == nil {
+            loadFeed()
+        }
+        loadSubscribedChannels(force: true)
+    }
+
     func applyChannels(_ channels: [SubscribedChannel]) {
         subscribedChannels = channels
-        guard !channels.isEmpty else {
+        guard !channels.isEmpty, InterfaceElement.channelBar.isOn else {
             return
         }
         channelBar.setChannels(channels)
@@ -63,6 +72,29 @@ extension SubscriptionsViewController {
     }
 }
 
+// MARK: - Interface switches
+
+extension SubscriptionsViewController {
+    @objc
+    func handleInterfaceElementsChange() {
+        if InterfaceElement.channelBar.isOn {
+            if tableView.tableHeaderView == nil {
+                loadSubscribedChannels()
+            }
+        } else {
+            exitChannelFilter()
+            tableView.tableHeaderView = nil
+        }
+        if showsNewContentDots {
+            refreshNewContentDots()
+        } else {
+            newContentChannelIds = []
+            channelBar.setNewContentChannelIds([])
+        }
+        tableView.reloadData()
+    }
+}
+
 // MARK: - Private Helpers
 
 private extension SubscriptionsViewController {
@@ -74,8 +106,13 @@ private extension SubscriptionsViewController {
                 }
                 switch result {
                 case .success(let channels):
+                    // The server list is authoritative: keep the local
+                    // recency order but drop anything no longer on it.
+                    let serverIds = Set(channels.map(\.id))
                     let merged = self.mergedChannels(
-                        primary: self.subscribedChannels,
+                        primary: self.subscribedChannels.filter {
+                            serverIds.contains($0.id)
+                        },
                         secondary: channels
                     )
                     self.cache.setSubscribedChannels(merged)

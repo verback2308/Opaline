@@ -20,9 +20,9 @@ extension VideoPlayerView {
         addPlayerObservers()
         updatePlayPauseIcon()
         setupPiP()
-        if playbackSpeed != 1.0 {
-            newPlayer.rate = playbackSpeed
-        }
+        if playbackSpeed != 1.0 { newPlayer.rate = playbackSpeed }
+        // Controls left up by the video before had no hide pending.
+        if controlsVisible { scheduleAutoHide() }
     }
 
     /// Rebinds observers after the host replaced the item on the SAME
@@ -141,7 +141,7 @@ extension VideoPlayerView {
         ) { [weak self] observed, _ in
             DispatchQueue.main.async {
                 self?.noteSystemPause(rate: observed.rate)
-                if observed.rate > 0 { self?.isAtEnd = false }
+                self?.handleRateChange(on: observed)
                 self?.updatePlayPauseIcon()
             }
         }

@@ -22,6 +22,7 @@ final class VideoPlayerView: UIView {
     var isFullscreen: Bool = false {
         didSet {
             updateFullscreenIcon()
+            minimizeButton.isHidden = isFullscreen
             if !isFullscreen {
                 setZoom(1, animated: false)
                 zoomIsAuto = false
@@ -84,6 +85,7 @@ final class VideoPlayerView: UIView {
     let spinner = UIActivityIndicatorView(
         style: .whiteLarge
     )
+    let minimizeButton = MinimizeButton()
     let settingsButton = UIButton(type: .system)
     let pipButton = UIButton(type: .system)
     let ccButton = UIButton(type: .system)
@@ -149,12 +151,12 @@ final class VideoPlayerView: UIView {
 
     // MARK: - Subtitles
 
+    /// Subtitle size for the current video only; nil follows Settings.
+    var subtitleSizeOverride: SubtitleSize?
     let subtitleLabel: UILabel = {
         let label = UILabel()
         label.textColor = .white
-        label.font = UIFont.systemFont(
-            ofSize: 16, weight: .semibold
-        )
+        label.font = SubtitleSize.current.font
         label.numberOfLines = 0
         label.textAlignment = .center
         label.backgroundColor = UIColor.black
