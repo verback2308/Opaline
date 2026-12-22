@@ -53,12 +53,6 @@ extension WatchViewController {
             )
             // Play on only if it was playing (background playback on).
             recoverPlayback(resume: (videoPlayerView?.player?.rate ?? 0) > 0)
-        } else if elapsed > 120, AV1ForegroundGate.shared.isTranscoding {
-            // Software AV1 can come back from a long lock as a slideshow
-            // without sound, and the media server stuck with it: the encoder
-            // was taken away mid-chunk. A rebuilt stream plays normally.
-            AppLog.player("foreground: software AV1 after \(Int(elapsed))s in bg, rebuilding")
-            recoverPlayback(resume: (videoPlayerView?.player?.rate ?? 0) > 0)
         }
     }
 

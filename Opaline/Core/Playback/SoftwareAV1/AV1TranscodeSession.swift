@@ -52,16 +52,19 @@ final class AV1TranscodeSession {
         self.height = format.height
         self.initSource = initSource
         self.fetchSource = fetchSource
-        AV1ForegroundGate.shared.sessionOpened()
     }
 
     func initSegment(completion: @escaping Completion) {
-        queue.async { self.withTranscoder { completion($0 == nil ? nil : self.initData) } }
+        queue.async {
+            self.withTranscoder { completion($0 == nil ? nil : self.initData) }
+        }
     }
 
     /// The CODECS value for the playlist, once the transcoder exists.
     func codecs(completion: @escaping (String?) -> Void) {
-        queue.async { self.withTranscoder { completion($0?.codecs) } }
+        queue.async {
+            self.withTranscoder { completion($0?.codecs) }
+        }
     }
 
     func chunk(_ id: AV1ChunkID, completion: @escaping Completion) {
@@ -253,9 +256,6 @@ extension AV1TranscodeSession {
     /// Stops all work for good once playback has moved off this stream.
     func close() {
         queue.async {
-            if !self.closed {
-                AV1ForegroundGate.shared.sessionClosed()
-            }
             self.closed = true
             self.transcodingCancel?.raise()
             self.sources = [:]

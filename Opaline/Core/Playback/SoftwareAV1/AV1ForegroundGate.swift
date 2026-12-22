@@ -9,17 +9,7 @@ final class AV1ForegroundGate {
 
     private let condition = NSCondition()
     private var inBackground = false
-    private var openSessions = 0
     private var observers: [NSObjectProtocol] = []
-
-    /// Whether a software AV1 stream is playing. After a long background
-    /// its player can come back stuck (slideshow, no sound): see
-    /// `WatchViewController.appWillEnterForeground`.
-    var isTranscoding: Bool {
-        condition.lock()
-        defer { condition.unlock() }
-        return openSessions > 0
-    }
 
     private init() {
         let center = NotificationCenter.default
@@ -56,18 +46,6 @@ final class AV1ForegroundGate {
         while inBackground, !cancel.isRaised {
             condition.wait(until: Date(timeIntervalSinceNow: 0.5))
         }
-        condition.unlock()
-    }
-
-    func sessionOpened() {
-        condition.lock()
-        openSessions += 1
-        condition.unlock()
-    }
-
-    func sessionClosed() {
-        condition.lock()
-        openSessions = max(openSessions - 1, 0)
         condition.unlock()
     }
 
