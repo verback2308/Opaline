@@ -101,9 +101,11 @@ extension HLSPlaybackBuilder {
         }
     }
 
-    /// Fetch a byte range from a URL with custom headers.
+    /// Fetch a byte range from a URL with custom headers. `strict` answers
+    /// an error status with nil rather than with the error page's body.
     static func fetchRangeData(
         request: RangeRequest,
+        strict: Bool = false,
         timeout: TimeInterval? = nil,
         completion: @escaping (Data?) -> Void
     ) {
@@ -124,10 +126,11 @@ extension HLSPlaybackBuilder {
             }
             let http = response as? HTTPURLResponse
             let code = http?.statusCode ?? 0
-            if code != 206, code != 200 {
+            let failed = code != 206 && code != 200
+            if failed {
                 logRangeFailure(code: code, request: request, http: http, data: data)
             }
-            completion(data)
+            completion(failed && strict ? nil : data)
         }
         task.resume()
     }

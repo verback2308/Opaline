@@ -524,6 +524,11 @@ extension WatchViewController {
     }
 
     func resetVideoState() {
+        // A recovery belongs to the video it began for.
+        recovery.token?.cancel()
+        recovery = RecoveryState()
+        isRecoveringPlayback = false
+        pendingRecoverySeek = false
         // Loop and the picked subtitle size are properties of the video you
         // set them for.
         videoPlayerView?.isLooping = false
