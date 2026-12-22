@@ -39,8 +39,10 @@ extension VideoPlayerView {
             return
         }
         isAtEnd = false
-        if player.rate != playbackSpeed {
-            player.rate = playbackSpeed
+        // The only place that corrects the rate, a 2x hold included.
+        let wanted = speedBoost.isActive ? speedBoost.rate : playbackSpeed
+        if player.rate != wanted {
+            player.rate = wanted
         }
     }
 

@@ -2,15 +2,18 @@ import AVFoundation
 import UIKit
 
 /// Holds a player at the boosted rate for as long as a press lasts, and
-/// keeps the "2x" pill honest. Watching `rate` is what makes it hold: a loop
-/// restarting the item, the end screen's replay or a remote Play all go
+/// keeps the "2x" pill honest. What makes it hold is `handleRateChange`,
+/// which puts back `rate` instead of the chosen speed while `isActive`: a
+/// loop restarting the item, the end screen's replay or a remote Play all go
 /// through `play()`, which drops back to 1x under a finger still asking for
-/// 2x — those are put back. A stop (end of item, remote Pause, a call) hides
-/// the pill instead, and stays a stop when the finger lifts.
+/// 2x. Nothing here may correct the rate as well: two observers wanting
+/// different speeds answer each other forever, and playback stutters with no
+/// sound. A stop (end of item, remote Pause, a call) hides the pill instead,
+/// and stays a stop when the finger lifts.
 final class SpeedBoostHold {
     let badge = SpeedBoostBadge()
     private(set) var isActive = false
-    private var rate: Float = SpeedBoostBadge.boostedRate
+    private(set) var rate: Float = SpeedBoostBadge.boostedRate
     private var observation: NSKeyValueObservation?
 
     /// Starts the boost on a playing player; a paused one is left alone.
@@ -45,13 +48,6 @@ final class SpeedBoostHold {
         guard isActive else {
             return
         }
-        guard player.rate > 0 else {
-            badge.setVisible(false)
-            return
-        }
-        if player.rate != rate {
-            player.rate = rate
-        }
-        badge.setVisible(true)
+        badge.setVisible(player.rate > 0)
     }
 }
