@@ -93,11 +93,8 @@ extension WatchViewController {
             resumeAfterRecovery(resume)
             return true
         }
-        AppLog.player(
-            "recoverPlayback: ready"
-                + " duration=\(CMTimeGetSeconds(item.duration))s"
-                + " seekTo=\(target)s"
-        )
+        let length = CMTimeGetSeconds(item.duration)
+        AppLog.player("recoverPlayback: ready duration=\(length)s seekTo=\(target)s")
         videoPlayerView?.player?.seek(
             to: CMTime(seconds: target, preferredTimescale: 1_000),
             toleranceBefore: .zero,
