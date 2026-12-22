@@ -8,6 +8,9 @@ extension HLSPlaybackBuilder {
     /// this in one range is refused outright, which is what the probe leans on.
     private static let throttleWindowBytes: Int64 = 1_050_000
 
+    /// How long one index request may take before it is given up.
+    static let indexTimeout: TimeInterval = 8
+
     /// A HEAD asking for a range twice the throttle window. A flagged identity
     /// refuses it with 403; a clean one answers 206. HEAD carries no body, so
     /// the probe costs nothing and does not spend the window either way.
@@ -58,6 +61,8 @@ extension HLSPlaybackBuilder {
     ) {
         var urlReq = URLRequest(url: request.url)
         urlReq.httpMethod = "HEAD"
+        // Same host and same stall as the index fetch that follows it.
+        urlReq.timeoutInterval = indexTimeout
         for (key, value) in request.headers {
             urlReq.setValue(value, forHTTPHeaderField: key)
         }
@@ -78,12 +83,34 @@ extension HLSPlaybackBuilder {
         task.resume()
     }
 
-    /// Fetch a byte range from a URL with custom headers.
-    static func fetchRangeData(
+    /// A DASH index range: a few kilobytes, so when googlevideo has not
+    /// answered in a few seconds it is not going to, and the default
+    /// one-minute wait held the whole source chain on it. One retry covers
+    /// a dropped connection.
+    static func fetchIndexRange(
         request: RangeRequest,
         completion: @escaping (Data?) -> Void
     ) {
+        fetchRangeData(request: request, timeout: indexTimeout) { data in
+            if data != nil {
+                completion(data)
+                return
+            }
+            AppLog.hls("index fetch got nothing, retrying once")
+            fetchRangeData(request: request, timeout: indexTimeout, completion: completion)
+        }
+    }
+
+    /// Fetch a byte range from a URL with custom headers.
+    static func fetchRangeData(
+        request: RangeRequest,
+        timeout: TimeInterval? = nil,
+        completion: @escaping (Data?) -> Void
+    ) {
         var urlReq = URLRequest(url: request.url)
+        if let timeout {
+            urlReq.timeoutInterval = timeout
+        }
         for (headerKey, headerVal) in request.headers {
             urlReq.setValue(headerVal, forHTTPHeaderField: headerKey)
         }

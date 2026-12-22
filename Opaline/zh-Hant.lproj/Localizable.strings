@@ -28,6 +28,8 @@
 "player.subtitles.off" = "關閉";
 /* Suffix on auto-generated subtitle tracks, e.g. "English (auto)" */
 "player.subtitles.autoSuffix" = "（自動）";
+"player.subtitles.translateFailed" = "YouTube 無法翻譯字幕，請稍後再試。";
+"player.subtitles.translate" = "自動翻譯";
 /* Suffix on AI auto-dubbed audio tracks, e.g. "Russian (AI)" */
 "player.audioTrack.aiSuffix" = "（AI）";
 
@@ -198,6 +200,15 @@
 "settings.section.playback" = "播放";
 "settings.section.autoDub" = "配音";
 "settings.section.home" = "首頁";
+"settings.section.interface" = "介面";
+"settings.footer.interface" = "關閉不使用的內容：減少網路要求，讓應用程式在舊裝置上執行更快。";
+"settings.row.homeChips" = "首頁分類";
+"settings.row.channelBar" = "訂閱內容中的頻道";
+"settings.row.newVideoDots" = "新影片圓點";
+"settings.row.cardAvatars" = "影片上的頻道大頭貼";
+"home.shelf.hide" = "隱藏這個欄位";
+"settings.hiddenShelves.hint" = "輕觸欄位即可重新在首頁顯示。";
+"settings.row.hiddenShelves" = "已隱藏的欄位";
 "settings.section.cache" = "快取";
 "settings.section.ryd" = "Return YouTube Dislike";
 "settings.section.sponsorblock" = "SponsorBlock";
@@ -231,6 +242,11 @@
 "settings.row.backgroundPlayback" = "背景播放";
 "settings.row.pip" = "子母畫面";
 "settings.row.hideStatusBar" = "全螢幕時隱藏狀態列";
+"settings.row.subtitleSize" = "字幕大小";
+"settings.subtitleSize.small" = "小";
+"settings.subtitleSize.medium" = "中";
+"settings.subtitleSize.large" = "大";
+"settings.subtitleSize.extraLarge" = "特大";
 "settings.row.zoomToFill" = "全螢幕時縮放以填充";
 "settings.row.showShorts" = "顯示 Shorts";
 "settings.row.autoplay" = "自動播放";

@@ -1,3 +1,4 @@
+import AVFoundation
 import UIKit
 
 // MARK: - Playback Speed Controls
@@ -27,6 +28,20 @@ extension VideoPlayerView {
         let snapped = snapToSteps(slider.value)
         slider.value = snapped
         playbackSpeed = snapped
+    }
+
+    /// `play()` always resumes at 1.0 and `defaultRate` is iOS 16+, so the
+    /// selected speed has to be re-applied by hand. Every resume — ours,
+    /// PiP's controls, the lock screen, the multitasking watchdog — lands
+    /// on the rate KVO, which makes it the one place that has to know (#126).
+    func handleRateChange(on player: AVPlayer) {
+        guard player.rate > 0 else {
+            return
+        }
+        isAtEnd = false
+        if player.rate != playbackSpeed {
+            player.rate = playbackSpeed
+        }
     }
 
     func formatSpeedLabel(_ speed: Float) -> String {

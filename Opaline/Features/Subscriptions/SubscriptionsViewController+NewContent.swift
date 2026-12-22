@@ -12,12 +12,17 @@ extension SubscriptionsViewController {
     /// History snapshot older than this is refetched on appearance.
     static let newContentHistoryTTL: TimeInterval = 10 * 60
 
+    /// The dots sit on the channel bar; without it nobody sees them.
+    var showsNewContentDots: Bool {
+        InterfaceElement.channelBar.isOn && InterfaceElement.newVideoDots.isOn
+    }
+
     /// Entry point: called on viewWillAppear, after the first feed
     /// page renders and when channels load. Deferred until the initial
     /// feed is on screen so the RSS/history burst never competes with
     /// the startup feed request.
     func refreshNewContentDots() {
-        guard !OAuthClient.shared.isAnonymous, !isLoadingInitial else {
+        guard showsNewContentDots, !OAuthClient.shared.isAnonymous, !isLoadingInitial else {
             return
         }
         refreshRSSUploads()
@@ -33,7 +38,7 @@ extension SubscriptionsViewController {
     /// Pure recompute from already-loaded inputs; cheap enough to
     /// run on every refresh or local watch event.
     func recomputeNewContentDots() {
-        guard let historyIds = newContentHistoryIds else {
+        guard showsNewContentDots, let historyIds = newContentHistoryIds else {
             return
         }
         let resolved = NewContentResolver.channelsWithNewContent(
