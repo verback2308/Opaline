@@ -92,7 +92,10 @@ struct Storyboard {
         guard interval > 0, seconds.isFinite else {
             return nil
         }
-        let position = min(max(seconds / interval, 0), Double(level.count - 1))
+        // Frame n was taken at n intervals. They are up to ten seconds apart,
+        // so the nearest one is shown rather than the last one passed.
+        let nearest = (seconds / interval).rounded()
+        let position = min(max(nearest, 0), Double(level.count - 1))
         let perSheet = level.columns * level.rows
         let (sheet, cell) = Int(position).quotientAndRemainder(dividingBy: perSheet)
         guard let url = url(of: sheet, in: level) else {
