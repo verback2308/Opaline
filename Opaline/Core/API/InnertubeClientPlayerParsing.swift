@@ -442,7 +442,8 @@ private extension InnertubeClient {
             allDashAudioFormats: allAudio,
             duration: dur,
             playbackTrackingURLs: trackingURLs,
-            captionTracks: captions
+            captionTracks: captions,
+            storyboard: extractStoryboard(json)
         )
     }
     // swiftlint:enable function_body_length

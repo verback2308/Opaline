@@ -264,6 +264,7 @@ extension SABRDelivery {
             completion(.success(PreparedPlayback(
                 item: item,
                 captions: info.captionTracks,
+                storyboard: info.storyboard,
                 duration: info.duration,
                 startsAt: self.route?.startAt
             )))

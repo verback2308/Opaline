@@ -81,6 +81,7 @@ final class ProgressiveSource: VideoSource {
         return PreparedPlayback(
             item: AVPlayerItem(asset: asset),
             captions: info.captionTracks,
+            storyboard: info.storyboard,
             duration: info.duration
         )
     }

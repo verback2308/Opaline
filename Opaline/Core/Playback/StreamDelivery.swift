@@ -69,6 +69,7 @@ final class LegacyRangeDelivery: StreamDelivery {
                 item: result.playerItem,
                 resourceLoader: result.loader,
                 captions: info.captionTracks,
+                storyboard: info.storyboard,
                 duration: info.duration
             )))
         }

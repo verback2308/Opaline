@@ -105,7 +105,7 @@ final class VideoPlayerView: UIView {
     let rewindButton = UIButton(type: .system)
     let playPauseButton = UIButton(type: .system)
     let forwardButton = UIButton(type: .system)
-    let seekBar = VideoSeekBar()
+    let seekBar = VideoSeekBar(), seekPreview = SeekPreviewView()
     let currentTimeLabel = UILabel()
     let durationLabel = UILabel()
     let fullscreenButton = UIButton(type: .system)

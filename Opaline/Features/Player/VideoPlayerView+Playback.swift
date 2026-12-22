@@ -49,7 +49,7 @@ extension VideoPlayerView {
         hideSkipButton()
         sponsorSegments = []
         seekBar.setSegments([])
-        seekBar.cancelScrubbing()
+        seekBar.cancelScrubbing(); seekPreview.hide()
         speedOverlay.isHidden = true
         hudWorkItem?.cancel()
         hudLabel.alpha = 0

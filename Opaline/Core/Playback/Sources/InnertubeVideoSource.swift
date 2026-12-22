@@ -241,7 +241,8 @@ final class InnertubeVideoSource: VideoSource {
         item: AVPlayerItem, info: DirectPlaybackInfo
     ) -> PreparedPlayback {
         PreparedPlayback(
-            item: item, captions: info.captionTracks, duration: info.duration
+            item: item, captions: info.captionTracks,
+            storyboard: info.storyboard, duration: info.duration
         )
     }
 }
