@@ -263,9 +263,7 @@ extension SABRDelivery {
             PlaybackBufferPolicy.configure(item: item)
             completion(.success(PreparedPlayback(
                 item: item,
-                captions: info.captionTracks,
-                storyboard: info.storyboard,
-                duration: info.duration,
+                info: info,
                 startsAt: self.route?.startAt
             )))
         }

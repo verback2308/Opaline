@@ -67,6 +67,23 @@ struct PreparedPlayback {
         self.duration = duration
         self.startsAt = startsAt
     }
+
+    /// Everything but the item itself comes from the `/player` response.
+    init(
+        item: AVPlayerItem,
+        info: DirectPlaybackInfo,
+        resourceLoader: AVAssetResourceLoaderDelegate? = nil,
+        startsAt: Double? = nil
+    ) {
+        self.init(
+            item: item,
+            resourceLoader: resourceLoader,
+            captions: info.captionTracks,
+            storyboard: info.storyboard,
+            duration: info.duration,
+            startsAt: startsAt
+        )
+    }
 }
 
 /// A single video source: resolves a stream and owns its quality selection.

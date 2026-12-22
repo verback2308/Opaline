@@ -240,10 +240,7 @@ final class InnertubeVideoSource: VideoSource {
     private func prepared(
         item: AVPlayerItem, info: DirectPlaybackInfo
     ) -> PreparedPlayback {
-        PreparedPlayback(
-            item: item, captions: info.captionTracks,
-            storyboard: info.storyboard, duration: info.duration
-        )
+        PreparedPlayback(item: item, info: info)
     }
 }
 

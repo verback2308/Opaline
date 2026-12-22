@@ -130,7 +130,7 @@ final class SeekPreviewView: UIView {
 
 extension VideoPlayerView {
     /// Above the seek bar and centred on the finger, kept inside the player.
-    func showSeekPreview(at seconds: Double, progress: Double) {
+    func showSeekPreview(at progress: Double) {
         guard duration > 0, let ratio = seekPreview.storyboard?.aspectRatio else {
             return
         }
@@ -150,6 +150,6 @@ extension VideoPlayerView {
             width: size.width,
             height: size.height
         )
-        seekPreview.show(at: seconds, duration: duration)
+        seekPreview.show(at: progress * duration, duration: duration)
     }
 }

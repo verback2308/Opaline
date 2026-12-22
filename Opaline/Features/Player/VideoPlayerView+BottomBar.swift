@@ -59,9 +59,8 @@ extension VideoPlayerView {
             guard let self else {
                 return
             }
-            let seconds = progress * self.duration
-            self.currentTimeLabel.text = formatTime(seconds)
-            self.showSeekPreview(at: seconds, progress: progress)
+            self.currentTimeLabel.text = formatTime(progress * self.duration)
+            self.showSeekPreview(at: progress)
         }
     }
 
