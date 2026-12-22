@@ -74,6 +74,11 @@ extension WatchViewController {
         guard pendingRecoverySeek else {
             return false
         }
+        // The item being replaced can come ready again meanwhile (its loopback
+        // server is back). The seek is for the rebuilt one.
+        if item === recovery.replacedItem {
+            return true
+        }
         // Errors that came in while the rebuild ran belonged to the old item.
         (isRecoveringPlayback, hasSeenPlaybackError) = (false, false)
         let resume = recovery.resumesPlayback
