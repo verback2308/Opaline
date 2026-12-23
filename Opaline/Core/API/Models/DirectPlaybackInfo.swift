@@ -89,6 +89,7 @@ struct DirectPlaybackInfo {
     let duration: Double?
     let playbackTrackingURLs: WatchtimeURLs?
     let captionTracks: [SubtitleTrack]
+    let storyboard: Storyboard?
 }
 
 /// Distinct audio-track (dub) metadata from a /player response — the listing

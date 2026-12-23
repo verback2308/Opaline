@@ -78,10 +78,6 @@ final class ProgressiveSource: VideoSource {
         let asset = AVURLAsset(
             url: url, options: ["AVURLAssetHTTPHeaderFieldsKey": headers]
         )
-        return PreparedPlayback(
-            item: AVPlayerItem(asset: asset),
-            captions: info.captionTracks,
-            duration: info.duration
-        )
+        return PreparedPlayback(item: AVPlayerItem(asset: asset), info: info)
     }
 }

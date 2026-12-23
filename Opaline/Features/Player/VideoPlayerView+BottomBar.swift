@@ -35,6 +35,7 @@ extension VideoPlayerView {
             self?.pauseAutoHide()
         }
         seekBar.onScrubEnd = { [weak self] progress in
+            self?.seekPreview.hide()
             guard let self,
                   let currentPlayer = self.player
             else {
@@ -58,9 +59,8 @@ extension VideoPlayerView {
             guard let self else {
                 return
             }
-            self.currentTimeLabel.text = formatTime(
-                progress * self.duration
-            )
+            self.currentTimeLabel.text = formatTime(progress * self.duration)
+            self.showSeekPreview(at: progress)
         }
     }
 

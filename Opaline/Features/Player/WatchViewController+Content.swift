@@ -528,6 +528,7 @@ extension WatchViewController {
         // set them for.
         videoPlayerView?.isLooping = false
         videoPlayerView?.subtitleSizeOverride = nil
+        videoPlayerView?.seekPreview.storyboard = nil
         // Cues outlive the player item, so the last video's would play on
         // over this one.
         captionTracks = []

@@ -67,9 +67,8 @@ final class LegacyRangeDelivery: StreamDelivery {
             }
             completion(.success(PreparedPlayback(
                 item: result.playerItem,
-                resourceLoader: result.loader,
-                captions: info.captionTracks,
-                duration: info.duration
+                info: info,
+                resourceLoader: result.loader
             )))
         }
     }

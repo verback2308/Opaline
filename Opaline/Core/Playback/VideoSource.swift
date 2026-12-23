@@ -43,6 +43,7 @@ struct PreparedPlayback {
     let item: AVPlayerItem
     let resourceLoader: AVAssetResourceLoaderDelegate?
     let captions: [SubtitleTrack]
+    let storyboard: Storyboard?
     let duration: Double?
     /// Where this item already starts, when the source built it to open at the
     /// playhead rather than at zero. Seeking there again is not the no-op it
@@ -55,14 +56,33 @@ struct PreparedPlayback {
         item: AVPlayerItem,
         resourceLoader: AVAssetResourceLoaderDelegate? = nil,
         captions: [SubtitleTrack] = [],
+        storyboard: Storyboard? = nil,
         duration: Double? = nil,
         startsAt: Double? = nil
     ) {
         self.item = item
         self.resourceLoader = resourceLoader
         self.captions = captions
+        self.storyboard = storyboard
         self.duration = duration
         self.startsAt = startsAt
+    }
+
+    /// Everything but the item itself comes from the `/player` response.
+    init(
+        item: AVPlayerItem,
+        info: DirectPlaybackInfo,
+        resourceLoader: AVAssetResourceLoaderDelegate? = nil,
+        startsAt: Double? = nil
+    ) {
+        self.init(
+            item: item,
+            resourceLoader: resourceLoader,
+            captions: info.captionTracks,
+            storyboard: info.storyboard,
+            duration: info.duration,
+            startsAt: startsAt
+        )
     }
 }
 

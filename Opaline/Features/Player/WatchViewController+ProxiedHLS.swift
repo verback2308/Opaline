@@ -46,6 +46,7 @@ extension WatchViewController {
         // After `attachPlayer` — it is what creates the player view on a
         // first load, so an earlier call would land on nothing.
         attachPlayer(item: prepared.item)
+        videoPlayerView?.seekPreview.storyboard = prepared.storyboard
         videoPlayerView?.setAudioOnly(
             active: AudioOnlyMode.isEnabled,
             available: playbackFacade.activeVideoSource?.availableQualities
