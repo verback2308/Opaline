@@ -106,6 +106,13 @@ extension InnertubeSession {
     /// "the identity was replaced, try again" failure from a real one.
     private(set) static var identityGeneration = 0
 
+    /// `__Secure-YNID` (`__Secure-YENID` where YouTube asks for consent) names
+    /// the visitor as well: left behind, it gets the very same one handed back
+    /// in place of a fresh one.
+    private static let visitorCookiePrefixes = [
+        "VISITOR_", "__Secure-YNID", "__Secure-YENID"
+    ]
+
     /// Drops the persisted visitor identity and its paired visitor cookies so
     /// the next request mints a fresh one. Called when /player answers the bot
     /// check, and when googlevideo throttles the identity — either way it would
@@ -120,7 +127,9 @@ extension InnertubeSession {
             return
         }
         HTTPCookieStorage.shared.cookies(for: base)?
-            .filter { $0.name.hasPrefix("VISITOR_") }
+            .filter { cookie in
+                visitorCookiePrefixes.contains { cookie.name.hasPrefix($0) }
+            }
             .forEach(HTTPCookieStorage.shared.deleteCookie)
         AppLog.innertube("visitor identity invalidated after \(reason)")
     }
