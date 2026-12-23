@@ -134,15 +134,17 @@ extension VideoPlayerView {
         guard duration > 0, let ratio = seekPreview.storyboard?.aspectRatio else {
             return
         }
+        // On the player rather than among the controls: subtitles and the
+        // skip button sit above those, and would cover it.
         if seekPreview.superview == nil {
-            controlsView.addSubview(seekPreview)
+            addSubview(seekPreview)
         }
-        controlsView.bringSubviewToFront(seekPreview)
+        bringSubviewToFront(seekPreview)
         let box = bounds.width < 500
             ? CGSize(width: 144, height: 81) : CGSize(width: 208, height: 117)
         let width = min(box.width, box.height * ratio)
         let size = CGSize(width: width, height: width / ratio)
-        let bar = seekBar.frame
+        let bar = convert(seekBar.frame, from: controlsView)
         let centered = bar.minX + bar.width * CGFloat(progress) - size.width / 2
         seekPreview.frame = CGRect(
             x: max(bar.minX, min(centered, bar.maxX - size.width)),
