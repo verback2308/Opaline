@@ -6,18 +6,24 @@ import AVFoundation
 /// would wait with it until the watchdog kills the app. A reader per item keeps
 /// a stuck read from holding up the next video's.
 final class PlayerErrorLogReader {
+    let item: AVPlayerItem
     private let queue = DispatchQueue(label: "com.ytvlite.player-error-log", qos: .utility)
     /// Several entries can land before the first is read. Used on `queue`.
     private var readCount = 0
 
+    init(item: AVPlayerItem) {
+        self.item = item
+    }
+
     /// Answers on the main thread with the entries not handed over before.
-    func readNewEvents(
-        of item: AVPlayerItem,
-        completion: @escaping ([AVPlayerItemErrorLogEvent]) -> Void
-    ) {
+    func readNewEvents(completion: @escaping ([AVPlayerItemErrorLogEvent]) -> Void) {
         queue.async {
-            let events = item.errorLog()?.events ?? []
-            let new = Array(events.dropFirst(self.readCount))
+            guard let events = self.item.errorLog()?.events else {
+                return
+            }
+            // A shorter log than last time is a new one.
+            let known = events.count < self.readCount ? 0 : self.readCount
+            let new = Array(events.dropFirst(known))
             self.readCount = events.count
             DispatchQueue.main.async {
                 completion(new)
