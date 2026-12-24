@@ -39,7 +39,10 @@ extension InnertubeClient {
     /// it is about the video: a fresh visitor identity gets the same answer.
     static func isAgeRestricted(_ json: [String: Any]) -> Bool {
         let playability = json["playabilityStatus"] as? [String: Any]
+        let status = playability?["status"] as? String
         return playability?["desktopLegacyAgeGateReason"] != nil
+            || status == "AGE_VERIFICATION_REQUIRED"
+            || status == "AGE_CHECK_REQUIRED"
     }
 
     /// `LOGIN_REQUIRED` without an age gate is YouTube's bot check, not a real

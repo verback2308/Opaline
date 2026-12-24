@@ -38,7 +38,9 @@ enum PlaybackBufferPolicy {
 final class PlaybackFacade {
     /// Recoveries closer together than this are one failing streak; a lone
     /// one hours later (URL expiry) starts the ladder over.
-    private static let recoveryStreakWindow: TimeInterval = 60
+    static let recoveryStreakWindow: TimeInterval = 60
+    /// Rebuild the same step once, then move to the next one.
+    static let maxRecoveryAttempts = 2
     /// Bound on visitor identities burned per video: churning them is itself a
     /// bot signal, and the clean one that lands is cached for every later video.
     static let maxIdentityRedraws = 5
@@ -172,7 +174,7 @@ extension PlaybackFacade {
         }
         lastRecoveryAt = Date()
         recoveryAttempts += 1
-        guard recoveryAttempts <= 2 else {
+        guard recoveryAttempts <= Self.maxRecoveryAttempts else {
             AppLog.player("recovery: retries spent, giving up")
             return false
         }
@@ -209,6 +211,10 @@ extension PlaybackFacade {
         _ result: Result<PreparedPlayback, Error>,
         cancellation: CancellationToken
     ) {
+        // The user moved on: this result is about another video.
+        guard !cancellation.isCancelled else {
+            return
+        }
         PlaybackProgress.report = nil
         switch result {
         case .success(let prepared):

@@ -26,9 +26,9 @@ final class FallbackChainSource: VideoSource {
     private(set) var identityRedraws: Int
     /// YouTube asked for a confirmed age, so only signed-in steps can play it.
     private(set) var isAgeRestricted = false
-    /// The last step tried was refused for age. A signed-in step that failed
-    /// for another reason is not YouTube refusing the video.
-    private var endedOnAgeGate = false
+    /// A signed-in step got further than the age gate, so whatever ended
+    /// playback after that, it was not YouTube refusing the video.
+    private var didSignInPassAgeGate = false
 
     var name: String { active?.name ?? steps.first?.id ?? "chain" }
     var listsAudioTracks: Bool { dubCapableSource() != nil }
@@ -146,7 +146,8 @@ final class FallbackChainSource: VideoSource {
     ) {
         guard let index = nextIndex(from: index) else {
             completion(.failure(
-                endedOnAgeGate ? APIError.ageRestricted : Self.exhaustedError
+                isAgeRestricted && !didSignInPassAgeGate
+                    ? APIError.ageRestricted : Self.exhaustedError
             ))
             return
         }
@@ -217,15 +218,16 @@ final class FallbackChainSource: VideoSource {
         cancellation: CancellationToken?,
         completion: @escaping (Result<PreparedPlayback, Error>) -> Void
     ) {
-        endedOnAgeGate = false
+        if case .failure(APIError.ageRestricted) = result {
+            isAgeRestricted = true
+        } else if step.requiresSignIn {
+            didSignInPassAgeGate = true
+        }
         guard case .failure(let error) = result else {
             completion(result)
             return
         }
         AppLog.player("chain: \(step.id) failed (\(error.localizedDescription))")
-        if case .ageRestricted? = error as? APIError {
-            (isAgeRestricted, endedOnAgeGate) = (true, true)
-        }
         let redraws = redrawIdentity(after: error, since: generation)
         DispatchQueue.main.asyncAfter(
             deadline: .now() + (redraws ? PlaybackFacade.identityRedrawDelay : 0)

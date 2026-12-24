@@ -22,6 +22,19 @@ extension PlaybackFacade {
     }
 }
 
+// MARK: - Recovery budget
+
+extension PlaybackFacade {
+    /// Another `recover` right now would only give up.
+    var isRecoverySpent: Bool {
+        guard let last = lastRecoveryAt else {
+            return false
+        }
+        return recoveryAttempts >= Self.maxRecoveryAttempts
+            && Date().timeIntervalSince(last) <= Self.recoveryStreakWindow
+    }
+}
+
 // MARK: - Throttled-identity retries
 
 extension PlaybackFacade {

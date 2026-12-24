@@ -151,17 +151,13 @@ extension WatchViewController {
                 + " code=\(code)"
         )
         logUnderlyingError(nsError)
-        // A segment the local proxy could not serve ends as a URL error.
-        if code == -12_660
-            || domain == "CoreMediaErrorDomain"
-            || domain == NSURLErrorDomain {
-            hasSeenPlaybackError = true
-            if !isRecoveringPlayback {
-                AppLog.player(
-                    "player failure — scheduling recovery"
-                )
-                recoverPlayback()
-            }
+        // Whatever the domain, a failed item never plays again.
+        hasSeenPlaybackError = true
+        if !isRecoveringPlayback {
+            AppLog.player(
+                "player failure — scheduling recovery"
+            )
+            recoverPlayback()
         }
     }
 
@@ -216,13 +212,16 @@ extension WatchViewController {
         let comment = last.errorComment ?? "nil"
         let uri = last.uri ?? "nil"
         AppLog.player(
-            "player error log:"
-                + " domain=\(domain),"
-                + " code=\(last.errorStatusCode),"
-                + " comment=\(comment),"
-                + " uri=\(uri)"
+            "player error log: domain=\(domain), code=\(last.errorStatusCode),"
+                + " comment=\(comment), uri=\(uri)"
         )
         if last.errorStatusCode == 403 {
+            // Not over while it plays: AVPlayer retries by itself, and the
+            // item fails if that does not help.
+            if playbackFacade.isRecoverySpent,
+               videoPlayerView?.player?.timeControlStatus == .playing {
+                return
+            }
             hasSeenPlaybackError = true
             if !isRecoveringPlayback {
                 AppLog.player(
@@ -247,6 +246,20 @@ extension WatchViewController {
             self.videoPlayerView?.hideBufferingIndicator()
             self.playerStatusLabel.isHidden = false
             self.playerContainer.bringSubviewToFront(self.playerStatusLabel)
+        }
+    }
+
+    /// The error belongs on top of a player that stopped, and nowhere once it
+    /// plays: AVPlayer can get past an error on its own. Leaving fullscreen
+    /// puts the player view back on top, so this runs again after that.
+    func raisePlaybackError() {
+        guard !playerStatusLabel.isHidden, playerStatusLabel.textColor == .systemRed else {
+            return
+        }
+        if videoPlayerView?.player?.timeControlStatus == .playing {
+            playerStatusLabel.isHidden = true
+        } else {
+            playerContainer.bringSubviewToFront(playerStatusLabel)
         }
     }
 
