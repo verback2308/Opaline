@@ -14,11 +14,23 @@ final class OnDevicePoTokenMinter: NSObject {
         case badIntegrityToken
         case script(String)
         case timedOut
+        case unavailable
     }
 
     /// Minting takes about two seconds on an A9X. A web view that never
     /// answers must not hold playback up for much longer than that.
-    private static let timeout: TimeInterval = 10
+    private static let timeout: TimeInterval = 6
+    /// A device that keeps failing would pay the timeout on every video.
+    private static let failuresBeforeRest = 2
+    private static let rest: TimeInterval = 10 * 60
+    private static var failuresInARow = 0
+    private static var restsUntil = Date.distantPast
+
+    /// iOS suspends web content while the app is in the background, even when
+    /// audio keeps the app itself running.
+    private static var isAvailable: Bool {
+        UIApplication.shared.applicationState != .background && Date() >= restsUntil
+    }
 
     private let identifier: String
     private let transport: HTTPTransport
@@ -48,9 +60,20 @@ final class OnDevicePoTokenMinter: NSObject {
         completion: @escaping (Result<String, Error>) -> Void
     ) {
         DispatchQueue.main.async {
+            guard isAvailable else {
+                completion(.failure(MintError.unavailable))
+                return
+            }
             OnDevicePoTokenMinter(
                 identifier: identifier, transport: transport, completion: completion
             ).start()
+        }
+    }
+
+    private static func note(success: Bool) {
+        failuresInARow = success ? 0 : failuresInARow + 1
+        if failuresInARow >= failuresBeforeRest {
+            (failuresInARow, restsUntil) = (0, Date().addingTimeInterval(rest))
         }
     }
 
@@ -148,8 +171,13 @@ final class OnDevicePoTokenMinter: NSObject {
         let ms = Int(Date().timeIntervalSince(started) * 1_000)
         switch result {
         case .success:
+            Self.note(success: true)
             AppLog.poToken("minted on device in \(ms)ms")
         case .failure(let error):
+            // A mint cut short by leaving the app says nothing of the device.
+            if UIApplication.shared.applicationState != .background {
+                Self.note(success: false)
+            }
             AppLog.poToken("on-device mint failed after \(ms)ms: \(error)")
         }
         completion(result)
@@ -228,7 +256,7 @@ extension OnDevicePoTokenMinter: WKNavigationDelegate, WKScriptMessageHandler {
                 self?.requestIntegrityToken(for: value, userAgent: agent as? String ?? "")
             }
         case "token":
-            finish(.success(value))
+            finish(value.isEmpty ? .failure(MintError.script("empty token")) : .success(value))
         default:
             finish(.failure(MintError.script(value)))
         }

@@ -43,6 +43,10 @@ final class RemotePoTokenService: PoTokenProvider {
     /// The client whose token the remote provider cannot mint well enough.
     private static let onDeviceClient = "TVHTML5"
 
+    /// How long a device token may stand in when a new one cannot be minted:
+    /// the lifetime YouTube states for the integrity token behind it.
+    private static let deviceTokenLifetime: TimeInterval = 12 * 60 * 60
+
     private let transport: HTTPTransport
     private var cache: [String: CachedMint] = [:]
     /// Bindings whose next mint must skip the remote provider's server-side
@@ -87,11 +91,17 @@ final class RemotePoTokenService: PoTokenProvider {
         OnDevicePoTokenMinter.mint(
             identifier: identifier, transport: transport
         ) { [weak self] result in
-            guard case .success(let token) = result else {
-                self?.requestRemoteMint(key: key, identifier: identifier, client: client)
+            guard let self else {
                 return
             }
-            self?.accept(token, for: key)
+            if case .success(let token) = result {
+                self.accept(token, for: key)
+            } else if let earlier = self.cachedToken(for: key, within: Self.deviceTokenLifetime) {
+                AppLog.poToken("keeping the earlier device pot for \(key)")
+                self.finishMint(key: key, result: .success(earlier))
+            } else {
+                self.requestRemoteMint(key: key, identifier: identifier, client: client)
+            }
         }
     }
 
@@ -108,7 +118,9 @@ final class RemotePoTokenService: PoTokenProvider {
         }
         AppLog.poToken("requesting pot for \(identifier) via \(endpoint.host ?? "")")
         transport.send(request, cancellationToken: nil) { [weak self] result in
-            self?.handle(result: result, identifier: key)
+            // A television's binding is one per install, so a kept fallback
+            // would stand in the way of a device token for every video.
+            self?.handle(result: result, identifier: key, keeps: client != Self.onDeviceClient)
         }
     }
 
@@ -132,7 +144,8 @@ final class RemotePoTokenService: PoTokenProvider {
 
     private func handle(
         result: Result<HTTPResponse, Error>,
-        identifier: String
+        identifier: String,
+        keeps: Bool
     ) {
         switch result {
         case .failure(let error):
@@ -144,13 +157,15 @@ final class RemotePoTokenService: PoTokenProvider {
                 finishMint(key: identifier, result: .failure(ProviderError.badResponse))
                 return
             }
-            accept(token, for: identifier)
+            accept(token, for: identifier, keeps: keeps)
         }
     }
 
-    private func accept(_ token: String, for key: String) {
+    private func accept(_ token: String, for key: String, keeps: Bool = true) {
         AppLog.poToken("got pot for \(key) len=\(token.count) tail=\(token.suffix(4))")
-        storeToken(token, for: key)
+        if keeps {
+            storeToken(token, for: key)
+        }
         finishMint(key: key, result: .success(token))
     }
 
@@ -179,11 +194,13 @@ final class RemotePoTokenService: PoTokenProvider {
         return payload
     }
 
-    private func cachedToken(for identifier: String) -> String? {
+    private func cachedToken(
+        for identifier: String, within age: TimeInterval = tokenTTL
+    ) -> String? {
         lock.lock()
         defer { lock.unlock() }
         guard let entry = cache[identifier],
-              Date().timeIntervalSince(entry.minted) < Self.tokenTTL else {
+              Date().timeIntervalSince(entry.minted) < age else {
             return nil
         }
         return entry.token
