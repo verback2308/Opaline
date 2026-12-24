@@ -15,6 +15,7 @@ final class OnDevicePoTokenMinter: NSObject {
         case script(String)
         case timedOut
         case unavailable
+        case leftApp
     }
 
     /// Minting takes about two seconds on an A9X. A web view that never
@@ -39,6 +40,8 @@ final class OnDevicePoTokenMinter: NSObject {
     private var webView: WKWebView?
     private var challenge: TVChallenge?
     private var interpreter = ""
+    /// Waiting on the network, whose failures say nothing about the device.
+    private var isLoading = false
     /// Keeps the instance alive while its web view works.
     private var selfWhileMinting: OnDevicePoTokenMinter?
 
@@ -79,6 +82,12 @@ final class OnDevicePoTokenMinter: NSObject {
 
     private func start() {
         selfWhileMinting = self
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(appDidEnterBackground),
+            name: UIApplication.didEnterBackgroundNotification,
+            object: nil
+        )
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.timeout) { [weak self] in
             self?.finish(.failure(MintError.timedOut))
         }
@@ -91,6 +100,12 @@ final class OnDevicePoTokenMinter: NSObject {
             minter.challenge = challenge
             minter.loadInterpreter(of: challenge)
         }
+    }
+
+    /// The page is suspended from here on, so there is no answer to wait for.
+    @objc
+    private func appDidEnterBackground() {
+        finish(.failure(MintError.leftApp), countsAgainstDevice: false)
     }
 
     private func loadInterpreter(of challenge: TVChallenge) {
@@ -158,7 +173,7 @@ final class OnDevicePoTokenMinter: NSObject {
         }
     }
 
-    private func finish(_ result: Result<String, Error>) {
+    private func finish(_ result: Result<String, Error>, countsAgainstDevice: Bool = true) {
         guard let completion else {
             return
         }
@@ -174,8 +189,7 @@ final class OnDevicePoTokenMinter: NSObject {
             Self.note(success: true)
             AppLog.poToken("minted on device in \(ms)ms")
         case .failure(let error):
-            // A mint cut short by leaving the app says nothing of the device.
-            if UIApplication.shared.applicationState != .background {
+            if countsAgainstDevice, !isLoading {
                 Self.note(success: false)
             }
             AppLog.poToken("on-device mint failed after \(ms)ms: \(error)")
@@ -203,6 +217,7 @@ final class OnDevicePoTokenMinter: NSObject {
         request.timeout = Self.timeout
         request.sendsCookies = false
         request.isPlayback = true
+        isLoading = true
         transport.send(request, cancellationToken: nil) { [weak self] result in
             DispatchQueue.main.async {
                 guard let self, self.completion != nil else {
@@ -210,6 +225,7 @@ final class OnDevicePoTokenMinter: NSObject {
                 }
                 switch result {
                 case .success(let response):
+                    self.isLoading = false
                     next(self, response.data)
                 case .failure(let error):
                     self.finish(.failure(error))

@@ -88,6 +88,10 @@ final class RemotePoTokenService: PoTokenProvider {
             requestRemoteMint(key: key, identifier: identifier, client: client)
             return
         }
+        mintOnDevice(key: key, identifier: identifier, client: client)
+    }
+
+    private func mintOnDevice(key: String, identifier: String, client: String) {
         OnDevicePoTokenMinter.mint(
             identifier: identifier, transport: transport
         ) { [weak self] result in
@@ -99,10 +103,20 @@ final class RemotePoTokenService: PoTokenProvider {
             } else if let earlier = self.cachedToken(for: key, within: Self.deviceTokenLifetime) {
                 AppLog.poToken("keeping the earlier device pot for \(key)")
                 self.finishMint(key: key, result: .success(earlier))
+            } else if let fallback = self.cachedToken(for: self.fallbackKey(key)) {
+                AppLog.poToken("cache hit for \(self.fallbackKey(key))")
+                self.finishMint(key: key, result: .success(fallback))
             } else {
                 self.requestRemoteMint(key: key, identifier: identifier, client: client)
             }
         }
+    }
+
+    /// The provider's token for a television is kept apart from the device's:
+    /// the binding is one per install, so under the same key it would stand in
+    /// the way of a device token for every video.
+    private func fallbackKey(_ key: String) -> String {
+        "fallback|\(key)"
     }
 
     private func requestRemoteMint(key: String, identifier: String, client: String) {
@@ -116,11 +130,10 @@ final class RemotePoTokenService: PoTokenProvider {
             finishMint(key: key, result: .failure(ProviderError.notConfigured))
             return
         }
+        let cacheKey = client == Self.onDeviceClient ? fallbackKey(key) : key
         AppLog.poToken("requesting pot for \(identifier) via \(endpoint.host ?? "")")
         transport.send(request, cancellationToken: nil) { [weak self] result in
-            // A television's binding is one per install, so a kept fallback
-            // would stand in the way of a device token for every video.
-            self?.handle(result: result, identifier: key, keeps: client != Self.onDeviceClient)
+            self?.handle(result: result, identifier: key, cacheKey: cacheKey)
         }
     }
 
@@ -145,7 +158,7 @@ final class RemotePoTokenService: PoTokenProvider {
     private func handle(
         result: Result<HTTPResponse, Error>,
         identifier: String,
-        keeps: Bool
+        cacheKey: String
     ) {
         switch result {
         case .failure(let error):
@@ -157,15 +170,13 @@ final class RemotePoTokenService: PoTokenProvider {
                 finishMint(key: identifier, result: .failure(ProviderError.badResponse))
                 return
             }
-            accept(token, for: identifier, keeps: keeps)
+            accept(token, for: identifier, cacheKey: cacheKey)
         }
     }
 
-    private func accept(_ token: String, for key: String, keeps: Bool = true) {
+    private func accept(_ token: String, for key: String, cacheKey: String? = nil) {
         AppLog.poToken("got pot for \(key) len=\(token.count) tail=\(token.suffix(4))")
-        if keeps {
-            storeToken(token, for: key)
-        }
+        storeToken(token, for: cacheKey ?? key)
         finishMint(key: key, result: .success(token))
     }
 

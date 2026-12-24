@@ -29,7 +29,8 @@ enum OnDevicePoTokenScripts {
       var post = function (step, value) {
         window.webkit.messageHandlers.minter.postMessage({ step: step, value: String(value) });
       };
-      var binary = atob(integrityToken.replace(/-/g, '+').replace(/_/g, '/'));
+      var base64 = integrityToken.replace(/-/g, '+').replace(/_/g, '/').replace(/\\./g, '=');
+      var binary = atob(base64);
       var bytes = new Uint8Array(binary.length);
       for (var i = 0; i < binary.length; i++) { bytes[i] = binary.charCodeAt(i); }
       Promise.resolve().then(function () {
