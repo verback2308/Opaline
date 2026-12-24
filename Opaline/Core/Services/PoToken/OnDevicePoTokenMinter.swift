@@ -9,20 +9,12 @@ import WebKit
 ///
 /// One mint is one instance and one throwaway web view. Main thread only.
 final class OnDevicePoTokenMinter: NSObject {
-    private enum MintError: Error {
-        case badChallenge
-        case badIntegrityToken
-        case script(String)
-        case timedOut
-        case unavailable
-        case leftApp
-    }
-
     /// Minting takes about two seconds on an A9X. A web view that never
     /// answers must not hold playback up for much longer than that.
     private static let timeout: TimeInterval = 6
     /// A device that keeps failing would pay the timeout on every video.
     private static let failuresBeforeRest = 2
+    /// Grows with every failure after that, until a mint succeeds.
     private static let rest: TimeInterval = 10 * 60
     private static var failuresInARow = 0
     private static var restsUntil = Date.distantPast
@@ -40,8 +32,9 @@ final class OnDevicePoTokenMinter: NSObject {
     private var webView: WKWebView?
     private var challenge: TVChallenge?
     private var interpreter = ""
-    /// Waiting on the network, whose failures say nothing about the device.
-    private var isLoading = false
+    /// Time spent on requests, which says nothing about the device.
+    private var networkTime: TimeInterval = 0
+    private var loadingSince: Date?
     /// Keeps the instance alive while its web view works.
     private var selfWhileMinting: OnDevicePoTokenMinter?
 
@@ -76,7 +69,8 @@ final class OnDevicePoTokenMinter: NSObject {
     private static func note(success: Bool) {
         failuresInARow = success ? 0 : failuresInARow + 1
         if failuresInARow >= failuresBeforeRest {
-            (failuresInARow, restsUntil) = (0, Date().addingTimeInterval(rest))
+            let rests = Double(failuresInARow - failuresBeforeRest + 1)
+            restsUntil = Date().addingTimeInterval(rest * rests)
         }
     }
 
@@ -89,7 +83,7 @@ final class OnDevicePoTokenMinter: NSObject {
             object: nil
         )
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.timeout) { [weak self] in
-            self?.finish(.failure(MintError.timedOut))
+            self?.timeOut()
         }
         load(AppURLs.TVAttestation.config, userAgent: UserAgent.webOSTV) { minter, data in
             guard let config = String(bytes: data, encoding: .utf8),
@@ -102,10 +96,16 @@ final class OnDevicePoTokenMinter: NSObject {
         }
     }
 
+    private func timeOut() {
+        let current = loadingSince.map { Date().timeIntervalSince($0) } ?? 0
+        let isSlowNetwork = networkTime + current > Self.timeout / 2
+        finish(.failure(isSlowNetwork ? MintError.slowNetwork : MintError.timedOut))
+    }
+
     /// The page is suspended from here on, so there is no answer to wait for.
     @objc
     private func appDidEnterBackground() {
-        finish(.failure(MintError.leftApp), countsAgainstDevice: false)
+        finish(.failure(MintError.leftApp))
     }
 
     private func loadInterpreter(of challenge: TVChallenge) {
@@ -168,12 +168,12 @@ final class OnDevicePoTokenMinter: NSObject {
         }
         webView?.evaluateJavaScript(script) { [weak self] _, error in
             if let error {
-                self?.finish(.failure(error))
+                self?.finish(.failure(MintError.script(error.localizedDescription)))
             }
         }
     }
 
-    private func finish(_ result: Result<String, Error>, countsAgainstDevice: Bool = true) {
+    private func finish(_ result: Result<String, Error>) {
         guard let completion else {
             return
         }
@@ -189,7 +189,7 @@ final class OnDevicePoTokenMinter: NSObject {
             Self.note(success: true)
             AppLog.poToken("minted on device in \(ms)ms")
         case .failure(let error):
-            if countsAgainstDevice, !isLoading {
+            if (error as? MintError)?.isDeviceFault == true {
                 Self.note(success: false)
             }
             AppLog.poToken("on-device mint failed after \(ms)ms: \(error)")
@@ -197,7 +197,11 @@ final class OnDevicePoTokenMinter: NSObject {
         completion(result)
         selfWhileMinting = nil
     }
+}
 
+// MARK: - Requests
+
+extension OnDevicePoTokenMinter {
     /// Cookieless: the token must not tie the television to another session.
     private func load(
         _ url: URL?,
@@ -217,15 +221,19 @@ final class OnDevicePoTokenMinter: NSObject {
         request.timeout = Self.timeout
         request.sendsCookies = false
         request.isPlayback = true
-        isLoading = true
+        let begun = Date()
+        loadingSince = begun
         transport.send(request, cancellationToken: nil) { [weak self] result in
             DispatchQueue.main.async {
                 guard let self, self.completion != nil else {
                     return
                 }
+                self.networkTime += Date().timeIntervalSince(begun)
+                self.loadingSince = nil
                 switch result {
+                case .success(let response) where !(200..<300).contains(response.status):
+                    self.finish(.failure(MintError.network(status: response.status)))
                 case .success(let response):
-                    self.isLoading = false
                     next(self, response.data)
                 case .failure(let error):
                     self.finish(.failure(error))
@@ -244,7 +252,7 @@ extension OnDevicePoTokenMinter: WKNavigationDelegate, WKScriptMessageHandler {
                 return
             }
             if let error {
-                self.finish(.failure(error))
+                self.finish(.failure(MintError.script(error.localizedDescription)))
                 return
             }
             self.run(
