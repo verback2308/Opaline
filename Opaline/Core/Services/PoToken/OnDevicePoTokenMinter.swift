@@ -1,0 +1,236 @@
+import WebKit
+
+/// Mints a television's proof-of-origin token in the device's own WebKit.
+///
+/// YouTube tells a real browser engine from an imitated one, and issues the
+/// imitation a weaker token: longer (128 characters rather than 120–124), and
+/// good for no more than the first minute of a video. A server without a
+/// browser gets the weaker kind, so the television's token is made here.
+///
+/// One mint is one instance and one throwaway web view. Main thread only.
+final class OnDevicePoTokenMinter: NSObject {
+    private enum MintError: Error {
+        case badChallenge
+        case badIntegrityToken
+        case script(String)
+        case timedOut
+    }
+
+    /// Minting takes about two seconds on an A9X. A web view that never
+    /// answers must not hold playback up for much longer than that.
+    private static let timeout: TimeInterval = 10
+
+    private let identifier: String
+    private let transport: HTTPTransport
+    private let started = Date()
+    private var completion: ((Result<String, Error>) -> Void)?
+    private var webView: WKWebView?
+    private var challenge: TVChallenge?
+    private var interpreter = ""
+    /// Keeps the instance alive while its web view works.
+    private var selfWhileMinting: OnDevicePoTokenMinter?
+
+    private init(
+        identifier: String,
+        transport: HTTPTransport,
+        completion: @escaping (Result<String, Error>) -> Void
+    ) {
+        self.identifier = identifier
+        self.transport = transport
+        self.completion = completion
+        super.init()
+    }
+
+    /// Answers on the main thread, exactly once.
+    static func mint(
+        identifier: String,
+        transport: HTTPTransport,
+        completion: @escaping (Result<String, Error>) -> Void
+    ) {
+        DispatchQueue.main.async {
+            OnDevicePoTokenMinter(
+                identifier: identifier, transport: transport, completion: completion
+            ).start()
+        }
+    }
+
+    private func start() {
+        selfWhileMinting = self
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.timeout) { [weak self] in
+            self?.finish(.failure(MintError.timedOut))
+        }
+        load(AppURLs.TVAttestation.config, userAgent: UserAgent.webOSTV) { minter, data in
+            guard let config = String(bytes: data, encoding: .utf8),
+                  let challenge = TVChallenge(config: config) else {
+                minter.finish(.failure(MintError.badChallenge))
+                return
+            }
+            minter.challenge = challenge
+            minter.loadInterpreter(of: challenge)
+        }
+    }
+
+    private func loadInterpreter(of challenge: TVChallenge) {
+        if let script = challenge.interpreterScript {
+            openPage(with: script)
+            return
+        }
+        load(challenge.interpreterURL) { minter, data in
+            guard let script = String(bytes: data, encoding: .utf8) else {
+                minter.finish(.failure(MintError.badChallenge))
+                return
+            }
+            minter.openPage(with: script)
+        }
+    }
+
+    private func openPage(with script: String) {
+        interpreter = script
+        let configuration = WKWebViewConfiguration()
+        configuration.websiteDataStore = .nonPersistent()
+        configuration.userContentController.add(
+            self, name: OnDevicePoTokenScripts.handlerName
+        )
+        let view = WKWebView(frame: UIScreen.main.bounds, configuration: configuration)
+        view.navigationDelegate = self
+        webView = view
+        view.loadHTMLString(
+            "<!DOCTYPE html><html><head></head><body></body></html>",
+            baseURL: URL(string: AppURLs.YouTube.base)
+        )
+    }
+
+    private func requestIntegrityToken(for response: String, userAgent: String) {
+        guard let challenge else {
+            return
+        }
+        let headers = [
+            HTTPHeader.contentType: "application/json+protobuf",
+            "x-goog-api-key": YouTubeCredentials.tvApiKey,
+            "x-user-agent": "grpc-web-javascript/0.1"
+        ]
+        load(
+            AppURLs.TVAttestation.integrityToken,
+            userAgent: userAgent,
+            headers: headers,
+            body: try? JSONSerialization.data(withJSONObject: [challenge.requestKey, response])
+        ) { minter, data in
+            let answer = (try? JSONSerialization.jsonObject(with: data)) as? [Any]
+            guard let token = answer?.first as? String else {
+                minter.finish(.failure(MintError.badIntegrityToken))
+                return
+            }
+            minter.run(OnDevicePoTokenScripts.mint, [token, minter.identifier])
+        }
+    }
+
+    private func run(_ function: String, _ arguments: [String]) {
+        guard let script = OnDevicePoTokenScripts.call(function, arguments) else {
+            return
+        }
+        webView?.evaluateJavaScript(script) { [weak self] _, error in
+            if let error {
+                self?.finish(.failure(error))
+            }
+        }
+    }
+
+    private func finish(_ result: Result<String, Error>) {
+        guard let completion else {
+            return
+        }
+        self.completion = nil
+        webView?.navigationDelegate = nil
+        webView?.configuration.userContentController.removeScriptMessageHandler(
+            forName: OnDevicePoTokenScripts.handlerName
+        )
+        webView = nil
+        let ms = Int(Date().timeIntervalSince(started) * 1_000)
+        switch result {
+        case .success:
+            AppLog.poToken("minted on device in \(ms)ms")
+        case .failure(let error):
+            AppLog.poToken("on-device mint failed after \(ms)ms: \(error)")
+        }
+        completion(result)
+        selfWhileMinting = nil
+    }
+
+    /// Cookieless: the token must not tie the television to another session.
+    private func load(
+        _ url: URL?,
+        userAgent: String? = nil,
+        headers: [String: String] = [:],
+        body: Data? = nil,
+        then next: @escaping (OnDevicePoTokenMinter, Data) -> Void
+    ) {
+        guard let url else {
+            finish(.failure(MintError.badChallenge))
+            return
+        }
+        var request = HTTPRequest(
+            method: body == nil ? .get : .post, url: url, headers: headers, body: body
+        )
+        request.headers[HTTPHeader.userAgent] = userAgent
+        request.timeout = Self.timeout
+        request.sendsCookies = false
+        request.isPlayback = true
+        transport.send(request, cancellationToken: nil) { [weak self] result in
+            DispatchQueue.main.async {
+                guard let self, self.completion != nil else {
+                    return
+                }
+                switch result {
+                case .success(let response):
+                    next(self, response.data)
+                case .failure(let error):
+                    self.finish(.failure(error))
+                }
+            }
+        }
+    }
+}
+
+// MARK: - The page
+
+extension OnDevicePoTokenMinter: WKNavigationDelegate, WKScriptMessageHandler {
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation?) {
+        webView.evaluateJavaScript(interpreter + "\n;null") { [weak self] _, error in
+            guard let self, let challenge = self.challenge else {
+                return
+            }
+            if let error {
+                self.finish(.failure(error))
+                return
+            }
+            self.run(
+                OnDevicePoTokenScripts.runChallenge,
+                [challenge.globalName, challenge.program]
+            )
+        }
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        finish(.failure(MintError.script("web content process terminated")))
+    }
+
+    func userContentController(
+        _ userContentController: WKUserContentController,
+        didReceive message: WKScriptMessage
+    ) {
+        let body = message.body as? [String: String]
+        let value = body?["value"] ?? ""
+        switch body?["step"] {
+        case "response":
+            // The integrity token is issued to the engine that ran the
+            // challenge, so the request has to name that same engine.
+            webView?.evaluateJavaScript("navigator.userAgent") { [weak self] agent, _ in
+                self?.requestIntegrityToken(for: value, userAgent: agent as? String ?? "")
+            }
+        case "token":
+            finish(.success(value))
+        default:
+            finish(.failure(MintError.script(value)))
+        }
+    }
+}

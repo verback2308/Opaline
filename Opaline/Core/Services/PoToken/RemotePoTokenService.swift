@@ -19,9 +19,11 @@ protocol PoTokenProvider: AnyObject {
     func invalidateToken(identifier: String)
 }
 
-/// Fetches the `pot` from a remote bgutil-ytdlp-pot-provider over HTTP. Replaces
-/// the on-device WKWebView BotGuard mint, whose tokens GVS rejected even when
-/// correctly video-id-bound (the reference BgUtils tokens were accepted).
+/// Fetches the `pot` from a remote bgutil-ytdlp-pot-provider over HTTP.
+///
+/// A television's token comes from the device's own WebKit first: as of
+/// December 2026 the provider's is cut off after a minute of media.
+/// The provider still answers when the device cannot.
 final class RemotePoTokenService: PoTokenProvider {
     enum ProviderError: Error {
         case notConfigured
@@ -37,6 +39,9 @@ final class RemotePoTokenService: PoTokenProvider {
     /// GVS rejected a 50-minute-old token in the field, so cached mints go
     /// stale well before the provider's own multi-hour cache window.
     private static let tokenTTL: TimeInterval = 30 * 60
+
+    /// The client whose token the remote provider cannot mint well enough.
+    private static let onDeviceClient = "TVHTML5"
 
     private let transport: HTTPTransport
     private var cache: [String: CachedMint] = [:]
@@ -68,15 +73,31 @@ final class RemotePoTokenService: PoTokenProvider {
             completion(.success(cached))
             return
         }
-        guard let endpoint = AppURLs.PoTokenProvider.endpoint else {
-            completion(.failure(ProviderError.notConfigured))
-            return
-        }
         // Joins an existing mint rather than starting a second one. Checked
         // before the payload is built: `requestPayload` consumes the
         // bypass-cache flag, and a waiter must not eat it.
         guard startMint(key: key, waiter: completion) else {
             AppLog.poToken("mint already in flight for \(key)")
+            return
+        }
+        guard client == Self.onDeviceClient else {
+            requestRemoteMint(key: key, identifier: identifier, client: client)
+            return
+        }
+        OnDevicePoTokenMinter.mint(
+            identifier: identifier, transport: transport
+        ) { [weak self] result in
+            guard case .success(let token) = result else {
+                self?.requestRemoteMint(key: key, identifier: identifier, client: client)
+                return
+            }
+            self?.accept(token, for: key)
+        }
+    }
+
+    private func requestRemoteMint(key: String, identifier: String, client: String) {
+        guard let endpoint = AppURLs.PoTokenProvider.endpoint else {
+            finishMint(key: key, result: .failure(ProviderError.notConfigured))
             return
         }
         guard let request = mintRequest(
@@ -123,12 +144,14 @@ final class RemotePoTokenService: PoTokenProvider {
                 finishMint(key: identifier, result: .failure(ProviderError.badResponse))
                 return
             }
-            AppLog.poToken(
-                "got pot for \(identifier) len=\(token.count) tail=\(token.suffix(4))"
-            )
-            storeToken(token, for: identifier)
-            finishMint(key: identifier, result: .success(token))
+            accept(token, for: identifier)
         }
+    }
+
+    private func accept(_ token: String, for key: String) {
+        AppLog.poToken("got pot for \(key) len=\(token.count) tail=\(token.suffix(4))")
+        storeToken(token, for: key)
+        finishMint(key: key, result: .success(token))
     }
 
     private func parseToken(_ data: Data) -> String? {
