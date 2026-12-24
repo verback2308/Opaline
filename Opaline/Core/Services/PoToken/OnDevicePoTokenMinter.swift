@@ -9,20 +9,24 @@ import WebKit
 ///
 /// One mint is one instance and one throwaway web view. Main thread only.
 final class OnDevicePoTokenMinter: NSObject {
-    /// Minting takes about two seconds on an A9X. A web view that never
-    /// answers must not hold playback up for much longer than that.
-    private static let timeout: TimeInterval = 6
+    /// When a web view that has not answered never will. Minting takes about
+    /// two seconds on an A9X, and longer on what came before it.
+    private static let timeout: TimeInterval = 20
     /// A device that keeps failing would pay the timeout on every video.
     private static let failuresBeforeRest = 2
     /// Grows with every failure after that, until a mint succeeds.
     private static let rest: TimeInterval = 10 * 60
+    /// After a failure that passes on its own.
+    private static let pause: TimeInterval = 60
+    private static var isMinting = false
     private static var failuresInARow = 0
     private static var restsUntil = Date.distantPast
 
     /// iOS suspends web content while the app is in the background, even when
     /// audio keeps the app itself running.
     private static var isAvailable: Bool {
-        UIApplication.shared.applicationState != .background && Date() >= restsUntil
+        !isMinting && Date() >= restsUntil
+            && UIApplication.shared.applicationState != .background
     }
 
     private let identifier: String
@@ -76,6 +80,7 @@ final class OnDevicePoTokenMinter: NSObject {
 
     private func start() {
         selfWhileMinting = self
+        Self.isMinting = true
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(appDidEnterBackground),
@@ -178,6 +183,7 @@ final class OnDevicePoTokenMinter: NSObject {
             return
         }
         self.completion = nil
+        Self.isMinting = false
         webView?.navigationDelegate = nil
         webView?.configuration.userContentController.removeScriptMessageHandler(
             forName: OnDevicePoTokenScripts.handlerName
@@ -191,6 +197,8 @@ final class OnDevicePoTokenMinter: NSObject {
         case .failure(let error):
             if (error as? MintError)?.isDeviceFault == true {
                 Self.note(success: false)
+            } else if UIApplication.shared.applicationState != .background {
+                Self.restsUntil = Date().addingTimeInterval(Self.pause)
             }
             AppLog.poToken("on-device mint failed after \(ms)ms: \(error)")
         }

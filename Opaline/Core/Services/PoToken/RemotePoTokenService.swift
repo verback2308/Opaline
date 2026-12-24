@@ -43,6 +43,9 @@ final class RemotePoTokenService: PoTokenProvider {
     /// The client whose token the remote provider cannot mint well enough.
     private static let onDeviceClient = "TVHTML5"
 
+    /// How long playback waits for the device before it takes another token.
+    private static let deviceMintWait: TimeInterval = 6
+
     /// How long a device token may stand in when a new one cannot be minted:
     /// the lifetime YouTube states for the integrity token behind it.
     private static let deviceTokenLifetime: TimeInterval = 12 * 60 * 60
@@ -92,23 +95,41 @@ final class RemotePoTokenService: PoTokenProvider {
     }
 
     private func mintOnDevice(key: String, identifier: String, client: String) {
+        // Main thread only, like both closures that use it.
+        var isAwaited = true
+        let useAnother = { [weak self] in
+            guard isAwaited else {
+                return
+            }
+            isAwaited = false
+            self?.useEarlierToken(key: key, identifier: identifier, client: client)
+        }
         OnDevicePoTokenMinter.mint(
             identifier: identifier, transport: transport
         ) { [weak self] result in
-            guard let self else {
+            guard case .success(let token) = result else {
+                useAnother()
                 return
             }
-            if case .success(let token) = result {
-                self.accept(token, for: key)
-            } else if let earlier = self.cachedToken(for: key, within: Self.deviceTokenLifetime) {
-                AppLog.poToken("keeping the earlier device pot for \(key)")
-                self.finishMint(key: key, result: .success(earlier))
-            } else if let fallback = self.cachedToken(for: self.fallbackKey(key)) {
-                AppLog.poToken("cache hit for \(self.fallbackKey(key))")
-                self.finishMint(key: key, result: .success(fallback))
-            } else {
-                self.requestRemoteMint(key: key, identifier: identifier, client: client)
+            // Too late for this video is still in time for the next one.
+            self?.storeToken(token, for: key)
+            if isAwaited {
+                isAwaited = false
+                self?.accept(token, for: key)
             }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.deviceMintWait, execute: useAnother)
+    }
+
+    private func useEarlierToken(key: String, identifier: String, client: String) {
+        if let earlier = cachedToken(for: key, within: Self.deviceTokenLifetime) {
+            AppLog.poToken("keeping the earlier device pot for \(key)")
+            finishMint(key: key, result: .success(earlier))
+        } else if let fallback = cachedToken(for: fallbackKey(key)) {
+            AppLog.poToken("cache hit for \(fallbackKey(key))")
+            finishMint(key: key, result: .success(fallback))
+        } else {
+            requestRemoteMint(key: key, identifier: identifier, client: client)
         }
     }
 
