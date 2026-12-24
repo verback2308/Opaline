@@ -39,6 +39,7 @@
 /* Shown when a video cannot be played at all */
 "player.error.playback" = "Riproduzione non riuscita.";
 "player.error.botCheck" = "YouTube chiede di confermare che non sei un bot. Riprova tra poco.";
+"player.error.ageRestricted" = "YouTube ha rifiutato la riproduzione di questo video soggetto a limiti di età. Se non hai effettuato l'accesso, accedi e riprova.";
 /* Shown when switching video quality failed (playback continues) */
 "player.error.qualitySwitch" = "Cambio qualità non riuscito.";
 /* Shown when switching the audio track failed (playback continues) */

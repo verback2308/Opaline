@@ -56,6 +56,8 @@
 "player.error.playback" = "تعذّر التشغيل.";
 /* Shown when YouTube answered the bot check and the retry failed too */
 "player.error.botCheck" = "طلب YouTube التأكد من أنك لست روبوتًا. أعِد المحاولة بعد قليل.";
+/* Shown when no source could play an age-restricted video */
+"player.error.ageRestricted" = "رفض YouTube تشغيل هذا الفيديو المقيّد بالفئة العمرية. إذا لم تكن قد سجّلت الدخول، فسجّل الدخول وحاول مجددًا.";
 /* Shown when switching video quality failed (playback continues) */
 "player.error.qualitySwitch" = "تعذّر تغيير الجودة.";
 /* Shown when switching the audio track failed (playback continues) */

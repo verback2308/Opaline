@@ -43,6 +43,7 @@
 /* Shown when a video cannot be played at all */
 "player.error.playback" = "播放失敗。";
 "player.error.botCheck" = "YouTube 要求確認你不是機器人。請稍後再試。";
+"player.error.ageRestricted" = "YouTube 拒絕播放此有年齡限制的影片。如果尚未登入，請登入後再試。";
 /* Shown when switching video quality failed (playback continues) */
 "player.error.qualitySwitch" = "畫質切換失敗。";
 /* Shown when switching the audio track failed (playback continues) */

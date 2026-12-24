@@ -59,6 +59,8 @@
 "player.error.playback" = "Playback failed.";
 /* Shown when YouTube answered the bot check and the retry failed too */
 "player.error.botCheck" = "YouTube asked to confirm you're not a bot. Try again in a moment.";
+/* Shown when no source could play an age-restricted video */
+"player.error.ageRestricted" = "YouTube refused to play this age-restricted video. If you're not signed in, sign in and try again.";
 /* Shown when switching video quality failed (playback continues) */
 "player.error.qualitySwitch" = "Quality switch failed.";
 /* Shown when switching the audio track failed (playback continues) */

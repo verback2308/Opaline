@@ -66,6 +66,7 @@ extension WatchViewController {
     ) {
         switch item.status {
         case .readyToPlay:
+            didVideoBecomeReady = true
             logReadyToPlay(item)
         case .failed:
             logPlaybackFailure(item)
@@ -150,15 +151,13 @@ extension WatchViewController {
                 + " code=\(code)"
         )
         logUnderlyingError(nsError)
-        if code == -12_660
-            || domain == "CoreMediaErrorDomain" {
-            hasSeenPlaybackError = true
-            if !isRecoveringPlayback {
-                AppLog.player(
-                    "player failure — scheduling recovery"
-                )
-                recoverPlayback()
-            }
+        // Whatever the domain, a failed item never plays again.
+        hasSeenPlaybackError = true
+        if !isRecoveringPlayback {
+            AppLog.player(
+                "player failure — scheduling recovery"
+            )
+            recoverPlayback()
         }
     }
 
@@ -199,8 +198,7 @@ extension WatchViewController {
     func playerItemNewErrorLogEntry(
         _ note: Notification
     ) {
-        guard let item =
-            note.object as? AVPlayerItem,
+        guard let item = note.object as? AVPlayerItem,
             let events = item.errorLog()?.events,
             let last = events.last
         else {
@@ -213,13 +211,17 @@ extension WatchViewController {
         let comment = last.errorComment ?? "nil"
         let uri = last.uri ?? "nil"
         AppLog.player(
-            "player error log:"
-                + " domain=\(domain),"
-                + " code=\(last.errorStatusCode),"
-                + " comment=\(comment),"
-                + " uri=\(uri)"
+            "player error log: domain=\(domain), code=\(last.errorStatusCode),"
+                + " comment=\(comment), uri=\(uri)"
         )
         if last.errorStatusCode == 403 {
+            // AVPlayer retries by itself. Only when that does not help is a
+            // rebuilt stream, or the last one, over.
+            if playbackFacade.isRecoverySpent
+                || (playbackFacade.recoveryAttempts > 0 && item.status != .readyToPlay) {
+                showPlaybackErrorOnceStalled("player.error.playback".localized)
+                return
+            }
             hasSeenPlaybackError = true
             if !isRecoveringPlayback {
                 AppLog.player(
@@ -227,16 +229,6 @@ extension WatchViewController {
                 )
                 recoverPlayback()
             }
-        }
-    }
-
-    func showPlaybackError(_ message: String) {
-        DispatchQueue.main.async { [weak self] in
-            self?.playerSpinner.stopAnimating()
-            self?.playerStatusLabel.text =
-                "player.error.withMessage".localized(with: message)
-            self?.playerStatusLabel.textColor =
-                .systemRed
         }
     }
 }

@@ -65,7 +65,7 @@ extension WatchViewController {
                     // got to during the rebuild, not where it started.
                     self?.attachPrepared(prepared, resumeAt: self?.rebuildPlayhead)
                 case .failure:
-                    self?.showPlaybackError(
+                    self?.showSwitchError(
                         "player.error.audioTrackSwitch".localized
                     )
                 }

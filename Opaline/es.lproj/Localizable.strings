@@ -39,6 +39,7 @@
 /* Shown when a video cannot be played at all */
 "player.error.playback" = "Error de reproducción.";
 "player.error.botCheck" = "YouTube pide confirmar que no eres un bot. Inténtalo de nuevo en un momento.";
+"player.error.ageRestricted" = "YouTube no ha permitido reproducir este vídeo con restricción de edad. Si no has iniciado sesión, iníciala e inténtalo de nuevo.";
 /* Shown when switching video quality failed (playback continues) */
 "player.error.qualitySwitch" = "Error al cambiar la calidad.";
 /* Shown when switching the audio track failed (playback continues) */

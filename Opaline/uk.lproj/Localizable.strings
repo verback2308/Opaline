@@ -36,6 +36,7 @@
 "player.status.botCheckRetry" = "Перевірка на бота — оновлюю сесію, пробую знову...";
 "player.error.playback" = "Не вдалося відтворити відео.";
 "player.error.botCheck" = "YouTube вимагає підтвердити, що ви не бот. Спробуйте ще раз за хвилину.";
+"player.error.ageRestricted" = "YouTube відмовився відтворювати це відео з віковим обмеженням. Якщо ви не ввійшли в обліковий запис, увійдіть і спробуйте ще раз.";
 "player.error.qualitySwitch" = "Не вдалося змінити якість.";
 "player.error.audioTrackSwitch" = "Не вдалося змінити аудіодоріжку.";
 

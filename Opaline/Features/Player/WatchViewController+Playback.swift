@@ -29,6 +29,10 @@ extension WatchViewController {
         guard !pageLoadToken.isCancelled else {
             return
         }
+        // From here on errors are the new item's own, so they may start
+        // another recovery.
+        (isRecoveringPlayback, hasSeenPlaybackError) = (false, false)
+        isShowingPlaybackError = false
         if let saved = savedPlayerForBackground {
             savedPlayerForBackground = nil
             attachToExistingPlayer(
@@ -61,6 +65,11 @@ extension WatchViewController {
     ) {
         if let old = player.currentItem {
             stopObservingPlayerItem(old)
+        }
+        // An error of the last video may have been brought to the front.
+        playerStatusLabel.isHidden = true
+        if let playerView = videoPlayerView {
+            playerContainer.bringSubviewToFront(playerView)
         }
         PlaybackBufferPolicy.configure(item: item)
         startObservingPlayerItem(item)
@@ -148,6 +157,7 @@ extension WatchViewController {
             if self?.pendingRecoverySeek == false {
                 self?.lastPlaybackPosition = time
             }
+            self?.raisePlaybackError()
             self?.sponsorBlock.checkTime(time)
             NowPlayingService.shared.updatePosition(time)
             self?.videoPlayerView?.updateSubtitle(at: time)

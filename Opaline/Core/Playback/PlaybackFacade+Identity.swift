@@ -10,6 +10,35 @@ struct ResolveAttempt {
     let identityGeneration: Int
 }
 
+// MARK: - Age-restricted videos
+
+extension PlaybackFacade {
+    /// What to tell the user once nothing is left to try.
+    func failureMessage(for error: Error) -> String {
+        if case .ageRestricted? = error as? APIError {
+            return "player.error.ageRestricted".localized
+        }
+        return "player.error.playback".localized
+    }
+}
+
+// MARK: - Recovery budget
+
+extension PlaybackFacade {
+    /// The last `recover` was recent enough for the next one to count with it.
+    var isInRecoveryStreak: Bool {
+        guard recoveryAttempts > 0, let last = lastRecoveryAt else {
+            return false
+        }
+        return Date().timeIntervalSince(last) <= Self.recoveryStreakWindow
+    }
+
+    /// Another `recover` right now would only give up.
+    var isRecoverySpent: Bool {
+        isInRecoveryStreak && recoveryAttempts >= Self.maxRecoveryAttempts
+    }
+}
+
 // MARK: - Throttled-identity retries
 
 extension PlaybackFacade {

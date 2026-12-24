@@ -154,7 +154,7 @@ extension InnertubeClient {
         )
         let headers = client.apiHeaders(token: token, visitorData: visitorData)
         let playerURL = "\(baseURL)\(client.playerURL)"
-        var hitBotCheck = false
+        var refusal: APIError?
         execute(
             urlString: playerURL,
             body: body,
@@ -166,12 +166,12 @@ extension InnertubeClient {
         ) { json -> DirectPlaybackInfo? in
             Self.parseDirectPlayback(
                 json: json, videoId: videoId, client: client
-            ) { hitBotCheck = true }
+            ) { refusal = $0 }
         } completion: { result in
-            // A bot check is worth telling the user about — "playback failed"
+            // A refusal is worth telling the user about — "playback failed"
             // sends them hunting for a problem in the app.
-            if case .failure = result, hitBotCheck {
-                completion(.failure(APIError.botCheck))
+            if case .failure = result, let refusal {
+                completion(.failure(refusal))
             } else {
                 completion(result)
             }

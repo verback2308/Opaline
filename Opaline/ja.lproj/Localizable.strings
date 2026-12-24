@@ -43,6 +43,7 @@
 /* Shown when a video cannot be played at all */
 "player.error.playback" = "再生に失敗しました。";
 "player.error.botCheck" = "YouTube がボットでないことの確認を求めています。しばらくしてからもう一度お試しください。";
+"player.error.ageRestricted" = "YouTube がこの年齢制限付き動画の再生を拒否しました。ログインしていない場合は、ログインしてもう一度お試しください。";
 /* Shown when switching video quality failed (playback continues) */
 "player.error.qualitySwitch" = "画質の切り替えに失敗しました。";
 /* Shown when switching the audio track failed (playback continues) */

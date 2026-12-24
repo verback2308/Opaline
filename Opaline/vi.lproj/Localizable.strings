@@ -36,6 +36,7 @@
 "player.status.botCheckRetry" = "Kiểm tra bot — đang làm mới phiên và thử lại...";
 "player.error.playback" = "Không phát được video.";
 "player.error.botCheck" = "YouTube yêu cầu xác nhận bạn không phải là bot. Hãy thử lại sau một lát.";
+"player.error.ageRestricted" = "YouTube từ chối phát video bị giới hạn độ tuổi này. Nếu bạn chưa đăng nhập, hãy đăng nhập rồi thử lại.";
 "player.error.qualitySwitch" = "Không chuyển được chất lượng.";
 "player.error.audioTrackSwitch" = "Không chuyển được bản âm thanh.";
 

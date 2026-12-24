@@ -24,6 +24,11 @@ final class FallbackChainSource: VideoSource {
     /// Visitor identities burned on this video so far. The facade hands its
     /// count in and reads it back, so both retries share one budget.
     private(set) var identityRedraws: Int
+    /// YouTube asked for a confirmed age, so only signed-in steps can play it.
+    private(set) var isAgeRestricted = false
+    /// A signed-in step got further than the age gate, so whatever ended
+    /// playback after that, it was not YouTube refusing the video.
+    private var didSignInPassAgeGate = false
 
     var name: String { active?.name ?? steps.first?.id ?? "chain" }
     var listsAudioTracks: Bool { dubCapableSource() != nil }
@@ -139,8 +144,11 @@ final class FallbackChainSource: VideoSource {
         cancellation: CancellationToken?,
         completion: @escaping (Result<PreparedPlayback, Error>) -> Void
     ) {
-        guard index < steps.count else {
-            completion(.failure(Self.exhaustedError))
+        guard let index = nextIndex(from: index) else {
+            completion(.failure(
+                isAgeRestricted && !didSignInPassAgeGate
+                    ? APIError.ageRestricted : Self.exhaustedError
+            ))
             return
         }
         guard cancellation?.isCancelled != true else {
@@ -164,6 +172,13 @@ final class FallbackChainSource: VideoSource {
                 cancellation: cancellation,
                 completion: completion
             )
+        }
+    }
+
+    /// Anonymous steps all get the same refusal for an age-restricted video.
+    private func nextIndex(from index: Int) -> Int? {
+        steps.indices.first {
+            $0 >= index && (!isAgeRestricted || steps[$0].requiresSignIn)
         }
     }
 
@@ -203,6 +218,11 @@ final class FallbackChainSource: VideoSource {
         cancellation: CancellationToken?,
         completion: @escaping (Result<PreparedPlayback, Error>) -> Void
     ) {
+        if case .failure(APIError.ageRestricted) = result {
+            isAgeRestricted = true
+        } else if step.requiresSignIn {
+            didSignInPassAgeGate = true
+        }
         guard case .failure(let error) = result else {
             completion(result)
             return

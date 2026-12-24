@@ -43,6 +43,7 @@
 /* Shown when a video cannot be played at all */
 "player.error.playback" = "Oynatma başarısız oldu.";
 "player.error.botCheck" = "YouTube robot olmadığınızı doğrulamanızı istiyor. Birazdan tekrar deneyin.";
+"player.error.ageRestricted" = "YouTube, yaş sınırlaması olan bu videoyu oynatmayı reddetti. Oturum açmadıysanız oturum açıp tekrar deneyin.";
 /* Shown when switching video quality failed (playback continues) */
 "player.error.qualitySwitch" = "Kalite değişimi başarısız oldu.";
 /* Shown when switching the audio track failed (playback continues) */
