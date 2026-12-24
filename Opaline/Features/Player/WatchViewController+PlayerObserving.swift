@@ -5,6 +5,7 @@ import UIKit
 
 extension WatchViewController {
     func startObservingPlayerItem(_ item: AVPlayerItem) {
+        errorLogReader = PlayerErrorLogReader(item: item)
         statusObservation = item.observe(
             \.status,
             options: [.initial, .new]
@@ -57,6 +58,7 @@ extension WatchViewController {
             name: .AVPlayerItemDidPlayToEndTime,
             object: item
         )
+        errorLogReader = nil
         statusObservation?.invalidate()
         statusObservation = nil
     }
@@ -199,16 +201,27 @@ extension WatchViewController {
     func playerItemNewErrorLogEntry(
         _ note: Notification
     ) {
-        guard let item =
-            note.object as? AVPlayerItem,
-            let events = item.errorLog()?.events,
-            let last = events.last
-        else {
-            AppLog.player(
-                "player item new error log entry"
-            )
-            return
+        // AVFoundation may post this off the main thread.
+        DispatchQueue.main.async { [weak self] in
+            guard let reader = self?.errorLogReader,
+                  reader.item === note.object as? AVPlayerItem else {
+                return
+            }
+            self?.handleNewErrors(from: reader)
         }
+    }
+
+    private func handleNewErrors(from reader: PlayerErrorLogReader) {
+        reader.readNewEvents { [weak self] events in
+            // By now another item may be playing, and this is not its error.
+            guard let self, self.errorLogReader === reader else {
+                return
+            }
+            events.forEach(self.handleErrorLogEntry)
+        }
+    }
+
+    private func handleErrorLogEntry(_ last: AVPlayerItemErrorLogEvent) {
         let domain = last.errorDomain
         let comment = last.errorComment ?? "nil"
         let uri = last.uri ?? "nil"
