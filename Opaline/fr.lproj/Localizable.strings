@@ -39,6 +39,7 @@
 /* Shown when a video cannot be played at all */
 "player.error.playback" = "Échec de la lecture.";
 "player.error.botCheck" = "YouTube demande de confirmer que vous n'êtes pas un robot. Réessayez dans un instant.";
+"player.error.ageRestricted" = "YouTube a refusé de lire cette vidéo soumise à une limite d'âge. Si vous n'êtes pas connecté, connectez-vous et réessayez.";
 /* Shown when switching video quality failed (playback continues) */
 "player.error.qualitySwitch" = "Échec du changement de qualité.";
 /* Shown when switching the audio track failed (playback continues) */

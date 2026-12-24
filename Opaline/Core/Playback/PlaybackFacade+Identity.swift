@@ -10,6 +10,18 @@ struct ResolveAttempt {
     let identityGeneration: Int
 }
 
+// MARK: - Age-restricted videos
+
+extension PlaybackFacade {
+    /// What to tell the user once nothing is left to try.
+    func failureMessage(for error: Error) -> String {
+        if case .ageRestricted? = error as? APIError {
+            return "player.error.ageRestricted".localized
+        }
+        return "player.error.playback".localized
+    }
+}
+
 // MARK: - Throttled-identity retries
 
 extension PlaybackFacade {

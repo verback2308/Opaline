@@ -66,6 +66,7 @@ extension WatchViewController {
     ) {
         switch item.status {
         case .readyToPlay:
+            didVideoBecomeReady = true
             logReadyToPlay(item)
         case .failed:
             logPlaybackFailure(item)
@@ -150,8 +151,10 @@ extension WatchViewController {
                 + " code=\(code)"
         )
         logUnderlyingError(nsError)
+        // A segment the local proxy could not serve ends as a URL error.
         if code == -12_660
-            || domain == "CoreMediaErrorDomain" {
+            || domain == "CoreMediaErrorDomain"
+            || domain == NSURLErrorDomain {
             hasSeenPlaybackError = true
             if !isRecoveringPlayback {
                 AppLog.player(
@@ -230,13 +233,33 @@ extension WatchViewController {
         }
     }
 
+    /// Playback is over: nothing is left to try. The player view covers the
+    /// label, in fullscreen from another window level, so both step aside.
     func showPlaybackError(_ message: String) {
         DispatchQueue.main.async { [weak self] in
-            self?.playerSpinner.stopAnimating()
-            self?.playerStatusLabel.text =
-                "player.error.withMessage".localized(with: message)
-            self?.playerStatusLabel.textColor =
-                .systemRed
+            guard let self else {
+                return
+            }
+            // The next video must not inherit a recovery that never landed.
+            (self.isRecoveringPlayback, self.pendingRecoverySeek) = (false, false)
+            self.exitFullscreenIfNeeded()
+            self.setErrorStatus(message)
+            self.videoPlayerView?.hideBufferingIndicator()
+            self.playerStatusLabel.isHidden = false
+            self.playerContainer.bringSubviewToFront(self.playerStatusLabel)
         }
+    }
+
+    /// A quality or track switch failed; the old item keeps playing.
+    func showSwitchError(_ message: String) {
+        DispatchQueue.main.async { [weak self] in
+            self?.setErrorStatus(message)
+        }
+    }
+
+    private func setErrorStatus(_ message: String) {
+        playerSpinner.stopAnimating()
+        playerStatusLabel.text = "player.error.withMessage".localized(with: message)
+        playerStatusLabel.textColor = .systemRed
     }
 }

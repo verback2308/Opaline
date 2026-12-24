@@ -39,6 +39,7 @@
 /* Shown when a video cannot be played at all */
 "player.error.playback" = "Wiedergabe fehlgeschlagen.";
 "player.error.botCheck" = "YouTube möchte bestätigt haben, dass du kein Bot bist. Versuche es gleich noch einmal.";
+"player.error.ageRestricted" = "YouTube hat die Wiedergabe dieses Videos mit Altersbeschränkung verweigert. Falls du nicht angemeldet bist, melde dich an und versuche es erneut.";
 /* Shown when switching video quality failed (playback continues) */
 "player.error.qualitySwitch" = "Qualitätswechsel fehlgeschlagen.";
 /* Shown when switching the audio track failed (playback continues) */

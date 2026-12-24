@@ -15,8 +15,13 @@ extension WatchViewController {
         )
         let token = CancellationToken()
         pageLoadToken = token
-        guard playbackFacade.recover(cancellationToken: token) else {
-            showPlaybackError("player.error.playback".localized)
+        // Rebuilding helps a stream that stopped, not an age-restricted one
+        // YouTube never started to serve.
+        let isRefused = !didVideoBecomeReady
+            && playbackFacade.activeChain?.isAgeRestricted == true
+        guard !isRefused, playbackFacade.recover(cancellationToken: token) else {
+            let key = isRefused ? "player.error.ageRestricted" : "player.error.playback"
+            showPlaybackError(key.localized)
             return
         }
         isRecoveringPlayback = true

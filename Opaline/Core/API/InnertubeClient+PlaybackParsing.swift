@@ -7,7 +7,7 @@ extension InnertubeClient {
         json: [String: Any],
         videoId: String,
         client: PlaybackClient,
-        onBotCheck: () -> Void
+        onRefusal: (APIError) -> Void
     ) -> DirectPlaybackInfo? {
         guard let info = parseDirectPlaybackInfo(json) else {
             logDirectPlaybackError(
@@ -15,12 +15,13 @@ extension InnertubeClient {
                 videoId: videoId,
                 client: client
             )
-            // `LOGIN_REQUIRED` here is YouTube's bot check, not a real
-            // sign-in problem — the flagged visitor identity is cached for
-            // 24h, so drop it or every source keeps failing until it expires.
-            if isBotCheck(json) {
+            if isAgeRestricted(json) {
+                onRefusal(.ageRestricted)
+            } else if isBotCheck(json) {
+                // The flagged visitor identity is cached for 24h, so drop it
+                // or every source keeps failing until it expires.
                 InnertubeSession.invalidateVisitorIdentity()
-                onBotCheck()
+                onRefusal(.botCheck)
             }
             return nil
         }
@@ -34,6 +35,15 @@ extension InnertubeClient {
         return info
     }
 
+    /// The age gate answers `LOGIN_REQUIRED` just like the bot check does, but
+    /// it is about the video: a fresh visitor identity gets the same answer.
+    static func isAgeRestricted(_ json: [String: Any]) -> Bool {
+        let playability = json["playabilityStatus"] as? [String: Any]
+        return playability?["desktopLegacyAgeGateReason"] != nil
+    }
+
+    /// `LOGIN_REQUIRED` without an age gate is YouTube's bot check, not a real
+    /// sign-in problem.
     static func isBotCheck(_ json: [String: Any]) -> Bool {
         let status = (json["playabilityStatus"]
             as? [String: Any])?["status"] as? String

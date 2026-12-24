@@ -24,6 +24,11 @@ final class FallbackChainSource: VideoSource {
     /// Visitor identities burned on this video so far. The facade hands its
     /// count in and reads it back, so both retries share one budget.
     private(set) var identityRedraws: Int
+    /// YouTube asked for a confirmed age, so only signed-in steps can play it.
+    private(set) var isAgeRestricted = false
+    /// The last step tried was refused for age. A signed-in step that failed
+    /// for another reason is not YouTube refusing the video.
+    private var endedOnAgeGate = false
 
     var name: String { active?.name ?? steps.first?.id ?? "chain" }
     var listsAudioTracks: Bool { dubCapableSource() != nil }
@@ -139,8 +144,10 @@ final class FallbackChainSource: VideoSource {
         cancellation: CancellationToken?,
         completion: @escaping (Result<PreparedPlayback, Error>) -> Void
     ) {
-        guard index < steps.count else {
-            completion(.failure(Self.exhaustedError))
+        guard let index = nextIndex(from: index) else {
+            completion(.failure(
+                endedOnAgeGate ? APIError.ageRestricted : Self.exhaustedError
+            ))
             return
         }
         guard cancellation?.isCancelled != true else {
@@ -164,6 +171,13 @@ final class FallbackChainSource: VideoSource {
                 cancellation: cancellation,
                 completion: completion
             )
+        }
+    }
+
+    /// Anonymous steps all get the same refusal for an age-restricted video.
+    private func nextIndex(from index: Int) -> Int? {
+        steps.indices.first {
+            $0 >= index && (!isAgeRestricted || steps[$0].requiresSignIn)
         }
     }
 
@@ -203,11 +217,15 @@ final class FallbackChainSource: VideoSource {
         cancellation: CancellationToken?,
         completion: @escaping (Result<PreparedPlayback, Error>) -> Void
     ) {
+        endedOnAgeGate = false
         guard case .failure(let error) = result else {
             completion(result)
             return
         }
         AppLog.player("chain: \(step.id) failed (\(error.localizedDescription))")
+        if case .ageRestricted? = error as? APIError {
+            (isAgeRestricted, endedOnAgeGate) = (true, true)
+        }
         let redraws = redrawIdentity(after: error, since: generation)
         DispatchQueue.main.asyncAfter(
             deadline: .now() + (redraws ? PlaybackFacade.identityRedrawDelay : 0)

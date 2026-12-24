@@ -81,6 +81,8 @@ enum APIError: Error {
     case rateLimited
     /// YouTube answered the "sign in to confirm you're not a bot" check.
     case botCheck
+    /// YouTube serves this video only to an account with a confirmed age.
+    case ageRestricted
     case serverError(code: Int)
     case transport(Error)
 
