@@ -114,10 +114,20 @@ enum AppURLs {
     }
 
     /// Remote GVS proof-of-origin (`pot`) provider — the `solver-server`'s
-    /// `/get_pot` endpoint (BotGuard minting can't be done reliably on-device).
+    /// `/get_pot` endpoint. A television's token is minted on the device first,
+    /// see `OnDevicePoTokenMinter`.
     /// `POST /get_pot {"content_binding": <videoId>}`.
     enum PoTokenProvider {
         static var endpoint: URL? { SolverServer.endpoint(path: "/get_pot") }
+    }
+
+    /// Where YouTube's own TV app gets its attestation challenge, and trades
+    /// the answer for an integrity token.
+    enum TVAttestation {
+        static let config = URL(
+            string: YouTube.base + "/tv_config?action_get_config=true&client=lb4&theme=cl"
+        )
+        static let integrityToken = URL(string: YouTube.base + "/api/jnn/v1/GenerateIT")
     }
 
     enum RYD {
