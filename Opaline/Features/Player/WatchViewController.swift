@@ -63,7 +63,7 @@ final class WatchViewController: UIViewController {
     /// Retains the active resource loader (AVURLAsset holds its delegate weakly),
     /// e.g. a source's HLS proxy.
     var activeResourceLoader: AVAssetResourceLoaderDelegate?
-    var statusObservation: NSKeyValueObservation?
+    var statusObservation: NSKeyValueObservation?, errorLogReader: PlayerErrorLogReader?
     var descriptionExpanded = false
     /// Raw (un-linkified) description text, kept so the attributed text can
     /// be rebuilt when the theme changes.

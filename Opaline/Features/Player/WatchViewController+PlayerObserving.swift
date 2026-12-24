@@ -3,11 +3,9 @@ import UIKit
 
 // MARK: - Player Observing
 
-/// Where `errorLog()` is read: see `playerItemNewErrorLogEntry`.
-private let errorLogQueue = DispatchQueue(label: "com.ytvlite.player-error-log", qos: .utility)
-
 extension WatchViewController {
     func startObservingPlayerItem(_ item: AVPlayerItem) {
+        errorLogReader = PlayerErrorLogReader()
         statusObservation = item.observe(
             \.status,
             options: [.initial, .new]
@@ -60,6 +58,7 @@ extension WatchViewController {
             name: .AVPlayerItemDidPlayToEndTime,
             object: item
         )
+        errorLogReader = nil
         statusObservation?.invalidate()
         statusObservation = nil
     }
@@ -202,26 +201,19 @@ extension WatchViewController {
     func playerItemNewErrorLogEntry(
         _ note: Notification
     ) {
-        guard let item = note.object as? AVPlayerItem else {
+        guard let item = note.object as? AVPlayerItem, let reader = errorLogReader else {
             return
         }
-        // `errorLog()` waits on the media server. When that is stuck, the
-        // main thread would wait with it until the watchdog kills the app.
-        errorLogQueue.async { [weak self] in
-            let last = item.errorLog()?.events.last
-            DispatchQueue.main.async {
-                self?.handleErrorLogEntry(last)
+        reader.readNewEvents(of: item) { [weak self] events in
+            // By now another item may be playing, and this is not its error.
+            guard let self, self.errorLogReader === reader else {
+                return
             }
+            events.forEach(self.handleErrorLogEntry)
         }
     }
 
-    private func handleErrorLogEntry(_ last: AVPlayerItemErrorLogEvent?) {
-        guard let last else {
-            AppLog.player(
-                "player item new error log entry"
-            )
-            return
-        }
+    private func handleErrorLogEntry(_ last: AVPlayerItemErrorLogEvent) {
         let domain = last.errorDomain
         let comment = last.errorComment ?? "nil"
         let uri = last.uri ?? "nil"
