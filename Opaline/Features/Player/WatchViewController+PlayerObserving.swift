@@ -216,10 +216,10 @@ extension WatchViewController {
                 + " comment=\(comment), uri=\(uri)"
         )
         if last.errorStatusCode == 403 {
-            // Not over while it plays: AVPlayer retries by itself, and the
-            // item fails if that does not help.
-            if playbackFacade.isRecoverySpent,
-               videoPlayerView?.player?.timeControlStatus == .playing {
+            // AVPlayer retries by itself, and the item fails if that does not
+            // help. Only then is a rebuilt stream, or the last one, over.
+            if playbackFacade.isRecoverySpent
+                || (playbackFacade.recoveryAttempts > 0 && item.status != .readyToPlay) {
                 return
             }
             hasSeenPlaybackError = true
@@ -239,8 +239,7 @@ extension WatchViewController {
             guard let self else {
                 return
             }
-            // The next video must not inherit a recovery that never landed.
-            (self.isRecoveringPlayback, self.pendingRecoverySeek) = (false, false)
+            (self.isRecoveringPlayback, self.isShowingPlaybackError) = (false, true)
             self.exitFullscreenIfNeeded()
             self.setErrorStatus(message)
             self.videoPlayerView?.hideBufferingIndicator()
@@ -253,11 +252,13 @@ extension WatchViewController {
     /// plays: AVPlayer can get past an error on its own. Leaving fullscreen
     /// puts the player view back on top, so this runs again after that.
     func raisePlaybackError() {
-        guard !playerStatusLabel.isHidden, playerStatusLabel.textColor == .systemRed else {
+        // In the background the last video plays on while the next one loads,
+        // and the error is the next one's.
+        guard isShowingPlaybackError, savedPlayerForBackground == nil else {
             return
         }
         if videoPlayerView?.player?.timeControlStatus == .playing {
-            playerStatusLabel.isHidden = true
+            (playerStatusLabel.isHidden, isShowingPlaybackError) = (true, false)
         } else {
             playerContainer.bringSubviewToFront(playerStatusLabel)
         }

@@ -89,7 +89,7 @@ extension WatchViewController {
             btn.tintColor = theme.primaryText
         }
         playerContainer.backgroundColor = .black
-        playerStatusLabel.textColor = .lightGray
+        playerStatusLabel.textColor = isShowingPlaybackError ? .systemRed : .lightGray
         applyThemeToSubscribeButton()
         if isViewLoaded, navigationController != nil {
             setupNavigationBar()

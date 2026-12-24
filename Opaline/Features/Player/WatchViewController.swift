@@ -86,7 +86,7 @@ final class WatchViewController: UIViewController {
     let playbackFacade = PlaybackFacade()
     var pageLoadToken = CancellationToken()
     var isOuterScrollViewDragging = false, didSeekToSavedPosition = false
-    var isLoadingQueuePage = false
+    var isLoadingQueuePage = false, isShowingPlaybackError = false
     /// Source-reported: duration, and where the stream itself starts.
     var preparedDuration: Double?, itemStartsAt: Double?
     var captionTracks: [SubtitleTrack] = [], activeSubtitleLanguage: String?

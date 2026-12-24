@@ -32,6 +32,7 @@ extension WatchViewController {
         // From here on errors are the new item's own, so they may start
         // another recovery.
         (isRecoveringPlayback, hasSeenPlaybackError) = (false, false)
+        isShowingPlaybackError = false
         if let saved = savedPlayerForBackground {
             savedPlayerForBackground = nil
             attachToExistingPlayer(

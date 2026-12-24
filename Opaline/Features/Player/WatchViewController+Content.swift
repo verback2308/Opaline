@@ -536,7 +536,7 @@ extension WatchViewController {
         hasSeenPlaybackError = false
         didVideoBecomeReady = false
         (isRecoveringPlayback, pendingRecoverySeek) = (false, false)
-        lastPlaybackPosition = 0
+        (lastPlaybackPosition, isShowingPlaybackError) = (0, false)
         isLoadingRelated = true
         allRelatedVideos = []
         visibleRelatedVideos = []
