@@ -18,7 +18,7 @@ extension WatchViewController {
         // One rebuild tells a lost connection from an age-restricted video
         // YouTube never starts to serve.
         let isRefused = !didVideoBecomeReady
-            && playbackFacade.recoveryAttempts > 0
+            && playbackFacade.isInRecoveryStreak
             && playbackFacade.activeChain?.isAgeRestricted == true
         guard !isRefused, playbackFacade.recover(cancellationToken: token) else {
             let key = isRefused ? "player.error.ageRestricted" : "player.error.playback"

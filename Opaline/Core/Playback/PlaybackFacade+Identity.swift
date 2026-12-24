@@ -25,13 +25,17 @@ extension PlaybackFacade {
 // MARK: - Recovery budget
 
 extension PlaybackFacade {
-    /// Another `recover` right now would only give up.
-    var isRecoverySpent: Bool {
-        guard let last = lastRecoveryAt else {
+    /// The last `recover` was recent enough for the next one to count with it.
+    var isInRecoveryStreak: Bool {
+        guard recoveryAttempts > 0, let last = lastRecoveryAt else {
             return false
         }
-        return recoveryAttempts >= Self.maxRecoveryAttempts
-            && Date().timeIntervalSince(last) <= Self.recoveryStreakWindow
+        return Date().timeIntervalSince(last) <= Self.recoveryStreakWindow
+    }
+
+    /// Another `recover` right now would only give up.
+    var isRecoverySpent: Bool {
+        isInRecoveryStreak && recoveryAttempts >= Self.maxRecoveryAttempts
     }
 }
 

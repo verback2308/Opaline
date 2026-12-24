@@ -198,8 +198,7 @@ extension WatchViewController {
     func playerItemNewErrorLogEntry(
         _ note: Notification
     ) {
-        guard let item =
-            note.object as? AVPlayerItem,
+        guard let item = note.object as? AVPlayerItem,
             let events = item.errorLog()?.events,
             let last = events.last
         else {
@@ -216,10 +215,11 @@ extension WatchViewController {
                 + " comment=\(comment), uri=\(uri)"
         )
         if last.errorStatusCode == 403 {
-            // AVPlayer retries by itself, and the item fails if that does not
-            // help. Only then is a rebuilt stream, or the last one, over.
+            // AVPlayer retries by itself. Only when that does not help is a
+            // rebuilt stream, or the last one, over.
             if playbackFacade.isRecoverySpent
                 || (playbackFacade.recoveryAttempts > 0 && item.status != .readyToPlay) {
+                showPlaybackErrorOnceStalled("player.error.playback".localized)
                 return
             }
             hasSeenPlaybackError = true
@@ -230,50 +230,5 @@ extension WatchViewController {
                 recoverPlayback()
             }
         }
-    }
-
-    /// Playback is over: nothing is left to try. The player view covers the
-    /// label, in fullscreen from another window level, so both step aside.
-    func showPlaybackError(_ message: String) {
-        DispatchQueue.main.async { [weak self] in
-            guard let self else {
-                return
-            }
-            (self.isRecoveringPlayback, self.isShowingPlaybackError) = (false, true)
-            self.exitFullscreenIfNeeded()
-            self.setErrorStatus(message)
-            self.videoPlayerView?.hideBufferingIndicator()
-            self.playerStatusLabel.isHidden = false
-            self.playerContainer.bringSubviewToFront(self.playerStatusLabel)
-        }
-    }
-
-    /// The error belongs on top of a player that stopped, and nowhere once it
-    /// plays: AVPlayer can get past an error on its own. Leaving fullscreen
-    /// puts the player view back on top, so this runs again after that.
-    func raisePlaybackError() {
-        // In the background the last video plays on while the next one loads,
-        // and the error is the next one's.
-        guard isShowingPlaybackError, savedPlayerForBackground == nil else {
-            return
-        }
-        if videoPlayerView?.player?.timeControlStatus == .playing {
-            (playerStatusLabel.isHidden, isShowingPlaybackError) = (true, false)
-        } else {
-            playerContainer.bringSubviewToFront(playerStatusLabel)
-        }
-    }
-
-    /// A quality or track switch failed; the old item keeps playing.
-    func showSwitchError(_ message: String) {
-        DispatchQueue.main.async { [weak self] in
-            self?.setErrorStatus(message)
-        }
-    }
-
-    private func setErrorStatus(_ message: String) {
-        playerSpinner.stopAnimating()
-        playerStatusLabel.text = "player.error.withMessage".localized(with: message)
-        playerStatusLabel.textColor = .systemRed
     }
 }
